@@ -1,0 +1,16 @@
+---
+// Os atalhos do alto da página de Inimigos: um botão por inimigo, por tipo.
+import { enemies } from '~/lib/book';
+---
+
+<nav class="atalhos not-content" aria-label="Atalhos para os inimigos">
+	<p class="atalhos-tit">Os inimigos</p>
+	{
+		enemies.groups.map((g) => (
+			<p>
+				<b>{g.name}</b>{' '}
+				{enemies.enemies.filter((m) => m.group === g.id).map((m) => <a href={`#${m.id}`}>{m.name.split(',')[0]}</a>)}
+			</p>
+		))
+	}
+</nav>

@@ -1,0 +1,64 @@
+---
+// [[LISTA:habilidades]]: as habilidades de cada classe e as de item, em cartões, com filtros.
+import BookImage from './BookImage.astro';
+import CardFilters from './CardFilters.astro';
+import SkillCard from './SkillCard.astro';
+import { className, itemById, items, skillById, skills, slug } from '~/lib/book';
+
+const classes = skills.classes;
+const itemSkills = skills.itemSkills;
+// habilidades de classe que um item também dá (Lança -> Dança das lâminas): de novo, com o item
+const alsoFromItem = items.items.filter(
+	(it) => it.skill && !itemSkills.some((s) => s.id === it.skill) && skillById[it.skill]?.class,
+);
+const chips: [string, string, string][] = [['', 'Todas', ''], ...classes.map((c) => [c.id, c.name, 'cl-' + c.id] as [string, string, string])];
+if (itemSkills.length) chips.push(['item', 'De item', 'cl-item']);
+---
+
+<div class="lista-bloco not-content" data-lista="habilidades">
+	<CardFilters
+		name="habilidades"
+		searchLabel="Nome ou efeito…"
+		chips={['classe', 'Classe', chips]}
+		selects={[
+			['nivel', 'Nível', [['', 'Todos'], ['1', '1'], ['2', '2'], ['3', '3']]],
+			['ativa', 'Tipo', [['', 'Ativas e passivas'], ['ativa', 'Só ativas'], ['passiva', 'Só passivas']]],
+		]}
+		orders={[['nome', 'Nome'], ['nivel', 'Nível'], ['rec', 'Recarga']]}
+		orderLabel="Por classe"
+	/>
+	<div class="cartas">
+		{
+			classes.map((c) => (
+				<>
+					<div class={`classe-cab cl-${c.id}`} data-grupo={c.id}>
+						<BookImage folder="classes" name={c.id} width={192} class="retrato" />
+						<div>
+							<h3 id={slug(c.name)}>{c.name}</h3>
+							<p>Ramos: {c.branches.join(' e ')}.</p>
+						</div>
+					</div>
+					{skills.skills.filter((s) => s.class === c.id).map((s) => <SkillCard skill={s} classId={c.id} sub={c.name} />)}
+				</>
+			))
+		}
+		{
+			itemSkills.length > 0 && (
+				<>
+					<div class="classe-cab cl-item" data-grupo="item">
+						<div>
+							<h3 id="habilidades-de-item">Habilidades que vêm de item</h3>
+							<p>Não ocupam espaço: vêm junto com o item.</p>
+						</div>
+					</div>
+					{itemSkills.map((s) => <SkillCard skill={s} classId="item" sub="De item" fromItem={itemById[s.item!]?.name} />)}
+					{alsoFromItem.map((it) => {
+						const s = skillById[it.skill!];
+						return <SkillCard skill={s} classId="item" sub={`De item · da classe ${className[s.class!]}`} fromItem={it.name} suffix="--do-item" />;
+					})}
+				</>
+			)
+		}
+	</div>
+	<p class="f-vazio" hidden>Nenhuma habilidade com esses filtros.</p>
+</div>

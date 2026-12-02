@@ -1,0 +1,73 @@
+---
+title: "Dados"
+---
+
+import DiceTable from '~/components/DiceTable.astro';
+import Figure from '~/components/Figure.astro';
+
+<a id="tipos"></a>
+Os dados da bolsa são d6 com faces diferentes. Todos usam as mesmas [faixas](../how-to-play/#faixas): 1 Falha, 2–3 Parcial, 4–5 Sucesso, 6 Crítico. Muda só quantas faces caem em cada faixa.
+
+<a id="fazer"></a>
+## Fazer os dados
+
+<a id="dados-prontos"></a>
+Com d6 comuns, uma cor por dado:
+
+| O d6 mostra | Básico (branco) | Firme (azul) | Ousado (vermelho) |
+|---|---|---|---|
+| 1 | 1 | 2 | 1 |
+| 2 | 2 | 3 | 1 |
+| 3 | 3 | 3 | 2 |
+| 4 | 4 | 4 | 5 |
+| 5 | 5 | 4 | 6 |
+| 6 | 6 | 5 | 6 |
+
+Vale o número da tabela, não o do d6.
+
+Outros jeitos:
+
+- **Dado liso** e caneta permanente.
+- **Adesivo** com as faces novas, sobre um d6 normal.
+
+:::tip[Dica]
+Pinte cada face com a cor da faixa.
+:::
+
+<a id="raridade"></a>
+## Raridade e limites da bolsa
+
+Mesma escala dos [itens](../equipment/#raridade). Quanto mais raro, mais faces boas.
+
+| Raridade | Na bolsa | Preço |
+|---|---|---|
+| ⚪ Comum | sem limite | 30 🪙 |
+| 🔵 Raro | até 3 | 100 🪙 |
+| 🟣 Épico | só 1 | 200 🪙 |
+| 🟠 Lendário | não há | — |
+
+<a id="limites"></a>
+A bolsa se monta com **3 dados por personagem** ([A bolsa e a mão](../how-to-play/#bolsa)).
+
+:::note[Exemplo]
+Grupo de 4, bolsa de 12.\
+**Pode ter 1 Épico, 3 Raros e 8 Comuns; não pode ter 4 Raros.**
+:::
+
+<a id="comprar"></a>
+- Os dados novos vêm quando o Mestre der ou vender. Nenhum inimigo deixa dado.
+- O dado novo vai para o **inventário** do grupo, fora da bolsa.
+- Fora do combate, os jogadores escolhem do inventário quais dados entram na bolsa. Os outros ficam guardados.
+
+## Como ler
+
+Dado e raridade · as 6 faces, na cor da faixa · chance de cada faixa · face média · risco · jeito e se começa na bolsa.
+
+A face média não muda o dano. É a [dificuldade](../combat/#forca) média dos efeitos que o dado põe.
+
+<Figure id="dados-planificados" alt={"Os dados Básico, Firme e Ousado abertos em cruz, cada face pintada com a cor da faixa."} />
+
+<a id="lista"></a>
+## Os dados
+
+<DiceTable />

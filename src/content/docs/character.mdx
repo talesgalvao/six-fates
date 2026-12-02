@@ -1,0 +1,87 @@
+---
+title: "Personagem"
+---
+
+import Figure from '~/components/Figure.astro';
+
+Os atributos estão em [Como jogar](../how-to-play/#atributos).
+
+## Classes
+
+| Classe | Vida | Vida por nível | Arma | Pontos sugeridos | Papel |
+|---|---|---|---|---|---|
+| **Guerreiro** | 24 | +3 | Espada: ⚔ corpo a corpo, Força | Força 2, Destreza 1 | segura a frente |
+| **Paladino** | 24 | +3 | Martelo: ⚔ corpo a corpo, Força | Força 2, Carisma 1 | protege quem está atrás |
+| **Ladina** | 22 | +2 | Adagas: ⚔ corpo a corpo, Destreza | Destreza 2, Constituição 1 | sangra e marca |
+| **Clériga** | 22 | +2 | Símbolo sagrado: ✨ ☀ à distância, Inteligência | Carisma 2, Inteligência 1 | cura e revive |
+| **Maga** | 20 | +1 | Cajado: ✨ à distância, Inteligência | Inteligência 2, Constituição 1 | dano em todos e controle |
+
+<a id="vida"></a>
+**Vida máxima** = Vida da classe + Constituição + Vida por nível (do nível 2 em diante). A cura não passa da Vida máxima.
+
+A Vida passa de um combate para o outro e enche quando o Mestre deixar o grupo descansar. No descanso também se sobe de nível e se trocam as habilidades levadas, e os dados do [teste de perícia](../how-to-play/#pericia) voltam para a bolsa.
+
+## Habilidades
+
+<a id="ativa-passiva"></a>
+- **Ativa:** vale na vez, como a Ação, e rola dado de teste.
+- **Passiva:** vale sempre, sem dado de teste. É mais fraca que uma ativa.
+
+<a id="espacos"></a>
+O personagem leva **3 habilidades** ao combate, ativas ou passivas. Atacar e Defender não ocupam espaço. O jogador troca as 3 só no descanso.
+
+<a id="minimo"></a>
+**Requisito:** mínimo num atributo para levar a habilidade: 1 no nível 1, 2 nos níveis 2 e 3, 1 a mais em algumas das maiores. Sem ele, sabe a habilidade, mas não a leva.
+
+<a id="montar"></a>
+## Montar a ficha
+
+1. Escolha a classe.
+2. Distribua 3 pontos nos atributos (no máximo 3 em um).
+3. Anote a Vida e o que cada ponto dá.
+4. Anote a arma da classe (1 dado de efeito) e a roupa simples (Armadura 0).
+5. Anote as 3 habilidades de nível 1 da classe, o **tronco** ([lista](../skills/#lista)), e confira o requisito de cada uma.
+6. Anote 1 Poção de cura. O grupo ganha 20 🪙 por personagem.
+
+## Ficha
+
+<Figure id="ficha-heroi" alt={"A ficha de um personagem Guerreiro de nível 1 preenchida, com setas para: o nome; a Vida 24; a ordem 1; os 5 atributos com os pontos (Força 2, Destreza 1, os outros 0); o bloqueio; Armadura ⚔ 0 e ✨ 0; os 3 espaços de habilidade (Racha-armadura ⏳3, Proteger aliado ⏳2, Puxão de corrente ⏳3), cada um com o lugar do ⏳ que falta; os 7 espaços de equipamento (Arma, Armadura, Cabeça, Mão, Botas, Acessório 1, Acessório 2); os 3 consumíveis; o ouro; a experiência; e a fila de efeitos, com 🩸 1 ⏳2 anotado."} caption={"A ficha de um Guerreiro de nível 1, preenchida."} />
+
+A ficha em branco está em [Para imprimir](../print/#ficha). O inimigo usa a mesma ficha.
+
+<a id="xp"></a>
+## Experiência e nível
+
+A experiência é do grupo. Cada inimigo vencido dá experiência igual ao [custo](../game-master/#orcamento): pequeno 1, comum 2, elite 6, chefe 12.
+
+- No fim do combate, some a de todos os vencidos e divida pelo número de personagens, arredondando para cima.
+- O resultado entra na experiência do grupo.
+- Inimigo que fugiu não dá nada. O Mestre pode dar mais.
+
+:::note[Exemplo]
+3 personagens vencem 2 Orcs saqueadores e 1 Rato da peste: 2 + 2 + 1 = 5; 5 ÷ 3 = 1,7.\
+**2 de experiência.**
+:::
+
+<a id="nivel"></a>
+Ao chegar na experiência da tabela, todos sobem juntos no próximo descanso.
+
+| Nível | Experiência | Pontos de atributo | Máximo por atributo | Habilidades que sabe |
+|---|---|---|---|---|
+| 1 | 0 | 3 | 3 | 3 |
+| 2 | 8 | 4 | 4 | 5 |
+| 3 | 20 | 5 | 5 | 7 |
+
+Em qualquer nível, o personagem leva 3 habilidades para o combate.
+
+## Ramos
+
+Cada classe tem 2 ramos. No nível 2, escolha um e aprenda as 2 primeiras habilidades dele; no nível 3, as outras 2.
+
+| Classe | Ramo 1 | Ramo 2 |
+|---|---|---|
+| Guerreiro | Tanque: aguenta | Agressivo: golpes grandes |
+| Paladino | Guarda: puxa os golpes | Castigo: luz de perto |
+| Ladina | Lâminas: sangra de perto | Sombras: enfraquece de longe |
+| Clériga | Cura | Luz: dano e 🔻 Enfraquecido |
+| Maga | Fogo: dano | Gelo: controle |

@@ -1,0 +1,165 @@
+---
+title: "Combate"
+---
+
+import Figure from '~/components/Figure.astro';
+
+O combate acontece num **tapete** com os dois lados frente a frente. Cada personagem e cada inimigo age na sua vez, com uma ação. O combate acaba quando um dos lados não tem mais ninguém de pé.
+
+<a id="filas"></a>
+## O tapete
+
+Cada lado tem 2 filas, **frente** e **trás**, de 4 lugares numerados. Quem fica na frente bate e apanha de perto; quem fica atrás só é alcançado de longe.
+
+<Figure id="mesa-filas" alt={"O tapete, com uma coluna marcada."} />
+
+| Alcance | Sai de | Alcança |
+|---|---|---|
+| **Corpo a corpo** | frente | a frente inimiga |
+| **🏹 À distância** | qualquer fila | qualquer fila |
+
+Se a frente fica vazia, ou só com caídos, a fila de trás vira a frente.
+
+<a id="comeco"></a>
+## Começar
+
+1. O Mestre põe os inimigos no tapete; depois, os jogadores põem os personagens.
+2. **Ordem:** age primeiro quem tem a maior [ordem](../how-to-play/#ficha). Empate: cada um rola 1 d6, e o maior vai antes. A ordem não muda até o fim.
+3. Valem as passivas e os itens que agem no começo do combate.
+
+<a id="fases"></a>
+## A vez
+
+Na ordem, cada personagem e cada inimigo faz a sua vez, sem interrupção. A vez tem 2 partes:
+
+1. **Começo:** os efeitos que ele tem acontecem, na ordem em que chegaram, e todo ⏳ dele desce 1 ([Duração](#duracao)). Se a Vida chega a 0, ele cai aqui.
+2. **Ação:** ele faz uma ação.
+
+Quando todos fizeram a sua vez, começa outra rodada, na mesma ordem.
+
+## Ações
+
+| Ação | Usa teste? | O que faz |
+|---|---|---|
+| **Atacar** | sim | Golpe com a arma. Pode usar sempre. |
+| **Defender** | sim | Ganha bloqueio de 1 dado de efeito, sem bônus. |
+| **Habilidade** | sim, a ativa | O que a [habilidade](../skills/) diz. |
+| **Consumível** | não | O que o [item](../equipment/#consumiveis) diz. |
+| **Mover** | não | Vai a um lugar vazio ou troca com um aliado, que não perde a vez. |
+| **Fugir** | sim | Falha: fica. Acerto: sai com todo o seu lado, caídos inclusive. |
+
+O [inimigo](../enemies/) tem as mesmas ações. O golpe dele é a habilidade.
+
+<a id="recarga"></a>
+**Recarga.** A habilidade forte não se usa toda vez. O ⏳ dela diz **quantas vezes suas faltam** para voltar: ao usar, anote o ⏳, mesmo com Falha; no Começo de cada vez sua, desce 1; no ⏳0, já pode usar de novo. Vale igual para o golpe do inimigo.
+
+<a id="conta"></a>
+## Resolver uma ação
+
+1. O jogador escolhe a ação, o alvo e o dado de teste. Rola e lê a [faixa](../how-to-play/#faixas).
+2. Se acertou, rola os dados de efeito. O dano passa pelas **defesas do alvo**, nesta ordem: elemento → bloqueio → Armadura.
+3. Depois do dano vem o efeito, se houver ([Efeitos](#efeitos)).
+
+<Figure id="conta-dano" alt={"Exemplo: 8 de dano de 🔥 contra quem resiste a fogo, com bloqueio 2 e Armadura mágica 1: 8 → 4 → 2 → 1."} />
+
+<a id="bloqueio"></a>
+## Bloqueio e Armadura
+
+Todo golpe é ⚔ físico ou ✨ mágico. São duas defesas diferentes:
+
+| | Bloqueio | Armadura |
+|---|---|---|
+| **De onde vem** | Defender, habilidades e itens | itens |
+| **Gasta?** | sim, o que segurou | não, é fixa |
+| **Segura** | ⚔ físico e ✨ mágico | só o do mesmo tipo |
+| **Máximo** | 6 | — |
+| **Dura** | até o fim do combate | sempre |
+
+- A Armadura nunca leva um golpe abaixo de 1. Só o bloqueio e a imunidade zeram um golpe.
+- O dano de 🩸 Sangra, 🌵 Espinhos e 💥 Detonar passa direto, sem bloqueio nem Armadura.
+- Metade arredonda para baixo, com mínimo 1.
+
+## Alvos
+
+A habilidade diz quem ela pega:
+
+| Alvo | Pega |
+|---|---|
+| **1 inimigo** · **todos** | um inimigo · todos os inimigos |
+| **Coluna** | o alvo e quem está atrás dele |
+| **⛓ Encadear** | o alvo e um vizinho da mesma fila |
+| **Você** · **1 aliado** · **outro aliado** | você · um do seu lado · um aliado, menos você |
+| **1 caído** | um aliado caído |
+
+<Figure id="alvos" alt={"Os lugares que cada alvo pega."} />
+
+<a id="varios-alvos"></a>
+Com **vários alvos**, rola uma vez só e cada alvo leva metade. Cada um tem as próprias defesas e escapa por conta própria.
+
+## Efeitos
+
+Muitos golpes fazem mais que dano: põem um **efeito** no alvo, como sangrar, perder a vez ou ficar marcado. O efeito vem escrito com símbolo, valor e duração: 🩸 2 ⏳3 é Sangra 2 por 3 vezes. O que cada um faz está em [Efeitos](../effects/).
+
+<a id="pegar"></a>
+**Quando pega.** O efeito vem com o acerto (Parcial, Sucesso ou Crítico), depois do dano. Efeito bom, como uma cura aos poucos, pega sempre. Efeito ruim dá ao alvo uma chance de escapar, mesmo o que acontece na hora, como ↕ Puxar. O bloqueio não segura efeito.
+
+<a id="escapar"></a>
+**Escapar.** Quem controla o alvo rola 1 d6 normal. <a id="forca"></a>Se tirar igual ou mais que a face do dado de teste do golpe, escapa; essa face é a **dificuldade** do efeito. Item sem teste traz a dificuldade escrita. Com Constituição 3 ou mais, o alvo rola 1 d6 a mais a cada 3 pontos e fica com o maior.
+
+<Figure id="escapar" alt={"Escapar de 🩸 com dificuldade 4: o alvo tem Constituição 3, rola 2 d6, tira 2 e 5 e fica com o 5."} />
+
+<a id="duracao"></a>
+**Duração.** No Começo de cada vez do afetado, o efeito acontece e o ⏳ desce 1. No ⏳0, sai. Alguns efeitos dizem outra duração no próprio texto.
+
+<a id="faixa"></a>
+**Mudar de faixa.** <a id="no-dado"></a>Alguns efeitos sobem ou descem 1 faixa no resultado do dado de teste:
+
+| Efeito | Muda |
+|---|---|
+| 🌀 Concentrar | o próximo teste de quem tem: sobe 1 |
+| 🎯 Marca | os golpes contra o marcado: sobem 1 |
+| 🔻 Enfraquecido | o próximo golpe de quem tem: desce 1 |
+| 💨 Esquiva | o próximo golpe contra quem tem: desce 1 |
+
+Eles se somam. A face 1 é sempre Falha, e nada passa de Crítico.
+
+<a id="resistir"></a>
+**Elementos.** Alguns golpes têm elemento: 🔥 fogo, ❄ gelo, ⚡ raio, ☀ luz ou 🌑 sombra. A ficha do alvo diz como ele reage:
+
+- **Resiste:** leva metade. Contra efeito, escapa com metade da dificuldade.
+- **Fraco:** leva o dano e mais metade.
+- **Imune:** não leva nada, e o efeito nem pega.
+
+Resiste e fraco juntos dão normal. Imune ganha de tudo.
+
+<a id="igual"></a><a id="como-sai"></a>
+**Detalhes.** Se o alvo já tem o mesmo efeito, o novo é ignorado. Um efeito sai quando acaba o ⏳, quando uma habilidade o tira, quando o afetado cai e no fim do combate.
+
+## Cair
+
+Com 0 de Vida, o personagem ou o inimigo cai e fica assim até o fim do combate.
+
+- Fica no lugar, e ninguém entra nele. Não protege quem está atrás.
+- Perde a vez, os efeitos e o bloqueio. As recargas param.
+- Só uma habilidade de reviver o traz de volta, no mesmo lugar e na mesma ordem.
+
+## Fugir
+
+- **Os personagens fogem:** saem com a Vida que têm. O combate fica para depois, com os inimigos inteiros, e o Mestre diz para onde o grupo vai.
+- **O último inimigo foge:** o grupo vence, mas quem fugiu não dá nada e pode voltar.
+
+<a id="fim"></a>
+## Fim do combate
+
+- Personagem caído levanta com 1 de Vida. Inimigo caído sai.
+- Acabam o bloqueio, os efeitos e as recargas. A Vida que sobrou fica.
+- A mão e os usados voltam à bolsa, menos os dados do [teste de perícia](../how-to-play/#pericia).
+- Se todos os personagens caíram, o [Mestre decide](../game-master/#todos-caem) o que acontece.
+
+**Vitória.** Cada inimigo vencido dá prêmios pelo [custo](../game-master/#orcamento) dele, que está na ficha: pequeno 1, comum 2, elite 6, chefe 12.
+
+- **Experiência:** o custo. Some a de todos os vencidos, divida pelo número de personagens e arredonde para cima. O resultado vai para a [experiência do grupo](../character/#xp).
+- **Ouro:** custo × d6 🪙, para o grupo.
+- **Drop:** role 1 d6 para cada item que ele carregava. O item cai com 6; na elite, com 5–6; no chefe, com 4–6.
+
+Quem age 2 vezes, por causa de um item, faz 2 ações depois de um Começo só e tira um segundo dado da mão. Sem ele, só ação sem teste.

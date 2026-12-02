@@ -1,0 +1,30 @@
+---
+// [[LISTA:monstros]]: as fichas de todos os inimigos, por tipo, com filtros.
+import CardFilters from './CardFilters.astro';
+import EnemySheet from './EnemySheet.astro';
+import { enemies } from '~/lib/book';
+---
+
+<div class="lista-bloco not-content" data-lista="inimigos">
+	<CardFilters
+		name="inimigos"
+		searchLabel="Nome, golpe ou efeito…"
+		chips={['grupo', 'Tipo', [['', 'Todos', ''], ...enemies.groups.map((g) => [g.id, g.name, ''] as [string, string, string])]]}
+		selects={[['fila', 'Fila', [['', 'Frente e trás'], ['frente', 'Frente'], ['tras', 'Trás']]]]}
+		orders={[['nome', 'Nome'], ['custo', 'Custo'], ['ordem', 'Ordem'], ['vida', 'Vida no nível 1']]}
+		orderLabel="Por tipo"
+	/>
+	<div class="cartas fichas">
+		{
+			enemies.groups.map((g) => (
+				<>
+					<div class="classe-cab grupo-cab" data-grupo={g.id}>
+						<h3 id={g.id} class="grupo-monstros">{g.name}</h3>
+					</div>
+					{enemies.enemies.filter((m) => m.group === g.id).map((m) => <EnemySheet enemy={m} />)}
+				</>
+			))
+		}
+	</div>
+	<p class="f-vazio" hidden>Nenhum inimigo com esses filtros.</p>
+</div>

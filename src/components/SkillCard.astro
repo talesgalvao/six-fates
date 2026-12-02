@@ -1,0 +1,64 @@
+---
+// Cartão de habilidade, no molde da figura "habilidade-anotada": nome no alto, campos em pares e "O que faz" embaixo.
+import BookImage from './BookImage.astro';
+import { ELEM, RANGE, TYPE_LOW, inl, semAcento } from '~/lib/book';
+
+interface Props {
+	skill: any;
+	classId: string; // a cor do cartão: guerreiro, ladina, clerigo, maga, paladino ou item
+	sub: string; // a linha de baixo do nome
+	fromItem?: string; // nome do item que dá a habilidade
+	suffix?: string; // o mesmo cartão de novo (habilidade de classe que um item também dá)
+}
+const { skill: h, classId, sub, fromItem, suffix = '' } = Astro.props;
+const id = h.id + suffix;
+const rec = h.recharge || 0;
+const onde: [string, string] = fromItem
+	? ['Vem do item', fromItem]
+	: ['Nível e ramo', `Nível ${h.level}` + (h.branch === 'tronco' ? ' · tronco' : ` · ramo ${h.branch || ''}`)];
+const cells: [string, string, string][] = [
+	['Uso', h.passive ? 'Passiva' : 'Ativa', 'hf-uso'],
+	['Usa dado de teste', h.passive ? 'não' : 'sim', ''],
+	['Tipo', inl(TYPE_LOW[h.type] || '—'), ''],
+	['Recarga', rec ? inl(`⏳ ${rec}`) : '—', ''],
+	['Elemento', h.element ? inl(ELEM[h.element]) : 'nenhum', ''],
+	['Dado de efeito', inl(h.effectDice), ''],
+	['Requisito', h.requirement ? inl(h.requirement) : 'nenhum', ''],
+	['Alvo', inl(h.target), ''],
+	['Alcance', h.range ? inl(RANGE[h.range]) : '—', ''],
+	[onde[0], inl(onde[1]), ''],
+];
+const data = {
+	'data-grupo': classId,
+	'data-tipo': 'Habilidade',
+	'data-classe': classId,
+	'data-nivel': String(h.level || 0),
+	'data-ativa': h.passive ? 'passiva' : 'ativa',
+	'data-o-nome': semAcento(h.name),
+	'data-o-nivel': String(h.level || 99),
+	'data-o-rec': String(rec),
+};
+---
+
+<article class={`carta ficha-hab hab cl-${classId}`} id={id} data-id={id} {...data}>
+	<header class="hf-cab">
+		<BookImage folder="skills" name={h.image} width={112} class={`ico cl-${classId}`} />
+		<div><h4 class="hab-nome">{h.name}</h4><p class="hab-classe" set:html={inl(sub)} /></div>
+	</header>
+	<div class="hf-grade">
+		{cells.map(([r, v, c]) => (
+			<div class={`hf-cel ${c}`}>
+				<span class="hf-rot">{r}</span>
+				<span class="hf-val" set:html={v} />
+			</div>
+		))}
+	</div>
+	{
+		h.text && (
+			<div class="hf-faz">
+				<span class="hf-rot">O que faz</span>
+				<p set:html={inl(h.text)} />
+			</div>
+		)
+	}
+</article>

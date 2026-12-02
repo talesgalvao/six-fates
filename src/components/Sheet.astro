@@ -1,0 +1,43 @@
+---
+// O desenho comum das fichas (personagem e inimigo): cabeçalho (slot), números grandes, os 5 atributos e as seções.
+import { inl } from '~/lib/book';
+import type { Num, Section } from '~/lib/sheets';
+
+interface Props {
+	classes: string;
+	nums: Num[];
+	attrs: Num[];
+	sections: Section[];
+	data?: Record<string, string | number>;
+}
+const { classes, nums, attrs, sections, data = {} } = Astro.props;
+const nota = (nt: string) => (nt ? `<small>${nt.includes('<') ? nt : inl(nt)}</small>` : '');
+---
+
+<article class={`ficha not-content ${classes}`} {...data}>
+	<slot />
+	<div class="f-nums">
+		{nums.map(([r, v, nt]) => <div class="f-num"><span class="f-rot" set:html={inl(r)} /><b set:html={String(v)} /><Fragment set:html={nota(nt)} /></div>)}
+	</div>
+	<div class="f-attrs">
+		{
+			attrs.map(([r, v, nt]) => (
+				<div class="f-attr">
+					<span class="f-rot"><span class="f-l">{r}</span><abbr class="f-c" title={r}>{r.slice(0, 3)}</abbr></span>
+					<b set:html={String(v)} />
+					<Fragment set:html={nota(nt)} />
+				</div>
+			))
+		}
+	</div>
+	{
+		sections
+			.filter(([, h]) => h)
+			.map(([t, h, c]) => (
+				<section class:list={['f-sec', c]}>
+					<h5 class="f-tit">{t}</h5>
+					<Fragment set:html={h} />
+				</section>
+			))
+	}
+</article>

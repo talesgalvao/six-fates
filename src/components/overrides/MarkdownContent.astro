@@ -1,0 +1,13 @@
+---
+// O corpo da página, como no Starlight, mais o que o livro põe em toda página:
+// o marcador do fim do corpo (para o acabamento do src/middleware.ts), os ícones, as dicas e os scripts.
+import Default from '@astrojs/starlight/components/MarkdownContent.astro';
+import IconSprite from '../IconSprite.astro';
+import SymbolTips from '../SymbolTips.astro';
+import PageScripts from '../PageScripts.astro';
+---
+
+<Default><slot /></Default><span data-book-end hidden></span>
+<IconSprite />
+<SymbolTips />
+<PageScripts />

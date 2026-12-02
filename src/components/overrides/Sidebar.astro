@@ -1,0 +1,14 @@
+---
+// O menu do Starlight, com o atalho da Consulta rápida no alto e as 4 faixas do dado embaixo.
+import Default from '@astrojs/starlight/components/Sidebar.astro';
+import { url } from '~/lib/book';
+---
+
+<a class="atalho-consulta" href={url('/quick-reference/')}>
+	<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M14 3v5h5M9 12h7M9 16h7"></path></svg>
+	Consulta rápida
+</a>
+<Default />
+<div class="faixas-mini" role="img" aria-label="As faixas do dado: face 1 é Falha, 2 e 3 Parcial, 4 e 5 Sucesso, 6 Crítico">
+	<span class="fx-falha"><b>1</b>Falha</span><span class="fx-parcial"><b>2–3</b>Parcial</span><span class="fx-sucesso"><b>4–5</b>Sucesso</span><span class="fx-critico"><b>6</b>Crítico</span>
+</div>

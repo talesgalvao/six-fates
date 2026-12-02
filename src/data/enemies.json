@@ -1,0 +1,2343 @@
+{
+  "_about": "Inimigos. \"image\" é o nome do arquivo em src/assets/images/enemies/. \"levels\" é a tabela por nível; a linha do nível 1 dá a Vida da ficha. Os prêmios (experiência, ouro, drop) saem do custo e do papel.",
+  "groups": [
+    {
+      "id": "comuns",
+      "name": "Comuns",
+      "type": "Comum"
+    },
+    {
+      "id": "variantes",
+      "name": "Variantes",
+      "type": "Variante"
+    },
+    {
+      "id": "elites",
+      "name": "Elites",
+      "type": "Elite"
+    },
+    {
+      "id": "chefes",
+      "name": "Chefes",
+      "type": "Chefe"
+    }
+  ],
+  "enemies": [
+    {
+      "id": "orc-saqueador",
+      "image": "frente",
+      "name": "Orc saqueador",
+      "group": "comuns",
+      "role": "comum de frente",
+      "cost": 2,
+      "row": "frente",
+      "order": 1,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 2,
+        "Destreza": 1,
+        "Constituição": 2,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "1",
+        "magical": "0",
+        "elements": "nenhum",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Pancada",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Pancada forte",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "3 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "Dano."
+        }
+      ],
+      "rules": [
+        "Traço do Machado, em todo golpe com ele: no Crítico, 🩸 Sangra 2 por 2 vezes."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Pancada",
+          "Pancada forte"
+        ],
+        "rows": [
+          [
+            "0",
+            "3",
+            "2d6+1",
+            "3d6+1"
+          ],
+          [
+            "1",
+            "5",
+            "2d6+2",
+            "3d6+2"
+          ],
+          [
+            "2",
+            "7",
+            "2d6+3",
+            "3d6+3"
+          ],
+          [
+            "3",
+            "9",
+            "2d6+4",
+            "3d6+4"
+          ],
+          [
+            "4",
+            "11",
+            "2d6+5",
+            "3d6+5"
+          ],
+          [
+            "5",
+            "13",
+            "2d6+5",
+            "3d6+5"
+          ]
+        ]
+      },
+      "manner": "Bate firme em quem está na frente; o golpe com recarga vai em quem o feriu por último.",
+      "playerTip": "Bater e aguentar. É o inimigo mais simples.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "machado",
+          "slot": "arma"
+        },
+        {
+          "rarity": "⚪",
+          "item": "couraca",
+          "slot": "armadura"
+        }
+      ]
+    },
+    {
+      "id": "goblin-tocaieiro",
+      "image": "tras",
+      "name": "Goblin tocaieiro",
+      "group": "comuns",
+      "role": "comum de trás, 🏹",
+      "cost": 2,
+      "row": "tras",
+      "order": 3,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 1,
+        "Inteligência": 1,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Destreza"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "1",
+        "elements": "fraco a 🔥 fogo",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Disparo",
+          "kind": "básico",
+          "typeRange": "⚔ físico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Destreza",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Disparo marcador",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Destreza",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🎯 Marca por 2 vezes. É a mesma coisa que o Marcar a presa da Ladina."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Disparo",
+          "Disparo marcador"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "1",
+            "4",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "2",
+            "6",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "3",
+            "8",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "4",
+            "9",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "11",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Marca um personagem e atira em quem está 🎯 marcado.",
+      "playerTip": "Alcançar a fila de trás (Ladina, Maga, Clériga, Bomba, ou o Puxão de corrente do Guerreiro); ele é fraco a 🔥 fogo.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "arco_marcador",
+          "slot": "arma"
+        }
+      ]
+    },
+    {
+      "id": "rato-da-peste",
+      "image": "pequeno",
+      "name": "Rato da peste",
+      "group": "comuns",
+      "role": "comum pequeno, na frente",
+      "cost": 1,
+      "row": "frente",
+      "order": 4,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 0,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "0",
+        "elements": "nenhum",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Mordida",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "🩸 Sangra 1 por 2 vezes."
+        },
+        {
+          "name": "Mordida na ferida",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "3 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🩸 Sangra 1 por 2 vezes."
+        }
+      ],
+      "rules": [
+        "O 🩸 Sangra é o traço das Adagas serrilhadas, que ele carrega."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Mordida",
+          "Mordida na ferida"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6",
+            "3d6"
+          ],
+          [
+            "1",
+            "3",
+            "2d6",
+            "3d6"
+          ],
+          [
+            "2",
+            "4",
+            "2d6+1",
+            "3d6+1"
+          ],
+          [
+            "3",
+            "6",
+            "2d6+2",
+            "3d6+2"
+          ],
+          [
+            "4",
+            "7",
+            "2d6+3",
+            "3d6+3"
+          ],
+          [
+            "5",
+            "8",
+            "2d6+4",
+            "3d6+4"
+          ]
+        ]
+      },
+      "manner": "Rápido; fareja sangue e morde quem já sangra.",
+      "playerTip": "Tirar o 🩸 Sangra (a Cura maior da Clériga) ou aguentar até ele passar; golpe em todos.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "adagas_serrilhadas",
+          "slot": "arma"
+        },
+        {
+          "rarity": "⚪",
+          "item": "botas_leves",
+          "slot": "botas"
+        }
+      ]
+    },
+    {
+      "id": "esqueleto-guardiao",
+      "image": "escudeiro",
+      "name": "Esqueleto guardião",
+      "group": "comuns",
+      "role": "comum de frente com escudo",
+      "cost": 2,
+      "row": "frente",
+      "order": 0,
+      "startBlock": 2,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 2,
+        "Destreza": 0,
+        "Constituição": 2,
+        "Inteligência": 2,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "2",
+        "magical": "0",
+        "elements": "fraco a ❄ gelo",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Golpe de escudo",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Empurrão com escudo",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🔻 Enfraquecido + ↕ empurra o personagem para a fila de trás."
+        },
+        {
+          "name": "Proteger aliado",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "1 dado de bloqueio",
+          "target": "outro aliado",
+          "recharge": 2,
+          "effect": "Em outro inimigo. É a mesma coisa que o Proteger aliado do Guerreiro, que também só vale em outro."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Golpe de escudo",
+          "Empurrão com escudo"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6+1",
+            "2d6+1"
+          ],
+          [
+            "1",
+            "4",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "2",
+            "5",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "3",
+            "7",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "4",
+            "8",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "10",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Salva o aliado que está quase caindo; empurra para trás quem o feriu.",
+      "playerTip": "Dano ✨ mágico (Maga, Clériga) ou ❄ gelo; matar o aliado ferido de uma vez, antes do bloqueio; alguém para voltar à frente quando ele empurra.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "couraca",
+          "slot": "armadura"
+        },
+        {
+          "rarity": "🔵",
+          "item": "escudo_de_guarda",
+          "slot": "mão"
+        }
+      ]
+    },
+    {
+      "id": "xama-goblin",
+      "image": "curandeiro",
+      "name": "Xamã goblin",
+      "group": "comuns",
+      "role": "comum de trás que cura",
+      "cost": 2,
+      "row": "tras",
+      "order": 1,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 1,
+        "Constituição": 1,
+        "Inteligência": 1,
+        "Carisma": 2
+      },
+      "risesPerLevel": [
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "1",
+        "elements": "nenhum",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Toque que fere",
+          "kind": "básico",
+          "typeRange": "✨ mágico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Cura",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico",
+          "effectDice": "2 dados de cura + bônus de Carisma",
+          "target": "1 aliado",
+          "recharge": 2,
+          "effect": "Cura 1 aliado. É a mesma coisa que a Cura da Clériga: cura simples, não tira efeito."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Toque que fere"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6"
+          ],
+          [
+            "1",
+            "4",
+            "2d6+1"
+          ],
+          [
+            "2",
+            "5",
+            "2d6+2"
+          ],
+          [
+            "3",
+            "7",
+            "2d6+3"
+          ],
+          [
+            "4",
+            "8",
+            "2d6+4"
+          ],
+          [
+            "5",
+            "10",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Cura o aliado com metade da Vida ou menos; senão, fere ao acaso.",
+      "playerTip": "🤐 Silêncio nele: tudo dele é ✨ mágico, e silenciado ele só move, foge ou se defende; ou matá-lo primeiro (Faca da sorte, magia ou Puxão de corrente).",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "manto",
+          "slot": "armadura"
+        },
+        {
+          "rarity": "⚪",
+          "item": "anel_de_vida",
+          "slot": "acessório"
+        },
+        {
+          "rarity": "🔵",
+          "item": "pingente_de_alivio",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "irmao-do-silencio",
+      "image": "antimagia",
+      "name": "Irmão do silêncio",
+      "group": "comuns",
+      "role": "comum de trás antimagia",
+      "cost": 2,
+      "row": "tras",
+      "order": 2,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 2,
+        "Constituição": 1,
+        "Inteligência": 2,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "2",
+        "elements": "resiste a 🔥 fogo",
+        "effects": "imune a 🤐 Silêncio",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Raio de sombra",
+          "kind": "básico",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Mordaça",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🤐 Silêncio por 2 vezes. É a mesma coisa que o Silenciar da Maga."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Raio de sombra",
+          "Mordaça"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6+1",
+            "2d6+1"
+          ],
+          [
+            "1",
+            "3",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "2",
+            "4",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "3",
+            "6",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "4",
+            "7",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "8",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Silencia quem o feriu com magia.",
+      "playerTip": "Dano ⚔ físico à distância (Ladina) ou abrir a frente para o corpo a corpo (ou puxá-lo); o Capuz do silêncio, ou esperar o 🤐 Silêncio passar.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "capuz_contra_silencio",
+          "slot": "cabeça"
+        },
+        {
+          "rarity": "⚪",
+          "item": "orbe",
+          "slot": "mão"
+        },
+        {
+          "rarity": "🔵",
+          "item": "anel_do_silencio",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "kobold-traicoeiro",
+      "image": "cruel",
+      "name": "Kobold traiçoeiro",
+      "group": "comuns",
+      "role": "comum de trás rápido e cruel, 🏹",
+      "cost": 2,
+      "row": "tras",
+      "order": 4,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 0,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Destreza"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "0",
+        "elements": "fraco a ☀ luz",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Dardo",
+          "kind": "básico",
+          "typeRange": "⚔ físico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Destreza",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Dardo que sangra",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Destreza",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🩸 Sangra 1 por 2 vezes. É a mesma coisa que o Corte sangrento da Ladina."
+        },
+        {
+          "name": "Esconder-se",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 0,
+          "effect": "💨 Esquiva, o próximo golpe de dano contra ele desce 1 faixa."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Dardo",
+          "Dardo que sangra"
+        ],
+        "rows": [
+          [
+            "0",
+            "3",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "1",
+            "5",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "2",
+            "8",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "3",
+            "10",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "4",
+            "12",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "14",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Age antes de todos e mira sempre o personagem de menor Vida.",
+      "playerTip": "Proteger o mais ferido (Proteger aliado, Escudo arcano, Provocar ou Cura); a luz da Clériga (ele é fraco a ☀ luz); depois que ele se esconde, gastar nele um golpe pequeno.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "botas_leves",
+          "slot": "botas"
+        },
+        {
+          "rarity": "⚪",
+          "item": "arco_curto",
+          "slot": "arma"
+        }
+      ]
+    },
+    {
+      "id": "ogro-quebra-ossos",
+      "image": "bruto",
+      "name": "Ogro quebra-ossos",
+      "group": "comuns",
+      "role": "comum de frente bruto e lento",
+      "cost": 2,
+      "row": "frente",
+      "order": 0,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 3,
+        "Destreza": 0,
+        "Constituição": 0,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "0",
+        "elements": "nenhum",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Pancada",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Pancada pesada",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "3 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🦴 Quebrar armadura: o personagem perde 1 de Armadura ⚔ física até o fim do combate (outro 🦴 Quebrar armadura nele é ignorado)."
+        },
+        {
+          "name": "Empurrão",
+          "kind": "outro",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "↕ empurra o personagem para a fila de trás. É a mesma coisa que o empurrão do Golpe protetor do Paladino."
+        },
+        {
+          "name": "Tomar fôlego",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 3,
+          "effect": "🌀 Concentrar, o próximo dado dele sobe 1 faixa. É a mesma coisa que o Concentrar o fogo da Maga."
+        }
+      ],
+      "rules": [
+        "Traço da Maça, em todo golpe com ela: no Crítico, 🔻 Enfraquecido."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Pancada",
+          "Pancada pesada",
+          "Empurrão"
+        ],
+        "rows": [
+          [
+            "0",
+            "4",
+            "2d6+2",
+            "3d6+2",
+            "2d6+2"
+          ],
+          [
+            "1",
+            "6",
+            "2d6+3",
+            "3d6+3",
+            "2d6+3"
+          ],
+          [
+            "2",
+            "9",
+            "2d6+4",
+            "3d6+4",
+            "2d6+4"
+          ],
+          [
+            "3",
+            "11",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5"
+          ],
+          [
+            "4",
+            "14",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "16",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Muita Vida e golpe pesado; age por último.",
+      "playerTip": "Controle: 🔻 Enfraquecido (Grito de guerra, Pó nos olhos, Clarão), ✖ Perder a vez (Golpe atordoante, Congelar), Provocar para mandar o golpe no Paladino, ou o Golpe protetor para empurrá-lo para trás.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "maca",
+          "slot": "arma"
+        },
+        {
+          "rarity": "⚪",
+          "item": "anel_de_vida",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "diabrete-agourento",
+      "image": "azarador",
+      "name": "Diabrete agourento",
+      "group": "comuns",
+      "role": "comum pequeno de trás que azara",
+      "cost": 1,
+      "row": "tras",
+      "order": 3,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 0,
+        "Inteligência": 1,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Destreza",
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "0",
+        "elements": "fraco a ❄ gelo",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Pedrinha",
+          "kind": "básico",
+          "typeRange": "⚔ físico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Destreza",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Mau-olhado",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 2,
+          "effect": "🎲 Troca de face \"2 vira 1\" no próximo dado de teste rolado para o personagem. É a mesma coisa que o Mau-olhado do Amuleto do azar."
+        },
+        {
+          "name": "Rir",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "🔻 Enfraquecido em 1 personagem, sem dano."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Pedrinha",
+          "Mau-olhado"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6+2",
+            "2d6"
+          ],
+          [
+            "1",
+            "3",
+            "2d6+3",
+            "2d6+1"
+          ],
+          [
+            "2",
+            "4",
+            "2d6+4",
+            "2d6+2"
+          ],
+          [
+            "3",
+            "6",
+            "2d6+5",
+            "2d6+3"
+          ],
+          [
+            "4",
+            "7",
+            "2d6+5",
+            "2d6+4"
+          ],
+          [
+            "5",
+            "8",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Estraga o próximo dado de um personagem e zomba de outro.",
+      "playerTip": "Escolher o dado sem 2; a Bênção da sorte da Clériga antes, porque efeito igual é ignorado; o Elmo espelhado; ou golpe em todos, porque ele é pequeno.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "arco_curto",
+          "slot": "arma"
+        },
+        {
+          "rarity": "🔵",
+          "item": "amuleto_do_azar",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "orc-veterano",
+      "image": "lanceiro",
+      "name": "Orc veterano",
+      "group": "variantes",
+      "role": "comum de frente com lança, variante do Orc saqueador",
+      "cost": 2,
+      "row": "frente",
+      "order": 1,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 2,
+        "Destreza": 1,
+        "Constituição": 2,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "1",
+        "magical": "0",
+        "elements": "nenhum",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Estocada",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Estocada na coluna",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "coluna",
+          "recharge": 3,
+          "effect": "Cada um leva metade. É a mesma coisa que a Dança das lâminas da Ladina."
+        },
+        {
+          "name": "Firmar a lança",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 3,
+          "effect": "🌀 Concentrar."
+        }
+      ],
+      "rules": [
+        "Muda: o jeito (a coluna no lugar da guarda)."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Estocada",
+          "Estocada na coluna"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6+1",
+            "2d6+1"
+          ],
+          [
+            "1",
+            "4",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "2",
+            "6",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "3",
+            "8",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "4",
+            "9",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "11",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Fura a coluna quando um personagem da frente tem alguém atrás na mesma coluna.",
+      "playerTip": "Montar a formação antes do combate: não pôr a Maga atrás do Guerreiro na mesma coluna.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "couraca",
+          "slot": "armadura"
+        },
+        {
+          "rarity": "🔵",
+          "item": "lanca",
+          "slot": "arma"
+        }
+      ]
+    },
+    {
+      "id": "goblin-piromaniaco",
+      "image": "tras_fogo",
+      "name": "Goblin piromaníaco",
+      "group": "variantes",
+      "role": "comum de trás que cospe fogo, variante do Goblin tocaieiro",
+      "cost": 2,
+      "row": "tras",
+      "order": 3,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 1,
+        "Inteligência": 1,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "1",
+        "elements": "imune a 🔥 fogo, fraco a ❄ gelo",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Cuspe de fogo",
+          "kind": "básico",
+          "typeRange": "✨ mágico · 🔥 fogo · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Fagulhas",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · 🔥 fogo",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "todos",
+          "recharge": 4,
+          "effect": "Cada um leva metade. É a mesma coisa que a Bola de fogo da Maga."
+        },
+        {
+          "name": "Tomar ar",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 3,
+          "effect": "🌀 Concentrar."
+        }
+      ],
+      "rules": [
+        "Muda: o tipo e o elemento (✨ mágico 🔥 fogo, imune a 🔥 fogo)."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Cuspe de fogo",
+          "Fagulhas"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6",
+            "2d6"
+          ],
+          [
+            "1",
+            "3",
+            "2d6+1",
+            "2d6+1"
+          ],
+          [
+            "2",
+            "4",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "3",
+            "6",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "4",
+            "7",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "5",
+            "8",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Cospe fogo em quem está 🎯 marcado.",
+      "playerTip": "❄ gelo ou ⚔ físico, porque 🔥 fogo não entra. O 🔥 fogo dele também tira dos personagens o 💧 Molhado e o ✖❄ Perder a vez de gelo.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "cajado_de_brasa",
+          "slot": "arma"
+        },
+        {
+          "rarity": "🔵",
+          "item": "anel_das_chamas",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "esqueleto-campeao",
+      "image": "desafiante",
+      "name": "Esqueleto campeão",
+      "group": "variantes",
+      "role": "comum de frente que provoca, variante do Esqueleto guardião",
+      "cost": 2,
+      "row": "frente",
+      "order": 1,
+      "startBlock": 0,
+      "escapeDice": 3,
+      "attributes": {
+        "Força": 2,
+        "Destreza": 1,
+        "Constituição": 3,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "1",
+        "magical": "1",
+        "elements": "fraco a 🔥 fogo",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Golpe de clava",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Provocação",
+          "kind": "com recarga",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "Provocar 1 personagem. É a mesma coisa que o Provocar do Paladino."
+        }
+      ],
+      "rules": [
+        "Muda: o jeito (provoca no lugar de proteger) e o elemento."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Golpe de clava"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6+1"
+          ],
+          [
+            "1",
+            "4",
+            "2d6+2"
+          ],
+          [
+            "2",
+            "6",
+            "2d6+3"
+          ],
+          [
+            "3",
+            "8",
+            "2d6+4"
+          ],
+          [
+            "4",
+            "9",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "11",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Puxa os golpes do grupo para ele, longe do Xamã goblin e do Kobold traiçoeiro.",
+      "playerTip": "Golpe em todos (o Provocar só puxa golpe de 1 alvo); Constituição para escapar; 🔥 fogo.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "capuz",
+          "slot": "cabeça"
+        },
+        {
+          "rarity": "🔵",
+          "item": "estandarte_de_desafio",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "irmao-da-geada",
+      "image": "gelido",
+      "name": "Irmão da geada",
+      "group": "variantes",
+      "role": "comum de trás que congela, variante do Irmão do silêncio",
+      "cost": 2,
+      "row": "tras",
+      "order": 2,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 2,
+        "Constituição": 1,
+        "Inteligência": 1,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "1",
+        "elements": "imune a ❄ gelo, fraco a 🔥 fogo",
+        "effects": "imune a ✖ Perder a vez",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Lasca de gelo",
+          "kind": "básico",
+          "typeRange": "✨ mágico · ❄ gelo · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Congelar",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · ❄ gelo · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 4,
+          "effect": "✖ Perder a vez por 1 vez (anote ✖❄ Perder a vez de gelo). É a mesma coisa que o Congelar da Maga."
+        },
+        {
+          "name": "Neblina",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 0,
+          "effect": "💨 Esquiva."
+        }
+      ],
+      "rules": [
+        "Muda: o elemento (❄ gelo no lugar de 🌑 sombra) e o jeito (congela no lugar de silenciar)."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Lasca de gelo",
+          "Congelar"
+        ],
+        "rows": [
+          [
+            "0",
+            "2",
+            "2d6",
+            "2d6"
+          ],
+          [
+            "1",
+            "4",
+            "2d6+1",
+            "2d6+1"
+          ],
+          [
+            "2",
+            "6",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "3",
+            "8",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "4",
+            "9",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "5",
+            "11",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Congela quem está 💧 Molhado.",
+      "playerTip": "🔥 fogo (Bomba, Bola de fogo), que também tira o ✖❄ Perder a vez de gelo; derrubá-lo antes que ele congele alguém; Constituição.",
+      "drops": [
+        {
+          "rarity": "⚪",
+          "item": "amuleto_quente",
+          "slot": "acessório"
+        },
+        {
+          "rarity": "🔵",
+          "item": "elmo_forrado",
+          "slot": "cabeça"
+        },
+        {
+          "rarity": "⚪",
+          "item": "cajado_de_gelo",
+          "slot": "arma"
+        }
+      ]
+    },
+    {
+      "id": "minotauro-furioso",
+      "image": "elite",
+      "name": "Minotauro furioso",
+      "group": "elites",
+      "role": "elite de frente",
+      "cost": 6,
+      "row": "frente",
+      "order": 2,
+      "startBlock": 1,
+      "escapeDice": 2,
+      "attributes": {
+        "Força": 3,
+        "Destreza": 2,
+        "Constituição": 3,
+        "Inteligência": 2,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força",
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "2",
+        "magical": "1",
+        "elements": "fraco a ☀ luz",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Golpe",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Investida",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "3 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 2,
+          "effect": "Dano."
+        },
+        {
+          "name": "Esmagar",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "4 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "Dano."
+        },
+        {
+          "name": "Berro",
+          "kind": "outro",
+          "typeRange": "✨ mágico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "todos",
+          "recharge": 4,
+          "effect": "🎲 Troca de face \"2 vira 1\" no próximo dado de teste de cada personagem; cada um leva metade."
+        }
+      ],
+      "rules": [
+        "**🌵 Espinhos 2** o combate todo: quem bate nele corpo a corpo perde 2.",
+        "**Regra do Amuleto da fúria** (o Lendário que ele carrega): com metade da Vida ou menos, o Parcial dele conta como Sucesso. O lado ruim (−3 de Vida) já está na Vida da ficha."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Golpe",
+          "Investida",
+          "Esmagar",
+          "Berro"
+        ],
+        "rows": [
+          [
+            "0",
+            "5",
+            "2d6+2",
+            "3d6+2",
+            "4d6+2",
+            "2d6+1"
+          ],
+          [
+            "1",
+            "8",
+            "2d6+3",
+            "3d6+3",
+            "4d6+3",
+            "2d6+2"
+          ],
+          [
+            "2",
+            "12",
+            "2d6+4",
+            "3d6+4",
+            "4d6+4",
+            "2d6+3"
+          ],
+          [
+            "3",
+            "15",
+            "2d6+5",
+            "3d6+5",
+            "4d6+5",
+            "2d6+4"
+          ],
+          [
+            "4",
+            "19",
+            "2d6+5",
+            "3d6+5",
+            "4d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "22",
+            "2d6+5",
+            "3d6+5",
+            "4d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Abre o combate com o Berro; com metade da Vida ou menos, esmaga.",
+      "playerTip": "Aguentar o golpe grande: bloqueio, Defender, 🔻 Enfraquecido e Provocar. Os 🌵 Espinhos cobram 2 de cada golpe corpo a corpo: vale bater de longe ou com poucos golpes grandes.",
+      "drops": [
+        {
+          "rarity": "🟠",
+          "item": "amuleto_da_furia",
+          "slot": "acessório"
+        },
+        {
+          "rarity": "⚪",
+          "item": "couraca",
+          "slot": "armadura"
+        },
+        {
+          "rarity": "⚪",
+          "item": "amuleto_de_guarda",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "tecela-das-sombras",
+      "image": "elite_rapida",
+      "name": "Tecelã das sombras",
+      "group": "elites",
+      "role": "elite de trás rápida de sombra (uma aranha)",
+      "cost": 6,
+      "row": "tras",
+      "order": 3,
+      "startBlock": 0,
+      "escapeDice": 1,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 2,
+        "Inteligência": 1,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Destreza",
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "1",
+        "elements": "fraco a ☀ luz, imune a 🌑 sombra",
+        "effects": "nenhum",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Lâmina de sombra",
+          "kind": "básico",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Golpe nas costas",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "3 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "Dano."
+        },
+        {
+          "name": "Adaga",
+          "kind": "outro",
+          "typeRange": "⚔ físico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Destreza",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "É o golpe que sobra se ela estiver 🤐 Silêncio."
+        },
+        {
+          "name": "Marca da sombra",
+          "kind": "outro",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🎯 Marca por 2 vezes. É a mesma coisa que o Marcar a presa da Ladina."
+        },
+        {
+          "name": "Sumir na sombra",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 0,
+          "effect": "💨 Esquiva."
+        }
+      ],
+      "rules": [
+        "**Regra das Botas do vento** (o Lendário que ela carrega): na primeira rodada de cada combate, ela age 2 vezes. O lado ruim (−2 de Vida) já está na Vida da ficha."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Lâmina de sombra",
+          "Golpe nas costas",
+          "Adaga",
+          "Marca da sombra"
+        ],
+        "rows": [
+          [
+            "0",
+            "8",
+            "2d6",
+            "3d6",
+            "2d6+2",
+            "2d6"
+          ],
+          [
+            "1",
+            "14",
+            "2d6+1",
+            "3d6+1",
+            "2d6+3",
+            "2d6+1"
+          ],
+          [
+            "2",
+            "20",
+            "2d6+2",
+            "3d6+2",
+            "2d6+4",
+            "2d6+2"
+          ],
+          [
+            "3",
+            "25",
+            "2d6+3",
+            "3d6+3",
+            "2d6+5",
+            "2d6+3"
+          ],
+          [
+            "4",
+            "31",
+            "2d6+4",
+            "3d6+4",
+            "2d6+5",
+            "2d6+4"
+          ],
+          [
+            "5",
+            "37",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Marca quem a ataca e, na vez seguinte, bate nas costas do marcado (o 🎯 Marca faz o golpe subir 1 faixa).",
+      "playerTip": "Proteger o marcado (bloqueio, Provocar, Cura); 🤐 Silêncio nela (fica só a Adaga) ou ✖ Perder a vez; dano ⚔ físico, porque ela não tem Armadura ⚔ física.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "arco_marcador",
+          "slot": "arma"
+        },
+        {
+          "rarity": "🟠",
+          "item": "botas_do_vento",
+          "slot": "botas"
+        },
+        {
+          "rarity": "⚪",
+          "item": "manto",
+          "slot": "armadura"
+        }
+      ]
+    },
+    {
+      "id": "vorlak-o-lich-da-tempestade",
+      "image": "chefe",
+      "name": "Vorlak, o Lich da Tempestade",
+      "group": "chefes",
+      "role": "chefe mágico, na frente",
+      "cost": 12,
+      "row": "frente",
+      "order": 2,
+      "startBlock": 0,
+      "escapeDice": 3,
+      "attributes": {
+        "Força": 1,
+        "Destreza": 2,
+        "Constituição": 3,
+        "Inteligência": 3,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "1",
+        "magical": "2",
+        "elements": "fraco a 🔥 fogo, resiste a ❄ gelo",
+        "effects": "imune a 🔻 Enfraquecido, **resiste a todos os efeitos**",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Faísca",
+          "kind": "básico",
+          "typeRange": "✨ mágico · ⚡ raio · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "Dano."
+        },
+        {
+          "name": "Raio de gelo",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · ❄ gelo · 🏹 à distância",
+          "effectDice": "3 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 4,
+          "effect": "✖ Perder a vez por 1 vez (anote ✖❄ Perder a vez de gelo)."
+        },
+        {
+          "name": "Tempestade",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · ⚡ raio · 🏹 à distância",
+          "effectDice": "4 dados de dano + bônus de Inteligência",
+          "target": "todos",
+          "recharge": 3,
+          "effect": "Cada um leva metade."
+        },
+        {
+          "name": "Onda",
+          "kind": "outro",
+          "typeRange": "✨ mágico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "todos",
+          "recharge": 0,
+          "effect": "💧 Molhado por 2 vezes; cada um leva metade."
+        },
+        {
+          "name": "Mordaça",
+          "kind": "outro",
+          "typeRange": "✨ mágico · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🤐 Silêncio por 2 vezes."
+        },
+        {
+          "name": "Concentrar",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "1 dado de bloqueio + bônus de Inteligência",
+          "target": "ele mesmo",
+          "recharge": 3,
+          "effect": "🌀 Concentrar. Não é ✨ mágico. É a mesma coisa que o Escudo arcano da Maga, com o 🌀 Concentrar."
+        }
+      ],
+      "rules": [
+        "**Regra do Cajado do inverno** (o Lendário que ele carrega): o personagem com ✖ Perder a vez que leva dano dele quebra o gelo e perde de novo o mesmo dano. O lado ruim (fraco a 🔥 fogo) já está na ficha."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Faísca",
+          "Raio de gelo",
+          "Tempestade",
+          "Onda",
+          "Mordaça"
+        ],
+        "rows": [
+          [
+            "0",
+            "8",
+            "2d6+2",
+            "3d6+2",
+            "4d6+2",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "1",
+            "14",
+            "2d6+3",
+            "3d6+3",
+            "4d6+3",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "2",
+            "20",
+            "2d6+4",
+            "3d6+4",
+            "4d6+4",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "3",
+            "26",
+            "2d6+5",
+            "3d6+5",
+            "4d6+5",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "4",
+            "32",
+            "2d6+5",
+            "3d6+5",
+            "4d6+5",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "38",
+            "2d6+5",
+            "3d6+5",
+            "4d6+5",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Molha o grupo e depois congela quem está 💧 Molhado; silencia quem o fere com magia.",
+      "playerTip": "Constituição contra o ✖ Perder a vez; 🔥 fogo na fraqueza; 🤐 Silêncio nele (silenciado, só sobra o Concentrar, mover, fugir e Defender); depois do Concentrar, bloqueio ou Defender.",
+      "drops": [
+        {
+          "rarity": "🟠",
+          "item": "cajado_do_inverno",
+          "slot": "arma"
+        },
+        {
+          "rarity": "⚪",
+          "item": "capuz",
+          "slot": "cabeça"
+        },
+        {
+          "rarity": "⚪",
+          "item": "amuleto_quente",
+          "slot": "acessório"
+        },
+        {
+          "rarity": "🔵",
+          "item": "anel_da_faisca",
+          "slot": "acessório"
+        }
+      ]
+    },
+    {
+      "id": "garra-rubra-o-lobisomem",
+      "image": "chefe_sangue",
+      "name": "Garra-Rubra, o Lobisomem",
+      "group": "chefes",
+      "role": "chefe de frente que fareja sangue",
+      "cost": 12,
+      "row": "frente",
+      "order": 0,
+      "startBlock": 0,
+      "escapeDice": 2,
+      "attributes": {
+        "Força": 3,
+        "Destreza": 2,
+        "Constituição": 3,
+        "Inteligência": 0,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Força"
+      ],
+      "defenses": {
+        "physical": "1",
+        "magical": "0",
+        "elements": "fraco a ❄ gelo",
+        "effects": "imune a ✖ Perder a vez, **resiste a todos os efeitos**",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Garra",
+          "kind": "básico",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 0,
+          "effect": "🧛 Roubo de Vida: ele recupera metade do dano (cura simples)."
+        },
+        {
+          "name": "Rasgar a ferida",
+          "kind": "com recarga",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "3 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🦴 Quebrar armadura, só em personagem com 🩸 Sangra."
+        },
+        {
+          "name": "Mordida que sangra",
+          "kind": "outro",
+          "typeRange": "⚔ físico · corpo a corpo",
+          "effectDice": "2 dados de dano + bônus de Força",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "🩸 Sangra 2 por 2 vezes."
+        },
+        {
+          "name": "Lamber as feridas",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "ele mesmo",
+          "recharge": 4,
+          "effect": "✚ Cura no tempo 3 por 3 vezes nele. Não é ✨ mágico, e não tira efeito."
+        },
+        {
+          "name": "Rugido",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "nenhum",
+          "target": "todos",
+          "recharge": 4,
+          "effect": "🔻 Enfraquecido em todos os personagens, sem dano. É a mesma coisa que o Grito de guerra do Guerreiro."
+        }
+      ],
+      "rules": [
+        "**Regra das Garras de ferro** (o Lendário que ele carrega): o golpe básico soma metade do bloqueio que ele tem. O lado ruim (−2 na ordem) já está na ordem da ficha."
+      ],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Garra",
+          "Rasgar a ferida",
+          "Mordida que sangra"
+        ],
+        "rows": [
+          [
+            "0",
+            "13",
+            "2d6+2",
+            "3d6+2",
+            "2d6+2"
+          ],
+          [
+            "1",
+            "23",
+            "2d6+3",
+            "3d6+3",
+            "2d6+3"
+          ],
+          [
+            "2",
+            "32",
+            "2d6+4",
+            "3d6+4",
+            "2d6+4"
+          ],
+          [
+            "3",
+            "42",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5"
+          ],
+          [
+            "4",
+            "51",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "61",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Marca a presa com 🩸 Sangra e depois rasga quem sangra; com metade da Vida, lambe as feridas.",
+      "playerTip": "Tirar o 🩸 Sangra (Cura maior) para o Rasgar ficar sem alvo; proteger a frente; dano concentrado quando ele lambe as feridas; ❄ gelo, que fere mais.",
+      "drops": [
+        {
+          "rarity": "🟠",
+          "item": "garras_de_ferro",
+          "slot": "arma"
+        },
+        {
+          "rarity": "⚪",
+          "item": "anel_de_vida",
+          "slot": "acessório"
+        },
+        {
+          "rarity": "⚪",
+          "item": "couraca",
+          "slot": "armadura"
+        }
+      ]
+    },
+    {
+      "id": "condessa-livia-a-vampira",
+      "image": "chefe_sombra",
+      "name": "Condessa Lívia, a Vampira",
+      "group": "chefes",
+      "role": "chefe de trás que amaldiçoa",
+      "cost": 12,
+      "row": "tras",
+      "order": 3,
+      "startBlock": 0,
+      "escapeDice": 2,
+      "attributes": {
+        "Força": 0,
+        "Destreza": 3,
+        "Constituição": 3,
+        "Inteligência": 3,
+        "Carisma": 0
+      },
+      "risesPerLevel": [
+        "Inteligência"
+      ],
+      "defenses": {
+        "physical": "0",
+        "magical": "2",
+        "elements": "fraco a ☀ luz, imune a 🌑 sombra",
+        "effects": "imune a 🤐 Silêncio, **resiste a todos os efeitos**",
+        "defend": "1 dado de bloqueio, sem bônus de atributo"
+      },
+      "attacks": [
+        {
+          "name": "Raio de sombra",
+          "kind": "básico",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "⛓ Encadear",
+          "recharge": 0,
+          "effect": "⛓ Encadear: o alvo e um vizinho da mesma fila; cada um leva metade."
+        },
+        {
+          "name": "Sombra que esmaga",
+          "kind": "com recarga",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "3 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 3,
+          "effect": "Dano."
+        },
+        {
+          "name": "Mau-olhado pesado",
+          "kind": "outro",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "1 inimigo",
+          "recharge": 2,
+          "effect": "🎲 Troca de face \"6 vira 5\" no próximo dado de teste rolado para o personagem."
+        },
+        {
+          "name": "Sombra em todos",
+          "kind": "outro",
+          "typeRange": "✨ mágico · 🌑 sombra · 🏹 à distância",
+          "effectDice": "2 dados de dano + bônus de Inteligência",
+          "target": "todos",
+          "recharge": 0,
+          "effect": "Cada um leva metade."
+        },
+        {
+          "name": "Escudo de sombra",
+          "kind": "outro",
+          "typeRange": "—",
+          "effectDice": "1 dado de bloqueio + bônus de Inteligência",
+          "target": "1 aliado",
+          "recharge": 3,
+          "effect": "Em 1 aliado da frente. É a mesma coisa que o Escudo arcano da Maga."
+        }
+      ],
+      "rules": [],
+      "levels": {
+        "header": [
+          "Nível",
+          "Vida",
+          "Raio de sombra",
+          "Sombra que esmaga",
+          "Mau-olhado pesado",
+          "Sombra em todos"
+        ],
+        "rows": [
+          [
+            "0",
+            "16",
+            "2d6+2",
+            "3d6+2",
+            "2d6+2",
+            "2d6+2"
+          ],
+          [
+            "1",
+            "27",
+            "2d6+3",
+            "3d6+3",
+            "2d6+3",
+            "2d6+3"
+          ],
+          [
+            "2",
+            "38",
+            "2d6+4",
+            "3d6+4",
+            "2d6+4",
+            "2d6+4"
+          ],
+          [
+            "3",
+            "50",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "4",
+            "61",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5",
+            "2d6+5"
+          ],
+          [
+            "5",
+            "72",
+            "2d6+5",
+            "3d6+5",
+            "2d6+5",
+            "2d6+5"
+          ]
+        ]
+      },
+      "manner": "Fica atrás dos ajudantes, protege a frente com escudo, amaldiçoa quem a fere e esmaga o amaldiçoado.",
+      "playerTip": "Romper a frente, ou puxá-la com o Puxão de corrente; escolher dado sem 6 depois do Mau-olhado, ou a Bênção da sorte antes; não deixar dois personagens frágeis lado a lado (⛓ Encadear); ☀ luz da Clériga.",
+      "drops": [
+        {
+          "rarity": "🔵",
+          "item": "amuleto_do_azar",
+          "slot": "acessório"
+        },
+        {
+          "rarity": "⚪",
+          "item": "orbe",
+          "slot": "mão"
+        },
+        {
+          "rarity": "🔵",
+          "item": "capuz_contra_silencio",
+          "slot": "cabeça"
+        }
+      ]
+    }
+  ]
+}

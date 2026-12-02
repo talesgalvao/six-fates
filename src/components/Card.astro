@@ -1,0 +1,53 @@
+---
+// Cartão de item, consumível e efeito: ícone e nome (com a linha de baixo), etiquetas, campos fixos,
+// "O que faz" e, por último, o lado ruim. Quem filtra e ordena é o script de CardList, pelos data-* do cartão.
+import { inl } from '~/lib/book';
+
+interface Props {
+	id: string;
+	classes: string;
+	group: string;
+	kind: string; // Item, Consumível, Efeito
+	filter?: Record<string, string | number>;
+	order?: Record<string, string | number>;
+	name: string;
+	sub?: string;
+	tags: string[];
+	fields: [string, string][]; // [rótulo, html]
+	texts: [string, string][]; // [rótulo, html]; o rótulo "Lado ruim" ganha a cor de alerta
+}
+const { id, classes, group, kind, filter = {}, order = {}, name, sub, tags, fields, texts } = Astro.props;
+const data: Record<string, string> = { 'data-id': id, 'data-grupo': group, 'data-tipo': kind };
+for (const [k, v] of Object.entries(filter)) data['data-' + k] = String(v);
+for (const [k, v] of Object.entries(order)) data['data-o-' + k] = String(v);
+---
+
+<article class:list={['carta', classes]} id={id} {...data}>
+	<header class="hab-cab">
+		<slot name="icon" />
+		<div><h4 class="hab-nome">{name}</h4><p class="hab-classe" set:html={sub ? inl(sub) : ''} /></div>
+	</header>
+	<p class="hab-tags">{tags.map((t) => <span class="tag" set:html={inl(t)} />)}</p>
+	{
+		fields.length > 0 && (
+			<dl class="hab-dados">
+				{fields.map(([r, v]) => (
+					<div>
+						<dt>{r}</dt>
+						<dd set:html={v} />
+					</div>
+				))}
+			</dl>
+		)
+	}
+	{
+		texts
+			.filter(([, v]) => v)
+			.map(([r, v]) => (
+				<div class:list={['hab-efeito', { 'lado-ruim': r === 'Lado ruim' }]}>
+					<p class="hab-rot">{r}</p>
+					<p set:html={v} />
+				</div>
+			))
+	}
+</article>

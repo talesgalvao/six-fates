@@ -1,0 +1,96 @@
+---
+// Ficha do personagem.
+//   <CharacterSheet />                  em branco (Para imprimir)
+//   <CharacterSheet ready="Guerreiro" /> a mesma ficha, preenchida com o personagem pronto da Primeira aventura
+import Sheet from './Sheet.astro';
+import { ATTR, ELEM, RANGE, TYPE_LOW, esc, inl, items, skills } from '~/lib/book';
+import { CLASS_LIFE, GAIN, LIN, dl, effectQueue, fixedTable, type Num, type Section } from '~/lib/sheets';
+
+// Os personagens prontos da Primeira aventura (os números da página Preparar): nível 1, só o kit da classe.
+const READY: Record<string, { cls: string; points: Record<string, number>; skills: string[]; group: boolean }> = {
+	Guerreiro: { cls: 'guerreiro', points: { Força: 2, Destreza: 1 }, skills: ['Racha-armadura', 'Proteger aliado', 'Puxão de corrente'], group: true },
+	Maga: { cls: 'maga', points: { Inteligência: 2, Constituição: 1 }, skills: ['Bola de fogo', 'Silenciar', 'Escudo arcano'], group: false },
+};
+
+interface Props {
+	ready?: string;
+}
+const { ready } = Astro.props;
+const r = ready ? READY[ready] : undefined;
+if (ready && !r) throw new Error(`CharacterSheet: não há personagem pronto "${ready}"`);
+
+const SLOTS = ['⚔ Arma', '🛡 Armadura', '👑 Cabeça', '✋ Mão', '👢 Botas', '💍 Acessório 1', '📿 Acessório 2'];
+const actionsHead = ['Ação', 'Ativa ou passiva', 'Tipo e alcance', 'Dado de efeito', 'Alvo', 'O que faz', '⏳ que falta'];
+const lifeTable =
+	fixedTable(['Classe', 'Vida no nível 1', 'A cada nível, do 2 em diante'], CLASS_LIFE.map(([c, v, g]) => [c, String(v), `+${g}`]), 'f-vida') +
+	'<p class="f-nota">Mais 1 de Vida por ponto de Constituição.</p>';
+const defNote = '<p class="f-nota">Em elementos e efeitos, anote a quem resiste, é imune ou é fraco.</p>';
+
+let header: string, nums: Num[], attrs: Num[], defesas: string, acoes: string, esp: string, cons: string, grupo: string;
+if (!r) {
+	header =
+		`<header class="f-cab"><div class="f-id"><p class="f-tipo">Personagem</p><h4>Nome ${LIN}</h4>` +
+		`<p class="papel">Classe ${LIN} · Jogador ${LIN}</p></div><div class="f-nivel"><span class="f-rot">Nível</span><b>&nbsp;</b></div></header>`;
+	nums = [['Vida (agora / máxima)', LIN + ' / ' + LIN, ''], ['Ordem', LIN, ''], ['Bloqueio (agora)', LIN, ''], ['Bloqueio no começo', LIN, 'dos itens'], ['Dados para escapar', LIN, '']];
+	attrs = ATTR.map((a) => [a, '&nbsp;', GAIN[a]]);
+	defesas = dl([['Armadura ⚔ física', LIN], ['Armadura ✨ mágica', LIN], ['Elementos', LIN], ['Efeitos', LIN]]) + defNote;
+	acoes = fixedTable(actionsHead, [['<b>Atacar</b> (a arma)', 'ativa', '', '', '', '', 'sem recarga'], ...[1, 2, 3].map((i) => [`<b>Habilidade ${i}</b>`, '', '', '', '', '', ''])], 'f-vazia f-acoes');
+	esp = fixedTable(['Espaço', 'Item', 'O que dá'], SLOTS.map((e) => [inl(e), '', '']), 'f-vazia f-esp');
+	cons = `<div class="f-fila f-cons">${[1, 2, 3].map((i) => `<span>Consumível ${i}</span>`).join('')}</div>`;
+	grupo = inl('Ouro 🪙 ') + LIN + ' · Experiência ' + LIN + ' · Dados fora da bolsa ' + LIN;
+} else {
+	const at = Object.fromEntries(ATTR.map((a) => [a, r.points[a] || 0]));
+	const vida = CLASS_LIFE.find(([c]) => c === ready)![1] + at['Constituição'];
+	const kit = (items.starterKit as Record<string, any>)[r.cls];
+	const arma = kit.weapon;
+	header =
+		`<header class="f-cab"><div class="f-id"><p class="f-tipo">Personagem</p><h4>Nome ${LIN}</h4>` +
+		`<p class="papel">Classe ${esc(ready)} · Jogador ${LIN}</p></div><div class="f-nivel"><span class="f-rot">Nível</span><b>1</b></div></header>`;
+	nums = [
+		['Vida (agora / máxima)', `${LIN} / ${vida}`, ''],
+		['Ordem', String(at['Destreza']), ''],
+		['Bloqueio (agora)', LIN, ''],
+		['Bloqueio no começo', '0', 'dos itens'],
+		['Dados para escapar', String(1 + Math.floor(at['Constituição'] / 3)), ''],
+	];
+	attrs = ATTR.map((a) => [a, String(at[a]), GAIN[a]]);
+	defesas =
+		dl([['Armadura ⚔ física', String(kit.outfit.armor.physical)], ['Armadura ✨ mágica', String(kit.outfit.armor.magical)], ['Elementos', 'nenhum'], ['Efeitos', 'nenhum']]) + defNote;
+	const taArma = [TYPE_LOW[arma.type], arma.element ? ELEM[arma.element] : '', RANGE[arma.range]].filter(Boolean).join(' · ');
+	const linhas = [[`<b>Atacar</b> (${esc(arma.name)})`, 'ativa', inl(taArma), inl(`${arma.dice} dado de dano + bônus de ${arma.attribute}`), '1 inimigo', 'Só o dano.', 'sem recarga']];
+	for (const nome of r.skills) {
+		const h = skills.skills.find((s) => s.name === nome && s.class === r.cls);
+		if (!h) throw new Error(`CharacterSheet: habilidade "${nome}" não está em skills.json`);
+		const ta = [TYPE_LOW[h.type || ''], h.element ? ELEM[h.element] : '', h.range ? RANGE[h.range] : ''].filter(Boolean).join(' · ') || '—';
+		linhas.push([`<b>${esc(nome)}</b>`, h.passive ? 'passiva' : 'ativa', inl(ta), inl(h.effectDice), inl(h.target), inl(h.text), h.recharge ? inl(`⏳${h.recharge} · `) + LIN : 'sem recarga']);
+	}
+	acoes = fixedTable(actionsHead, linhas, 'f-vazia f-acoes');
+	esp = fixedTable(
+		['Espaço', 'Item', 'O que dá'],
+		[
+			[inl('⚔ Arma'), esc(arma.name), inl(`${taArma}, ${arma.attribute}`)],
+			[inl('🛡 Armadura'), esc(kit.outfit.name), 'Armadura 0'],
+			...SLOTS.slice(2).map((e) => [inl(e), '', '']),
+		],
+		'f-vazia f-esp',
+	);
+	const pocao = items.consumables.find((c) => c.id === 'pocao')!.name;
+	cons = `<div class="f-fila f-cons"><span>${esc(pocao)}</span><span>Consumível 2</span><span>Consumível 3</span></div>`;
+	grupo = r.group
+		? inl('Ouro 🪙 ') + `<b>${20 * Object.keys(READY).length}</b>` + ' · Experiência <b>0</b> · Dados fora da bolsa ' + LIN
+		: inl('Ouro 🪙 ') + LIN + ' · Experiência ' + LIN + ' · Dados fora da bolsa ' + LIN;
+}
+const sections: Section[] = [
+	['Defesas', defesas, 'f-def'],
+	['Ações', acoes, ''],
+	['Equipamento', esp, 'f-meia'],
+	['Vida por classe', lifeTable, 'f-meia'],
+	['Consumíveis', cons, ''],
+	['Fila de efeitos', effectQueue(), ''],
+	['Do grupo (numa ficha só)', `<p>${grupo}</p>`, ''],
+];
+---
+
+<Sheet classes={`f-personagem ${r ? 'f-pronta' : 'f-branca'}`} nums={nums} attrs={attrs} sections={sections}>
+	<Fragment set:html={header} />
+</Sheet>

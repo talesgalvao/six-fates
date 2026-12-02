@@ -1,0 +1,73 @@
+---
+title: "Inimigos"
+---
+
+import EnemyList from '~/components/EnemyList.astro';
+import EnemyShortcuts from '~/components/EnemyShortcuts.astro';
+import Figure from '~/components/Figure.astro';
+
+<EnemyShortcuts />
+
+O Mestre controla os inimigos. Valem as regras dos personagens, com as diferenças abaixo.
+
+## Ficha
+
+<Figure id="ficha-monstro" alt={"A ficha do Orc saqueador, com setas para o papel e o custo, a Vida, a ordem, os atributos, as defesas, os golpes, a linha por nível, o jeito, a dica e o drop."} />
+
+Ao ser vencido, dá o que a ficha diz em Experiência, Ouro e Drop ([Fim do combate](../combat/#fim)). As fichas do primeiro combate estão em [Para imprimir](../print/#monstros).
+
+## Golpes
+
+**Golpe** é toda ação da ficha do inimigo: bater, curar, dar bloqueio, pôr efeito.
+
+- O **golpe básico** não tem recarga. É o Atacar dele.
+- Toda ficha tem pelo menos um **golpe com recarga** ⏳.
+- No inimigo de apoio, ele pode ser de cura ou de efeito.
+
+| | Regra |
+|---|---|
+| **Dados de efeito** | Normal 2, forte 3, muito forte 4. O golpe com recarga pode ser normal. |
+| **Atributo** | ✨ mágico: Inteligência. ⚔ corpo a corpo: Força. ⚔ à distância: Destreza. Cura: Carisma. |
+| **Recarga** | Golpe igual a uma habilidade de personagem tem a mesma recarga. |
+| **Arma** | Os golpes vêm dos itens que ele carrega, todos do drop. O golpe diz quantos dados rola; a arma dá atributo, tipo, alcance, elemento e traço ([A arma](../equipment/#arma)). |
+
+<a id="vez"></a>
+## A vez do inimigo
+
+Na Ação, o Mestre escolhe o golpe e o alvo, mostra o golpe e rola **1 d6 normal** como dado de teste. O resto é igual ao [personagem](../combat/#conta). Golpe de cura ou de bloqueio também rola os dados.
+
+<a id="nivel"></a>
+## Nível
+
+O nível vai de 0 a 5. O Mestre escolhe o nível e usa aquela linha da ficha.
+
+- O inimigo não sobe com o grupo. O equipamento dos personagens não conta.
+- No nível 1, cada atributo vai de 0 a 3.
+- A cada nível, o atributo dos golpes sobe 1 (teto: nível + 2, no máximo 5). A Vida cresce. Os dados não mudam.
+
+:::note[Exemplo]
+No nível 2, o Orc saqueador tem Vida 7 e Força 3.\
+**Pancada 2d6+3; Pancada forte 3d6+3.**
+:::
+
+<a id="elite-chefe"></a>
+## Elite e chefe
+
+Têm mais golpes.
+
+- A **elite** costuma carregar um 🟠 Lendário e usa a regra dele.
+- Todo **chefe** [resiste](../combat/#resistir) a todos os efeitos e é imune a um, diferente em cada chefe.
+
+<a id="escolher"></a>
+## Como o Mestre escolhe
+
+O Mestre escolhe golpe e alvo. O **jeito** da ficha é só a personalidade.
+
+:::tip[Dica]
+Bater sempre no personagem mais fraco deixa o combate bem mais duro.
+:::
+
+<a id="lista"></a>
+## Os inimigos
+
+<EnemyList />

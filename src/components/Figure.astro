@@ -1,0 +1,42 @@
+---
+// [[FIG:id|descrição|legenda]] do livro antigo: figura de src/assets/images/diagrams/<id>.png com legenda.
+// Sem legenda escrita, a legenda é a 1ª frase da descrição (encurtada).
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { inl } from '~/lib/book';
+
+interface Props {
+	id: string;
+	alt: string;
+	caption?: string;
+}
+const { id, alt, caption } = Astro.props;
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/diagrams/*.png', { eager: true });
+const img = all[`/src/assets/images/diagrams/${id}.png`]?.default;
+
+function shortCaption(desc: string): string {
+	let s = desc.split(/(?<=\.)\s/)[0].replace(/\.$/, '');
+	if (s.length > 170) {
+		const cuts = [...s.slice(0, 170).matchAll(/[,;] /g)]
+			.map((m) => m.index!)
+			.filter((c) => s.slice(0, c).split('(').length === s.slice(0, c).split(')').length && c > 60);
+		s = cuts.length ? s.slice(0, cuts[cuts.length - 1]) : s.slice(0, 170).replace(/\s+\S*$/, '');
+	}
+	return s.trim() + '.';
+}
+const leg = caption?.trim() || shortCaption(alt);
+---
+
+{
+	img ? (
+		<figure class="fig not-content">
+			<Image src={img} alt={alt} widths={[700, 1400]} sizes="(min-width: 1100px) 46rem, 100vw" format="webp" quality={82} />
+			<figcaption set:html={inl(leg)} />
+		</figure>
+	) : (
+		<figure class="falta not-content">
+			<div class="ph">Ilustração: {id}</div>
+			<figcaption>{alt}</figcaption>
+		</figure>
+	)
+}

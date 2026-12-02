@@ -1,0 +1,22 @@
+---
+// O rodapé do Starlight, mais os créditos dos ícones (game-icons.net, CC BY 3.0).
+import fs from 'node:fs';
+import path from 'node:path';
+import Default from '@astrojs/starlight/components/Footer.astro';
+
+const AUTORES: Record<string, string> = { lorc: 'Lorc', delapouite: 'Delapouite', 'carl-olsen': 'Carl Olsen', sbed: 'Sbed', zeromancer: 'Zeromancer' };
+const dir = path.join(process.cwd(), 'public', 'icons');
+const autores = [
+	...new Set(
+		fs.readdirSync(dir)
+			.filter((f) => f.endsWith('.svg'))
+			.map((f) => /<!-- ([\w-]+)\//.exec(fs.readFileSync(path.join(dir, f), 'utf8'))?.[1])
+			.filter((a): a is string => !!a)
+			.map((a) => AUTORES[a] || a),
+	),
+].sort();
+const quem = autores.length > 1 ? autores.slice(0, -1).join(', ') + ' e ' + autores[autores.length - 1] : autores.join('');
+---
+
+<Default />
+<p class="creditos">Ícones: <a href="https://game-icons.net" rel="noopener">game-icons.net</a>, licença CC BY 3.0, de {quem}.</p>

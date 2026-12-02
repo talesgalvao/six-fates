@@ -1,0 +1,19 @@
+---
+// Uma imagem do livro (src/assets/images/<pasta>/<nome>.png), otimizada pelo Astro.
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	folder: 'diagrams' | 'classes' | 'skills' | 'items' | 'enemies';
+	name: string;
+	width: number;
+	class?: string;
+	alt?: string;
+	loading?: 'lazy' | 'eager';
+}
+const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/*/*.png', { eager: true });
+const { folder, name, width, class: cls, alt = '', loading = 'lazy' } = Astro.props;
+const img = all[`/src/assets/images/${folder}/${name}.png`]?.default;
+---
+
+{img && <Image src={img} alt={alt} width={width} class={cls} loading={loading} format="webp" quality={82} />}

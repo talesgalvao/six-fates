@@ -1,0 +1,48 @@
+---
+// [[LISTA:efeitos]]: os efeitos em cartões. "Aparece em" sai dos textos de habilidades, itens e consumíveis.
+import Card from './Card.astro';
+import CardFilters from './CardFilters.astro';
+import { svgIcon } from '~/lib/postprocess';
+import { appearsIn, effects, inl, linkTo, semAcento } from '~/lib/book';
+import symbols from '~/data/symbols.json';
+
+const ROT: Record<string, string> = { bom: 'Efeito bom', ruim: 'Efeito ruim', 'os-dois': 'Bom ou ruim' };
+const hasIcon = new Set(symbols.symbols.filter((s) => s.icon).map((s) => s.symbol));
+// a nota que vem depois da tabela de efeitos (Markdown leve, um parágrafo)
+const note = effects.note ? `<p>${inl(effects.note)}</p>` : '';
+---
+
+<div class="lista-bloco not-content" data-lista="efeitos">
+	<CardFilters
+		name="efeitos"
+		searchLabel="Nome ou o que faz…"
+		chips={['cl', 'Bom ou ruim', [['', 'Todos', ''], ['bom', 'Bons', ''], ['ruim', 'Ruins', ''], ['os-dois', 'Bom ou ruim', '']]]}
+		orders={[['nome', 'Nome']]}
+	/>
+	<div class="cartas">
+		{
+			effects.effects.map((e) => (
+				<Card
+					id={e.id}
+					classes={`efeito ef-${e.kind}`}
+					group={e.kind}
+					kind="Efeito"
+					filter={{ cl: e.kind }}
+					order={{ nome: semAcento(e.name) }}
+					name={e.name}
+					sub="Efeito"
+					tags={[ROT[e.kind], ...(e.duration ? [e.duration] : [])]}
+					fields={[['Aparece em', appearsIn(e.symbol, e.name).map(([n, t]) => linkTo(n, t)).join(', ') || '—']]}
+					texts={[
+						['O que faz', inl(e.text)],
+						['Exemplo', inl(e.example)],
+					]}
+				>
+					<span slot="icon" class="ico-sim" set:html={e.symbol && hasIcon.has(e.symbol) ? svgIcon(e.symbol) : `<b class="ico-letra">${e.name.slice(0, 1)}</b>`} />
+				</Card>
+			))
+		}
+	</div>
+	<p class="f-vazio" hidden>Nenhum efeito com esses filtros.</p>
+</div>
+<Fragment set:html={note} />

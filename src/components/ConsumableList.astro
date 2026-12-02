@@ -1,0 +1,36 @@
+---
+// [[LISTA:consumiveis]]: os consumíveis em cartões.
+import BookImage from './BookImage.astro';
+import Card from './Card.astro';
+import CardFilters from './CardFilters.astro';
+import { ELEM, TYPE_TAG, inl, items, semAcento, slug } from '~/lib/book';
+---
+
+<div class="lista-bloco not-content" data-lista="consumiveis">
+	<CardFilters name="consumíveis" searchLabel="Nome ou o que faz…" orders={[['nome', 'Nome'], ['preco', 'Preço']]} />
+	<div class="cartas">
+		{
+			items.consumables.map((v) => (
+				<Card
+					id={slug(v.name)}
+					classes="item cons rar-comum"
+					group="cons"
+					kind="Consumível"
+					order={{ nome: semAcento(v.name), preco: v.price || 0 }}
+					name={v.name}
+					sub="Consumível"
+					tags={['Consumível', v.target, ...(v.type ? [TYPE_TAG[v.type]] : []), ...(v.element ? [ELEM[v.element]] : []), 'sem dado de teste']}
+					fields={[
+						['Dado de efeito', inl(v.effectDice)],
+						['Dificuldade', v.difficulty ? String(v.difficulty) : '—'],
+						['Preço', inl(`${v.price ?? '—'} 🪙`)],
+					]}
+					texts={[['O que faz', inl(v.text)]]}
+				>
+					<BookImage slot="icon" folder="items" name={v.id} width={112} class="ico rar-comum" />
+				</Card>
+			))
+		}
+	</div>
+	<p class="f-vazio" hidden>Nenhum consumível com esse nome.</p>
+</div>

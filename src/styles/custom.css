@@ -1,0 +1,443 @@
+/* O visual do livro: papel creme e tinta, claro e escuro, sobre o Starlight.
+   As cores do livro ficam nas variáveis --papel, --tinta etc.; as do Starlight (--sl-color-*) saem delas. */
+
+/* ---------- cores: escuro (o padrão do Starlight); o claro redefine abaixo ---------- */
+:root {
+	--papel: #1d1914; --papel-2: #26201a; --papel-3: #30281f; --tinta: #ece2cd; --tinta-2: #bfae8f; --linha: #4a3e30;
+	--acento: #e0805f; --acento-2: #e3a35c; --ok: #a5c46a; --ouro: #e2b84a;
+	/* faixas: Falha vermelho, Parcial laranja, Sucesso amarelo, Crítico verde */
+	--falha: #e0675a; --falha-tx: #1b130c; --parcial: #ee9a4e; --parcial-tx: #1b130c;
+	--sucesso: #f0cf5a; --sucesso-tx: #1b130c; --critico: #6fbf62; --critico-tx: #1b130c; --flash: #a8862a;
+	--sim-fundo: rgba(236, 226, 205, .13); --dica-fundo: #ece2cd; --dica-tx: #1d1914;
+	--fig-fundo: #3a3127; --fig-filtro: brightness(.82) contrast(1.05); --zoom-fundo: rgba(0, 0, 0, .95); --sombra: rgba(0, 0, 0, .5);
+	--rar-comum: #a79f92; --rar-raro: #5b8fd0; --rar-epico: #a565cc; --rar-lendario: #e39a33;
+	--risco-baixo: #7cc66c; --risco-medio: #f0cd55; --risco-alto: #f07a63;
+	--cl-guerreiro: #d0654c; --cl-ladina: #86b552; --cl-clerigo: #e6b845; --cl-maga: #b177c6; --cl-paladino: #6b93db; --cl-item: #c99260;
+	--ic-fisico: #e6dac2; --ic-magico: #c09cf0; --ic-fogo: #ff8a50; --ic-gelo: #7cc6f0; --ic-raio: #f3cd45; --ic-luz: #f5d36b;
+	--ic-sombra: #b5a8dc; --ic-ruim: #f07a63; --ic-bom: #9fd060; --ic-neutro: #cdbd9e; --ic-mover: #e8a75e; --ic-agua: #6fb2ec; --ic-ouro: #e8c04f;
+	--exemplo: #e3a35c; --dica: #a5c46a;
+
+	--sl-color-white: var(--tinta); --sl-color-gray-1: #ddd0b5; --sl-color-gray-2: var(--tinta-2); --sl-color-gray-3: #9a8a70;
+	--sl-color-gray-4: #6a5b47; --sl-color-gray-5: var(--linha); --sl-color-gray-6: var(--papel-2); --sl-color-black: var(--papel);
+	--sl-color-accent-low: #4a2418; --sl-color-accent: var(--acento); --sl-color-accent-high: #f3c3ad;
+	--sl-color-text: var(--tinta); --sl-color-text-accent: var(--acento);
+	--sl-font: "Alegreya Sans", system-ui, sans-serif;
+	--sl-text-base: 1.0625rem; --sl-text-body: 1.0625rem;
+	--sl-content-width: 46rem;
+}
+:root[data-theme='light'] {
+	--papel: #f6efe0; --papel-2: #efe4cd; --papel-3: #e6d7b8; --tinta: #2b2118; --tinta-2: #5a4a3a; --linha: #d3c19d;
+	--acento: #8f2d1c; --acento-2: #b5651d; --ok: #4f7a1f; --ouro: #b8860b;
+	--falha: #b3362a; --falha-tx: #ffffff; --parcial: #e8862f; --parcial-tx: #1b130c;
+	--sucesso: #efc23f; --sucesso-tx: #1b130c; --critico: #2f7d33; --critico-tx: #ffffff; --flash: #efc23f;
+	--sim-fundo: rgba(43, 33, 24, .09); --dica-fundo: #2b2118; --dica-tx: #f6efe0;
+	--fig-fundo: transparent; --fig-filtro: none; --zoom-fundo: rgba(20, 14, 10, .94); --sombra: rgba(43, 33, 24, .18);
+	--rar-comum: #9a9184; --rar-raro: #3f74b5; --rar-epico: #8a3fb5; --rar-lendario: #d98a1c;
+	--risco-baixo: #3b8a3e; --risco-medio: #d8a516; --risco-alto: #c0392b;
+	--cl-guerreiro: #a8442f; --cl-ladina: #5f8a2a; --cl-clerigo: #c8901a; --cl-maga: #7a3f8f; --cl-paladino: #2f5aa8; --cl-item: #a86f3a;
+	--ic-fisico: #4a3b2c; --ic-magico: #6f3fb0; --ic-fogo: #cf4a1c; --ic-gelo: #2a7fb0; --ic-raio: #b07d00; --ic-luz: #b98700;
+	--ic-sombra: #4b3d6b; --ic-ruim: #b23a2a; --ic-bom: #3f7f22; --ic-neutro: #6a5642; --ic-mover: #b5651d; --ic-agua: #2a6fb0; --ic-ouro: #a87a06;
+	--exemplo: #b5651d; --dica: #4f7a1f;
+
+	--sl-color-white: var(--tinta); --sl-color-gray-1: #3d3024; --sl-color-gray-2: var(--tinta-2); --sl-color-gray-3: #7a6650;
+	--sl-color-gray-4: #a8946f; --sl-color-gray-5: var(--linha); --sl-color-gray-6: var(--papel-2); --sl-color-gray-7: #f3ead7;
+	--sl-color-black: var(--papel);
+	--sl-color-accent-low: #f0d5c8; --sl-color-accent: var(--acento); --sl-color-accent-high: #5a1a0f;
+	--sl-color-text: var(--tinta); --sl-color-text-accent: var(--acento);
+}
+
+body { font-variant-numeric: lining-nums; font-feature-settings: "lnum" 1; }
+[id] { scroll-margin-top: calc(var(--sl-nav-height) + 1rem); }
+.sl-markdown-content :is(h1, h2, h3, h4), h1#_top, .site-title { font-family: Alegreya, Georgia, serif; }
+h1#_top { font-weight: 800; }
+.sl-markdown-content h2:not(:where(.not-content *)) { font-weight: 700; }
+.sl-markdown-content .sl-heading-wrapper.level-h2 { padding-top: .5em; border-top: 2px solid var(--linha); }
+.folha > a:first-child + .sl-heading-wrapper.level-h2, .folha > .sl-heading-wrapper.level-h2:first-child { border-top: 0; padding-top: 0; }
+.sl-markdown-content h3:not(:where(.not-content *)) { font-weight: 700; color: var(--acento); }
+.sl-markdown-content strong { color: var(--tinta); }
+.sl-markdown-content a.auto { color: inherit; text-decoration: underline; text-decoration-color: var(--acento-2); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.sl-markdown-content a.auto:hover { color: var(--acento); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.folha-icones { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ---------- menu: atalho da Consulta rápida e as faixas ---------- */
+.atalho-consulta { display: flex; align-items: center; gap: 9px; margin: 0 0 .75rem; padding: 8px 12px; min-height: 44px; border-radius: 9px;
+	background: var(--papel-2); border: 1px solid var(--linha); color: var(--tinta); text-decoration: none; font-weight: 700; }
+.atalho-consulta svg { width: 19px; height: 19px; flex: none; }
+.atalho-consulta:hover { border-color: var(--acento); }
+.faixas-mini { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 26px; border-radius: 7px; overflow: hidden; font: 700 .74rem/1.15 "Alegreya Sans"; text-align: center; }
+.faixas-mini span { padding: 6px 2px; background: var(--fxc); color: var(--fxt); }
+.faixas-mini b { display: block; font-size: .95rem; }
+
+/* ---------- faixas: as mesmas cores em todo lugar ---------- */
+.fx-falha { --fxc: var(--falha); --fxt: var(--falha-tx); }
+.fx-parcial { --fxc: var(--parcial); --fxt: var(--parcial-tx); }
+.fx-sucesso { --fxc: var(--sucesso); --fxt: var(--sucesso-tx); }
+.fx-critico { --fxc: var(--critico); --fxt: var(--critico-tx); }
+.fx-chip { display: inline-block; padding: 1px 9px; border-radius: 999px; background: var(--fxc); color: var(--fxt); font-weight: 700; font-size: .9em; line-height: 1.5; }
+strong.fx { background: linear-gradient(transparent 58%, color-mix(in srgb, var(--fxc) 50%, transparent) 0); padding: 0 .08em; border-radius: 2px; }
+
+/* ---------- caixas de Exemplo e de Dica (asides do Starlight) ---------- */
+.starlight-aside--note { --cx: var(--exemplo); }
+.starlight-aside--tip { --cx: var(--dica); border-style: dashed !important; }
+.starlight-aside:is(.starlight-aside--note, .starlight-aside--tip) {
+	--sl-color-asides-text-accent: color-mix(in srgb, var(--cx) 70%, var(--tinta));
+	--sl-color-asides-border: color-mix(in srgb, var(--cx) 40%, var(--linha));
+	background: color-mix(in srgb, var(--cx) 7%, var(--papel)); border: 1px solid var(--sl-color-asides-border); border-radius: 12px; break-inside: avoid;
+}
+.starlight-aside__title { font: 700 .78rem/1.6 "Alegreya Sans"; letter-spacing: .16em; text-transform: uppercase; }
+
+/* ---------- tabelas ---------- */
+.sl-markdown-content table { display: table; border-collapse: collapse; width: 100%; font-size: .93rem; background: var(--papel); font-variant-numeric: lining-nums tabular-nums; border-spacing: 0; }
+.sl-markdown-content .tab { overflow-x: auto; margin: 1.1em 0; border: 1px solid var(--linha); border-radius: 8px; }
+.sl-markdown-content th { font: 700 .78rem "Alegreya Sans"; text-transform: uppercase; letter-spacing: .06em; text-align: left; background: var(--papel-3); color: var(--tinta-2); vertical-align: bottom; }
+.sl-markdown-content :is(th, td), .sl-markdown-content :is(th, td):first-child, .sl-markdown-content :is(th, td):last-child { padding: 7px 10px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.sl-markdown-content tr:last-child td { border-bottom: 0; }
+.sl-markdown-content tbody tr:nth-child(even) td { background: var(--papel-2); }
+td.c-nome { min-width: 9.5em; }
+td.c-meta { white-space: nowrap; }
+td.c-nome b { font-weight: 700; }
+th .ordena { all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; font: inherit; color: inherit; letter-spacing: inherit; text-transform: inherit; border-radius: 4px; }
+th .ordena::after { content: "⇅"; font-size: .95em; opacity: .35; letter-spacing: 0; }
+th[aria-sort="ascending"] .ordena::after { content: "▲"; opacity: 1; font-size: .7em; }
+th[aria-sort="descending"] .ordena::after { content: "▼"; opacity: 1; font-size: .7em; }
+th .ordena:hover { color: var(--tinta); }
+th .ordena:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+img.ico { width: 44px; height: 44px; vertical-align: middle; margin: 2px 8px 2px 0; border-radius: 9px; padding: 3px; background: var(--papel-2); border: 2px solid var(--linha); float: left; }
+img.ico.rar-comum { border-color: var(--rar-comum); }
+img.ico.rar-raro { border-color: var(--rar-raro); }
+img.ico.rar-epico { border-color: var(--rar-epico); box-shadow: 0 0 0 1px var(--rar-epico); }
+img.ico.rar-lendario { border-color: var(--rar-lendario); box-shadow: 0 0 6px var(--rar-lendario); }
+.cl-guerreiro { --cl: var(--cl-guerreiro); } .cl-ladina { --cl: var(--cl-ladina); } .cl-clerigo { --cl: var(--cl-clerigo); }
+.cl-maga { --cl: var(--cl-maga); } .cl-paladino { --cl: var(--cl-paladino); } .cl-item { --cl: var(--cl-item); }
+img.ico[class*="cl-"] { border-color: var(--cl); }
+.legenda-risco { font-size: .9rem; color: var(--tinta-2); }
+
+/* filtro das listas */
+.filtro-lista { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; margin: 1em 0 .6em; }
+.filtro-lista label { flex: 1 1 14rem; max-width: 24rem; }
+.campo { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; font-size: .95rem; }
+.campo:focus, .filtros select:focus { outline: 2px solid var(--acento-2); outline-offset: 1px; }
+.f-conta { margin: 0; font-size: .85rem; color: var(--tinta-2); }
+
+/* dados: faces em quadradinhos na cor da faixa */
+.faces { display: inline-flex; gap: 3px; white-space: nowrap; }
+.face { display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 5px; background: var(--fxc); color: var(--fxt); font: 700 .84rem/1 "Alegreya Sans"; box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .14); }
+th.pct { box-shadow: inset 0 -4px 0 var(--fxc); text-align: right; }
+th.pct .ordena { justify-content: flex-end; }
+td.pct, td.num { text-align: right; }
+th.num { text-align: right; }
+.pct.zero { color: var(--tinta-2); opacity: .55; }
+th.pct, td.pct { padding-inline: 7px; }
+th.pct, th.num, th.c-faces-th { width: 1%; }
+td .sub { display: block; margin-top: 1px; font-size: .8rem; color: var(--tinta-2); font-weight: 400; white-space: normal; }
+td.c-nome:has(.sub) { min-width: 7em; }
+
+/* ---------- cartões (habilidades, itens, consumíveis, efeitos) ---------- */
+.lista-bloco { margin: 1.2em 0; }
+.filtros { display: grid; gap: 12px; margin: 1.2em 0 1em; padding: 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--papel-2); }
+.filtros label > span { display: block; margin: 0 0 4px; font: 700 .72rem "Alegreya Sans"; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
+.filtros input, .filtros select { width: 100%; min-height: 44px; padding: 0 12px; border-radius: 9px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); font: inherit; font-size: .95rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--linha); background: var(--papel); color: var(--tinta); cursor: pointer; font: inherit; font-size: .92rem; }
+.chip[class*="cl-"]::before { content: ""; width: .65em; height: .65em; border-radius: 50%; background: var(--cl); }
+.chip[aria-pressed="true"] { background: var(--tinta); color: var(--papel); border-color: var(--tinta); }
+.chip:focus-visible { outline: 2px solid var(--acento); outline-offset: 2px; }
+@media (pointer: coarse) { .chip { min-height: 44px; } }
+.f-linha { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 10px; }
+.cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr)); gap: 14px; margin: .6em 0 1.4em; }
+.cartas > .classe-cab { grid-column: 1/-1; }
+.f-vazio { padding: 18px; text-align: center; color: var(--tinta-2); border: 1px dashed var(--linha); border-radius: 12px; }
+.carta { display: flex; flex-direction: column; gap: 9px; min-width: 0; padding: 13px 14px 12px; border: 1px solid var(--linha); border-top: 4px solid var(--cl, var(--acento-2));
+	border-radius: 12px; background: var(--papel-2); box-shadow: 0 1px 0 var(--sombra); line-height: 1.45; }
+.carta p { margin: 0; }
+.hab-cab { display: flex; align-items: center; gap: 12px; }
+.carta.rar-comum { --cl: var(--rar-comum); } .carta.rar-raro { --cl: var(--rar-raro); } .carta.rar-epico { --cl: var(--rar-epico); } .carta.rar-lendario { --cl: var(--rar-lendario); }
+.carta.rar-lendario { box-shadow: 0 0 0 1px color-mix(in srgb, var(--rar-lendario) 45%, transparent), 0 1px 0 var(--sombra); }
+.carta .ico-sim { display: grid; place-items: center; width: 50px; height: 50px; flex: none; border-radius: 9px; border: 2px solid var(--cl, var(--linha)); background: var(--papel); }
+.carta .ico-sim .ic { width: 34px; height: 34px; vertical-align: 0; }
+.carta .ico-letra { font: 800 1.6rem/1 Alegreya, Georgia, serif; color: var(--cl); }
+.carta.ef-bom { --cl: var(--ic-bom); } .carta.ef-ruim { --cl: var(--ic-ruim); } .carta.ef-os-dois { --cl: var(--ic-neutro); }
+.grupo-esp h3 .ic { width: 1.1em; height: 1.1em; margin-right: .3em; }
+.hab-cab img.ico { float: none; margin: 0; width: 50px; height: 50px; flex: none; background: var(--papel); }
+.hab-nome { font: 800 1.17rem/1.15 Alegreya, Georgia, serif; margin: 0; letter-spacing: 0; color: var(--tinta); }
+.hab-classe { margin: 2px 0 0 !important; font: 700 .7rem/1.3 "Alegreya Sans"; letter-spacing: .12em; text-transform: uppercase; color: color-mix(in srgb, var(--cl) 75%, var(--tinta)); }
+.hab-tags { display: flex; flex-wrap: wrap; gap: 5px; margin: 0; }
+.tag { display: inline-flex; align-items: center; gap: 3px; padding: 1px 9px; border-radius: 999px; border: 1px solid var(--linha); background: var(--papel); font-size: .82rem; line-height: 1.55; white-space: nowrap; }
+.tag:first-child { font-weight: 700; }
+.hab-dados { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; margin: 0; font-size: .9rem; line-height: 1.35; }
+.hab-dados > div { display: contents; }
+.hab-dados dt { font: 700 .72rem/1.9 "Alegreya Sans"; letter-spacing: .06em; text-transform: uppercase; color: var(--tinta-2); white-space: nowrap; }
+.hab-dados dd { margin: 0; padding-top: 1px; }
+.hab-efeito { margin-top: auto; padding-top: 8px; border-top: 1px solid var(--linha); font-size: .95rem; line-height: 1.45; }
+.hab-efeito.lado-ruim { border-top: 1px dashed color-mix(in srgb, var(--falha) 55%, var(--linha)); margin-top: 0; }
+.hab-efeito.lado-ruim .hab-rot { color: var(--falha); }
+.hab-efeito + .hab-efeito { margin-top: 0; }
+.hab-efeito .hab-rot { margin-bottom: 2px !important; font: 700 .72rem "Alegreya Sans"; letter-spacing: .12em; text-transform: uppercase; color: var(--tinta-2); }
+/* cartão de habilidade: o mesmo molde da figura (nome no alto, campos em pares, o que faz embaixo) */
+.carta.ficha-hab { padding: 0; gap: 0; overflow: hidden; border-top-width: 1px; }
+.ficha-hab .hf-cab { display: flex; align-items: center; gap: 12px; padding: 10px 12px; background: color-mix(in srgb, var(--cl) 22%, var(--papel-2)); border-bottom: 2px solid var(--cl); }
+.ficha-hab .hf-cab img.ico, .ficha-hab .hf-cab .ico-sim { width: 46px; height: 46px; flex: none; margin: 0; background: var(--papel); float: none; }
+.ficha-hab .hab-classe { color: color-mix(in srgb, var(--cl) 70%, var(--tinta)); }
+.hf-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; padding: 8px; }
+.hf-cel { display: flex; flex-direction: column; gap: 1px; min-width: 0; padding: 5px 8px 6px; border: 1px solid var(--linha); border-radius: 7px; background: var(--papel); }
+.hf-cel.hf-uso { background: color-mix(in srgb, var(--cl) 12%, var(--papel)); border-color: color-mix(in srgb, var(--cl) 45%, var(--linha)); }
+.hf-rot { font: 700 .66rem/1.3 "Alegreya Sans"; letter-spacing: .08em; text-transform: uppercase; color: var(--tinta-2); }
+.hf-val { font-size: .9rem; line-height: 1.3; font-weight: 600; overflow-wrap: anywhere; }
+.hf-faz { margin: 0 8px 8px; padding: 7px 9px 8px; border: 1px solid color-mix(in srgb, var(--cl) 45%, var(--linha)); border-radius: 7px; background: var(--papel-3); font-size: .93rem; line-height: 1.42; }
+.hf-faz p { margin: 2px 0 0 !important; }
+
+/* ---------- símbolos do jogo: ícones de game-icons.net, coloridos por categoria ---------- */
+.ic { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: -.25em; fill: currentColor; color: var(--icc, currentColor); flex: none; }
+.sl-markdown-content svg.ic { display: inline-block; }
+.c-fisico { --icc: var(--ic-fisico); } .c-magico { --icc: var(--ic-magico); } .c-fogo { --icc: var(--ic-fogo); } .c-gelo { --icc: var(--ic-gelo); }
+.c-raio { --icc: var(--ic-raio); } .c-luz { --icc: var(--ic-luz); } .c-sombra { --icc: var(--ic-sombra); } .c-ruim { --icc: var(--ic-ruim); }
+.c-bom { --icc: var(--ic-bom); } .c-neutro { --icc: var(--ic-neutro); } .c-mover { --icc: var(--ic-mover); } .c-agua { --icc: var(--ic-agua); } .c-ouro { --icc: var(--ic-ouro); }
+.ponto { display: inline-block; width: .7em; height: .7em; border-radius: 50%; vertical-align: .02em; background: var(--pc); box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--pc) 40%, transparent); }
+.p-comum { --pc: var(--rar-comum); } .p-raro { --pc: var(--rar-raro); } .p-epico { --pc: var(--rar-epico); } .p-lendario { --pc: var(--rar-lendario); }
+.p-risco-baixo { --pc: var(--risco-baixo); } .p-risco-medio { --pc: var(--risco-medio); } .p-risco-alto { --pc: var(--risco-alto); }
+.sim { cursor: help; border-radius: .3em; padding: 0 .06em; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+.sim:hover { background: var(--sim-fundo); }
+.sim-par { white-space: nowrap; cursor: help; -webkit-tap-highlight-color: transparent; }
+.sim-par .ic { margin-right: .22em; }
+.sl-markdown-content a.sim-par { color: inherit; text-decoration: underline dotted; text-decoration-color: color-mix(in srgb, var(--tinta-2) 70%, transparent); text-underline-offset: 3px; }
+.sl-markdown-content a.sim-par:hover { color: var(--acento); text-decoration-style: solid; }
+.sim:focus-visible, .sim-par:focus-visible { outline: 2px solid var(--acento); outline-offset: 1px; border-radius: 3px; }
+.dica { position: fixed; z-index: 60; max-width: min(300px, calc(100vw - 24px)); padding: 8px 11px; border-radius: 9px; background: var(--dica-fundo); color: var(--dica-tx);
+	font-size: .9rem; line-height: 1.35; box-shadow: 0 6px 18px var(--sombra); pointer-events: none; }
+.dica b { display: flex; align-items: center; gap: 6px; font-size: .95rem; }
+.dica .ic, .zoom-barra .ic { --icc: currentColor; }
+.dica .ic { width: 1.25em; height: 1.25em; }
+
+/* ---------- retratos, classes e inimigos ---------- */
+img.retrato { display: block; width: min(260px, 70%); max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--linha); margin: .6em 0 1em; }
+.classe-cab { display: flex; align-items: center; gap: 16px; margin: 1.6em 0 0; }
+.cartas > .classe-cab:first-child { margin-top: .2em; }
+.classe-cab img.retrato { width: 96px; height: 96px; object-fit: cover; margin: 0; flex: none; border: 2px solid var(--cl, var(--linha)); }
+.classe-cab h3 { margin: 0; font: 700 1.2rem/1.25 Alegreya, Georgia, serif; color: var(--acento); }
+.classe-cab p { margin: .2em 0 0; color: var(--tinta-2); }
+.atalhos { margin: 0 0 1.4em; padding: 12px 14px; border: 1px solid var(--linha); border-radius: 10px; background: var(--papel-2); }
+.atalhos-tit { margin: 0 0 .3em !important; font: 700 .78rem "Alegreya Sans"; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-2); }
+.atalhos p { margin: .35em 0; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.atalhos p b { min-width: 5.5em; font-size: .88rem; color: var(--tinta-2); }
+.atalhos a { display: inline-flex; align-items: center; min-height: 36px; padding: 2px 11px; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel); color: var(--tinta); text-decoration: none; font-size: .92rem; }
+.atalhos a:hover { border-color: var(--acento); }
+.grupo-monstros { font: 700 1.45rem/1.2 Alegreya, Georgia, serif !important; color: var(--acento); }
+.grupo-cab { border-top: 2px solid var(--linha); margin-top: 1.4em !important; padding-top: .4em; }
+
+/* ---------- fichas: personagem e inimigo, o mesmo desenho (tela e papel) ---------- */
+.cartas.fichas { grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.ficha { min-width: 0; border: 2px solid var(--tinta-2); border-radius: 14px; background: var(--papel); padding: 16px 18px 14px; display: grid; gap: 12px; box-shadow: 0 1px 0 var(--sombra); line-height: 1.45; }
+.ficha p { margin: 0; }
+.ficha table { display: table; border-collapse: collapse; width: 100%; font-size: .88rem; background: var(--papel); }
+.ficha th { font: 700 .74rem "Alegreya Sans"; text-transform: uppercase; letter-spacing: .06em; text-align: left; background: var(--papel-3); color: var(--tinta-2); vertical-align: bottom; }
+.ficha th, .ficha td { padding: 6px 9px; border-bottom: 1px solid var(--linha); vertical-align: top; }
+.ficha tr:last-child td { border-bottom: 0; }
+.ficha tbody tr:nth-child(even) td { background: var(--papel-2); }
+.f-cab { display: flex; align-items: center; gap: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--tinta-2); margin: 0; }
+.f-cab img.retrato { width: 96px; height: 96px; object-fit: cover; margin: 0; flex: none; background: var(--papel-2); border: 2px solid var(--linha); }
+.monstro-cab img.retrato { width: 112px; height: 112px; }
+.f-id { flex: 1; min-width: 0; }
+.f-tipo { margin: 0; font: 700 .7rem/1.3 "Alegreya Sans"; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); }
+.f-cab h4 { font: 800 1.6rem/1.1 Alegreya, Georgia, serif; margin: .1em 0 0; letter-spacing: 0; color: var(--tinta); }
+.f-cab .papel { margin: .2em 0 0 !important; color: var(--tinta-2); font-style: italic; }
+.f-rot { display: block; font: 700 .68rem/1.25 "Alegreya Sans"; letter-spacing: .1em; text-transform: uppercase; color: var(--tinta-2); margin: 0; }
+.f-nivel { flex: none; text-align: center; border: 2px solid var(--tinta-2); border-radius: 10px; padding: 4px 12px; }
+.f-nivel b { font: 800 1.6rem/1 Alegreya, serif; }
+.f-nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr)); gap: 8px; }
+.f-num, .f-attr { border: 1.5px solid var(--linha); border-radius: 10px; padding: 6px 10px 7px; background: var(--papel-2); min-width: 0; }
+.f-num b { display: block; font: 800 1.55rem/1.15 Alegreya, serif; white-space: nowrap; }
+.f-num small, .f-attr small { display: block; font-size: .76rem; color: var(--tinta-2); line-height: 1.2; }
+.f-attrs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.f-attr { text-align: center; padding: 6px 4px; }
+.f-attr b { display: block; font: 800 1.45rem/1.15 Alegreya, serif; }
+.f-sec { min-width: 0; }
+.f-tit { margin: 0 0 5px; font: 700 .74rem "Alegreya Sans"; letter-spacing: .14em; text-transform: uppercase; color: var(--acento); display: flex; align-items: center; gap: 8px; }
+.f-tit::after { content: ""; flex: 1; height: 1px; background: var(--linha); }
+.f-dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 2px 16px; margin: 0; font-size: .92rem; }
+.f-dl > div { display: flex; gap: 8px; align-items: baseline; border-bottom: 1px dotted var(--linha); padding: 3px 0; }
+.f-dl dt { font: 700 .72rem "Alegreya Sans"; letter-spacing: .05em; text-transform: uppercase; color: var(--tinta-2); white-space: nowrap; }
+.f-dl dd { margin: 0; }
+.ficha .tab { margin: 0; background: var(--papel); overflow-x: auto; border: 1px solid var(--linha); border-radius: 8px; }
+.ficha td.c-nome { min-width: 8em; }
+.ficha td.c-meta { white-space: normal; }
+.ficha td.c-extra .sub, .ficha td.c-meta .sub { display: block; }
+.ficha td.num { white-space: nowrap; text-align: center; }
+.f-niveis td, .f-niveis th { text-align: center !important; padding: 4px 8px !important; }
+.f-niveis tr.f-n1 td { font-weight: 700; }
+.ficha ul { margin: 0; padding-left: 1.2em; font-size: .94rem; }
+.ficha li { margin: .15em 0; }
+.f-2col { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 6px 18px; }
+.f-2col p { margin: .1em 0 0 !important; font-size: .94rem; }
+.drops { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 !important; }
+.f-vence .drops { margin-top: 6px !important; }
+.f-vence > p:not(.drops) { margin: .5em 0 0 !important; }
+.f-vence > p .f-lin { min-width: 100%; }
+.drop { display: inline-flex; align-items: center; gap: 5px; padding: 2px 10px; border: 1px solid var(--linha); border-radius: 999px; background: var(--papel-2); font-size: .9rem; }
+.drop small { color: var(--tinta-2); }
+.f-lin { display: inline-block; min-width: 3.2em; border-bottom: 1.5px solid var(--tinta-2); height: 1.1em; vertical-align: -.15em; }
+.f-fila { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.f-fila span { height: 2.6em; border: 1.5px dashed var(--linha); border-radius: 8px; font-size: .7rem; color: var(--tinta-2); padding: 2px 6px; }
+.f-vazia td { height: 2.1em; }
+.f-num .f-lin { min-width: 2.2em; }
+.f-lin.f-curta { min-width: 1.6em; height: .9em; }
+.f-branca .f-attr b { min-height: 1.7em; }
+.f-c { display: none; text-decoration: none; }
+.f-vazia .f-lin { min-width: 100%; }
+.ficha .f-anota { min-width: 5em; }
+.f-nota { margin: .3em 0 0 !important; font-size: .8rem; color: var(--tinta-2); }
+.f-meia { display: inline-block; vertical-align: top; }
+.f-personagem { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); column-gap: 16px; }
+.f-personagem > * { grid-column: 1/-1; }
+.f-personagem > .f-meia { grid-column: auto; display: block; }
+.f-linhas p { margin: .5em 0 !important; }
+.f-linhas .f-lin { min-width: 100%; }
+.f-cons span { height: 3.2em; }
+@media (max-width: 640px) {
+	.folha { padding: 18px 10px !important; margin-inline: -6px !important; }
+	.f-personagem { grid-template-columns: minmax(0, 1fr); }
+	.f-personagem > .f-meia { grid-column: 1/-1; }
+	.f-nums { grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr)); }
+}
+@media (max-width: 520px) {
+	.f-attr .f-l { display: none; } .f-attr .f-c { display: inline; } .f-attrs { gap: 5px; } .f-attr small { font-size: .68rem; }
+	.ficha { padding: 12px 11px; } .f-cab img.retrato { width: 72px !important; height: 72px !important; } .f-cab h4 { font-size: 1.35rem; }
+}
+
+/* ---------- Para imprimir: cada folha é uma peça da mesa ---------- */
+.folha { position: relative; max-width: 210mm; margin: 2.4em auto 2.4em !important; padding: 14mm 13mm; background: #fffdf8; color: #2b2118; border-radius: 3px;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, .18), 0 10px 28px rgba(43, 33, 24, .22);
+	--papel: #fffdf8; --papel-2: #f6f0e4; --papel-3: #ece3d2; --tinta: #2b2118; --tinta-2: #5a4a3a; --linha: #cdbb98; --acento: #8f2d1c; --acento-2: #b5651d; color-scheme: light;
+	--ic-fisico: #4a3b2c; --ic-magico: #6f3fb0; --ic-fogo: #cf4a1c; --ic-gelo: #2a7fb0; --ic-raio: #b07d00; --ic-luz: #b98700; --ic-sombra: #4b3d6b; --ic-ruim: #b23a2a;
+	--ic-bom: #3f7f22; --ic-neutro: #6a5642; --ic-mover: #b5651d; --ic-agua: #2a6fb0; --ic-ouro: #a87a06; --sim-fundo: rgba(43, 33, 24, .09);
+	--rar-comum: #9a9184; --rar-raro: #3f74b5; --rar-epico: #8a3fb5; --rar-lendario: #d98a1c;
+	--falha: #b3362a; --falha-tx: #ffffff; --parcial: #e8862f; --parcial-tx: #1b130c; --sucesso: #efc23f; --sucesso-tx: #1b130c; --critico: #2f7d33; --critico-tx: #ffffff;
+	--sl-color-white: #2b2118; --sl-color-text: #2b2118; --sl-color-text-accent: #8f2d1c; }
+.folha::before { content: attr(data-peca); position: absolute; top: -1.6em; left: 2px; font: 700 .7rem "Alegreya Sans"; letter-spacing: .14em; text-transform: uppercase; color: var(--sl-color-gray-2); }
+.folha, .folha :is(td, th, p, li, dd, h2, h4, b) { color: var(--tinta); }
+.folha :is(th, .f-rot, dt, small, .papel) { color: var(--tinta-2); }
+.folha :is(.f-tipo, .f-tit) { color: var(--acento); }
+.folha .fx-chip { color: var(--fxt); }
+.folha > h2:first-child, .folha > a:first-child + h2, .folha > a:first-child + .sl-heading-wrapper h2 { margin-top: 0; border-top: 0; padding-top: 0; }
+.folha > a:first-child + .sl-heading-wrapper { margin-top: 0; }
+.folha .ficha { box-shadow: none; }
+.f-tapete table { table-layout: fixed; }
+.f-tapete td, .f-tapete th { text-align: center; vertical-align: middle; }
+.f-tapete tbody td { height: 30mm; border: 1.5px dashed var(--linha) !important; }
+.f-tapete tbody td:first-child { height: auto; width: 8.5em; font-size: .82rem; text-align: left; border-style: solid !important; }
+.f-tapete tbody tr:nth-child(2) td { border-bottom: 4px solid var(--tinta) !important; }
+.f-tapete tbody tr:nth-child(-n+2) td:first-child { color: var(--acento); }
+.f-tapete tbody tr:nth-child(even) td { background: none !important; }
+.folha.f-consulta { columns: 2 17rem; column-gap: 8mm; font-size: .92rem; }
+.folha.f-consulta > :is(h2, .sl-heading-wrapper) { column-span: all; }
+.folha.f-consulta :is(p, .tab) { break-inside: avoid; margin: .45em 0; }
+
+/* ---------- figuras ---------- */
+figure.fig { margin: 1.6em 0; background: var(--fig-fundo); border-radius: 10px; padding: 0; }
+:root:not([data-theme='light']) figure.fig { padding: 8px; }
+figure.fig img { display: block; width: 100%; max-width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--linha); filter: var(--fig-filtro); cursor: zoom-in; }
+figcaption { font-size: .9rem; color: var(--tinta-2); margin-top: .45em; padding: 0 2px; }
+figcaption::before { content: "Figura · "; font-weight: 700; font-style: normal; }
+figure.falta .ph { border: 2px dashed var(--linha); border-radius: 8px; padding: 28px 16px; text-align: center; color: var(--tinta-2); font: 700 .85rem "Alegreya Sans"; letter-spacing: .08em; text-transform: uppercase; background: var(--papel-2); }
+
+/* ---------- rodapé: caminho curto e créditos ---------- */
+.caminho-curto { display: block; margin-top: 1rem; padding: 10px 14px; border: 1px solid var(--acento-2); border-radius: 8px; background: var(--papel-2); color: var(--tinta); text-decoration: none; text-align: right; }
+.caminho-curto small { display: block; color: var(--tinta-2); font-size: .78rem; text-transform: uppercase; letter-spacing: .08em; }
+.caminho-curto b { font: 700 1.15rem Alegreya, serif; }
+.caminho-curto:hover { border-color: var(--acento); }
+.creditos { margin: 2rem auto 0; font-size: .8rem; color: var(--tinta-2); text-align: center; }
+.creditos a { color: inherit; }
+
+.alvo-flash, .alvo-flash > td { animation: flash 1.8s ease-out; }
+@keyframes flash { 0%, 25% { background: color-mix(in srgb, var(--flash) 45%, transparent); } 100% { background: transparent; } }
+article.carta.alvo-flash { animation: flash-cartao 1.8s ease-out; }
+@keyframes flash-cartao { 0%, 25% { box-shadow: 0 0 0 4px var(--flash); } 100% { box-shadow: 0 0 0 0 transparent; } }
+
+/* ---------- figura ampliada ---------- */
+.zoom { position: fixed; inset: 0; z-index: 70; background: var(--zoom-fundo); display: flex; flex-direction: column; }
+.zoom[hidden] { display: none; }
+.zoom-barra { display: flex; align-items: center; gap: 8px; padding: 10px 16px; color: #f1e6cf; }
+.zoom-barra span { flex: 1; min-width: 0; font-size: .9rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 44px; min-width: 44px; padding: 0 12px; background: none; border: 1px solid #5a4a3a; color: #f1e6cf; border-radius: 9px; font: inherit; font-size: .95rem; cursor: pointer; }
+.zoom-palco { flex: 1; overflow: auto; display: flex; align-items: flex-start; justify-content: flex-start; padding: 0 16px 16px; }
+.zoom-palco img { display: block; margin: auto; width: 100%; height: auto; max-width: none; cursor: zoom-in; border-radius: 6px; }
+.zoom-palco.perto img { cursor: zoom-out; }
+
+/* "Ordenar por": só aparece quando a tabela vira cartões, no celular */
+.ordenar-m { display: none; align-items: center; gap: 10px; margin: .8em 0 .4em; font-size: .88rem; color: var(--tinta-2); }
+.ordenar-m span { font: 700 .72rem "Alegreya Sans"; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.ordenar-m select { flex: 1; max-width: 20rem; }
+
+/* ---------- celular: listas e tabelas largas viram cartões ---------- */
+@media screen and (max-width: 640px) {
+	.ordenar-m.p-lista, .ordenar-m.p-cartoes { display: flex; }
+	.tab-lista { border: 0 !important; overflow: visible !important; }
+	table.lista, table.lista tbody, table.lista tr, table.lista td { display: block !important; width: auto; }
+	table.lista { background: none !important; }
+	table.lista thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+	table.lista tr { display: flex !important; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; border: 1px solid var(--linha); border-radius: 11px; padding: 11px 13px; margin: 0 0 10px; background: var(--papel); }
+	table.lista td, table.lista tbody tr:nth-child(even) td { border: 0 !important; padding: 0 !important; background: none !important; }
+	table.lista td.c-nome { flex: 1 1 100%; order: 0; font-size: 1.02rem; min-width: 0; display: flex !important; align-items: center; }
+	table.lista td.c-faces { flex: 1 1 100%; order: 1; padding: 2px 0; }
+	table.lista td .sub { display: inline; margin-left: 8px; }
+	table.lista td.c-faz { flex: 1 1 100%; order: 2; }
+	table.lista td.c-extra { flex: 1 1 100%; order: 3; font-size: .92rem; }
+	table.lista td.c-extra::before { content: attr(data-l) ": "; font-weight: 700; }
+	table.lista td.c-meta { order: 4; font-size: .82rem; color: var(--tinta-2); }
+	table.lista td.c-meta::before { content: attr(data-l) ": "; font-weight: 700; }
+	table.lista td.pct { border-bottom: 3px solid var(--fxc) !important; padding-bottom: 1px !important; }
+	table.lista td.vazio { display: none !important; }
+	.face { width: 1.9em; height: 1.9em; font-size: .95rem; }
+	.tab.cartoes { border: 0 !important; overflow: visible !important; }
+	.tab.cartoes :is(table, tbody, tr, td) { display: block !important; width: auto; }
+	.tab.cartoes table { background: none; }
+	.tab.cartoes thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+	.tab.cartoes tr { border: 1px solid var(--linha); border-radius: 10px; padding: 9px 12px; margin: 0 0 8px; background: var(--papel); }
+	.tab.cartoes td, .tab.cartoes tbody tr:nth-child(even) td { border: 0 !important; padding: 2px 0 !important; background: none !important; }
+	.tab.cartoes td:first-child { font-weight: 700; font-size: 1rem; }
+	.tab.cartoes td:not(:first-child)::before { content: attr(data-l) ": "; font-weight: 700; color: var(--tinta-2); }
+	.monstro th { text-transform: none; letter-spacing: 0; font-size: .78rem; }
+	.monstro :is(th, td) { padding: 6px 4px; }
+	.monstro table { font-size: .8rem; }
+	.classe-cab img.retrato { width: 76px; height: 76px; }
+	.filtros { padding: 12px; }
+}
+
+/* ---------- impressão ---------- */
+@media print {
+	:root, :root[data-theme] {
+		--papel: #ffffff; --papel-2: #f4f1ea; --papel-3: #e9e3d6; --tinta: #000000; --tinta-2: #5a4a3a; --linha: #8a8070;
+		--acento: #8f2d1c; --acento-2: #b5651d;
+		--falha: #b3362a; --falha-tx: #ffffff; --parcial: #e8862f; --parcial-tx: #1b130c; --sucesso: #efc23f; --sucesso-tx: #1b130c; --critico: #2f7d33; --critico-tx: #ffffff;
+		--sim-fundo: transparent; --fig-fundo: transparent; --fig-filtro: none;
+		--rar-comum: #9a9184; --rar-raro: #3f74b5; --rar-epico: #8a3fb5; --rar-lendario: #d98a1c;
+		--risco-baixo: #3b8a3e; --risco-medio: #d8a516; --risco-alto: #c0392b;
+		--cl-guerreiro: #a8442f; --cl-ladina: #5f8a2a; --cl-clerigo: #c8901a; --cl-maga: #7a3f8f; --cl-paladino: #2f5aa8; --cl-item: #a86f3a;
+		--ic-fisico: #4a3b2c; --ic-magico: #6f3fb0; --ic-fogo: #cf4a1c; --ic-gelo: #2a7fb0; --ic-raio: #b07d00; --ic-luz: #b98700;
+		--ic-sombra: #4b3d6b; --ic-ruim: #b23a2a; --ic-bom: #3f7f22; --ic-neutro: #6a5642; --ic-mover: #b5651d; --ic-agua: #2a6fb0; --ic-ouro: #a87a06;
+		--exemplo: #b5651d; --dica: #4f7a1f; color-scheme: light;
+		--sl-color-white: #000; --sl-color-text: #000; --sl-color-black: #fff; --sl-color-bg: #fff;
+	}
+	body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+	.dica, .zoom, .atalhos, .filtros, .filtro-lista, .f-vazio, .ordenar-m, .caminho-curto, .creditos, .sl-anchor-link { display: none !important; }
+	th .ordena::after { display: none; }
+	:is(tr, figure, img, .starlight-aside, .carta, .classe-cab, .monstro-cab) { break-inside: avoid; }
+	.cartas { grid-template-columns: 1fr 1fr; gap: 8px; }
+	.monstro { break-inside: avoid-page; }
+	a, a.auto, a.sim-par { color: inherit !important; text-decoration: none !important; }
+	/* Para imprimir: uma folha A4 por peça, sem o título e o aviso da página */
+	@page { size: A4; margin: 11mm; }
+	.folha { max-width: none; margin: 0 !important; padding: 0; box-shadow: none; border-radius: 0; background: none; break-after: page; font-size: 9.5pt; }
+	.folha:last-of-type { break-after: auto; }
+	.folha::before { display: none; }
+	.folha h2 { margin: 0 0 .4em; border-top: 0; padding-top: 0; font-size: 15pt; }
+	.folha .ficha { border-width: 1.5px; padding: 3mm 4mm; gap: 2.2mm; break-inside: auto; }
+	.folha .ficha table { font-size: 8.5pt; }
+	.folha .f-cab img.retrato { width: 22mm; height: 22mm; }
+	.folha .f-vazia td { height: 7mm; }
+	.folha .f-nums { grid-template-columns: repeat(auto-fit, minmax(24mm, 1fr)); }
+	.folha .f-attr { padding: 4px; }
+	.folha.f-tapete tbody td { height: 42mm; }
+	body:has(.folha) :is(header.header, .sidebar, .right-sidebar-container, starlight-toc, mobile-starlight-toc, .content-panel:first-child, footer) { display: none !important; }
+	body:has(.folha) .sl-markdown-content > p:first-child { display: none; }
+}

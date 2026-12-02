@@ -1,0 +1,239 @@
+---
+// O que roda no navegador em toda página do livro (menos as dicas dos símbolos, em SymbolTips):
+// tabelas que se ordenam pela coluna e viram cartões no celular; filtros e ordem dos cartões;
+// figura ampliada ao tocar; e a chegada por link num cartão escondido pelo filtro.
+---
+
+<div class="zoom" id="zoom" role="dialog" aria-modal="true" aria-label="Figura ampliada" hidden>
+	<div class="zoom-barra">
+		<span id="zoom-leg"></span>
+		<button type="button" class="bt" id="zoom-menos" aria-label="Diminuir">−</button>
+		<button type="button" class="bt" id="zoom-mais" aria-label="Aumentar">+</button>
+		<button type="button" class="bt" id="zoom-fechar">Fechar</button>
+	</div>
+	<div class="zoom-palco" id="zoom-palco"><img id="zoom-img" alt="" /></div>
+</div>
+
+<script>
+	type Bloco = HTMLElement & { _limpa?: () => void };
+	const $ = (id: string) => document.getElementById(id)!;
+	const main = document.querySelector('.sl-markdown-content');
+	const norm = (s: string) => s.normalize('NFD').replace(/[̀-ͯ️]/g, '').toLowerCase();
+	const coll = new Intl.Collator('pt-BR', { numeric: true, sensitivity: 'base' });
+	const estreito = matchMedia('(max-width:640px)');
+
+	// ---------- tabelas: moldura, rótulos para os cartões e ordenar pela coluna ----------
+	const vazio = (v: string) => v === '' || v === '—';
+	const numero = (v: string) => {
+		const m = /^\s*([−-]?\d+(?:[.,]\d+)?)/.exec(v);
+		return m ? parseFloat(m[1].replace('−', '-').replace(',', '.')) : null;
+	};
+	function compara(a: string, b: string) {
+		if (vazio(a) || vazio(b)) return Number(vazio(a)) - Number(vazio(b));
+		const na = numero(a), nb = numero(b);
+		if (na !== null && nb !== null && na !== nb) return na - nb;
+		return coll.compare(a, b);
+	}
+	function ordenavel(t: HTMLTableElement): HTMLElement | null {
+		if (t.classList.contains('fixa') || t.closest('.folha')) return null;
+		const ths = [...t.querySelectorAll<HTMLElement>('thead th')], tb = t.tBodies[0];
+		if (!ths.length || !tb || tb.rows.length < 2) return null;
+		const orig = [...tb.rows];
+		let sel: HTMLSelectElement | null = null;
+		function ordena(i: number, novo: string | null) {
+			ths.forEach((x) => x.removeAttribute('aria-sort'));
+			if (sel) sel.value = novo ? i + ':' + novo : '';
+			if (!novo) { orig.forEach((r) => tb.appendChild(r)); return; }
+			ths[i].setAttribute('aria-sort', novo);
+			const dir = novo === 'ascending' ? 1 : -1;
+			const val = (td?: HTMLTableCellElement) => (td ? (td.dataset.v !== undefined ? td.dataset.v : td.textContent!.trim()) : '');
+			[...tb.rows]
+				.map((r, k) => ({ r, k, v: val(r.cells[i]) }))
+				.sort((x, y) => (vazio(x.v) || vazio(y.v) ? compara(x.v, y.v) : dir * compara(x.v, y.v)) || x.k - y.k)
+				.forEach((x) => tb.appendChild(x.r));
+		}
+		ths.forEach((th, i) => {
+			const b = document.createElement('button');
+			b.type = 'button';
+			b.className = 'ordena';
+			while (th.firstChild) b.appendChild(th.firstChild);
+			th.appendChild(b);
+			b.setAttribute('aria-label', 'Ordenar por ' + b.textContent!.trim());
+			b.addEventListener('click', () => {   // cresce → decresce → ordem do livro
+				const st = th.getAttribute('aria-sort');
+				ordena(i, st === 'ascending' ? 'descending' : st === 'descending' ? null : 'ascending');
+			});
+		});
+		// no celular a tabela vira cartões e some o cabeçalho: o "Ordenar por" faz o mesmo
+		const box = document.createElement('label');
+		box.className = 'ordenar-m not-content';
+		box.innerHTML = '<span>Ordenar por</span>';
+		sel = document.createElement('select');
+		sel.className = 'campo';
+		sel.add(new Option('Ordem do livro', ''));
+		ths.forEach((th, i) => {
+			const n = th.textContent!.trim();
+			if (!n) return;
+			sel!.add(new Option(n + ' ↑', i + ':ascending'));
+			sel!.add(new Option(n + ' ↓', i + ':descending'));
+		});
+		sel.addEventListener('change', () => { const [i, d] = sel!.value.split(':'); sel!.value ? ordena(+i, d) : ordena(0, null); });
+		box.appendChild(sel);
+		return box;
+	}
+	main?.querySelectorAll<HTMLTableElement>('table').forEach((t) => {
+		const w = document.createElement('div');
+		w.className = 'tab' + (t.classList.contains('lista') && !t.classList.contains('fixa') ? ' tab-lista' : '');
+		t.parentNode!.insertBefore(w, t);
+		w.appendChild(t);
+		const cab = [...t.querySelectorAll('thead th')].map((th) => th.textContent!.trim());
+		t.querySelectorAll('tbody tr').forEach((tr) =>
+			[...tr.children].forEach((td, i) => { const c = td as HTMLElement; if (!c.dataset.l && cab[i]) c.dataset.l = cab[i]; }),
+		);
+		const box = ordenavel(t);
+		if (box) {
+			w.parentNode!.insertBefore(box, w);
+			if (w.classList.contains('tab-lista')) box.classList.add('p-lista');
+		}
+	});
+	function cartoes() {   // tabela comum que não cabe no celular vira cartões
+		main?.querySelectorAll<HTMLElement>('.tab:not(.tab-lista)').forEach((w) => {
+			w.classList.remove('cartoes');
+			if (estreito.matches && w.closest('.ficha') === null && w.querySelector('table')!.scrollWidth > w.clientWidth + 2) w.classList.add('cartoes');
+			const o = w.previousElementSibling;
+			if (o && o.classList.contains('ordenar-m')) o.classList.toggle('p-cartoes', w.classList.contains('cartoes'));
+		});
+	}
+	cartoes();
+	let rz = 0;
+	addEventListener('resize', () => { clearTimeout(rz); rz = window.setTimeout(cartoes, 150); });
+
+	// ---------- filtro das listas sem barra própria (a tabela dos dados) ----------
+	function filtroLista(bl: Bloco) {
+		const box = document.createElement('div');
+		box.className = 'filtro-lista';
+		box.innerHTML = '<label><span class="vh">Filtrar esta lista</span><input class="campo" type="search" placeholder="Filtrar esta lista…" autocomplete="off"></label><p class="f-conta" aria-live="polite"></p>';
+		bl.prepend(box);
+		const inp = box.querySelector('input')!, conta = box.querySelector('.f-conta')!;
+		const itens = [...bl.querySelectorAll<HTMLElement>('tbody tr')], txt = new Map(itens.map((x) => [x, norm(x.textContent!)]));
+		function aplica() {
+			const q = norm(inp.value.trim());
+			let n = 0;
+			itens.forEach((x) => { const ok = !q || txt.get(x)!.includes(q); x.hidden = !ok; if (ok) n++; });
+			conta.textContent = q ? (n ? n + (n > 1 ? ' encontrados' : ' encontrado') : 'Nada encontrado. Tente outra palavra.') : '';
+		}
+		inp.addEventListener('input', aplica);
+		bl._limpa = () => { if (inp.value) { inp.value = ''; aplica(); } };
+	}
+
+	// ---------- cartões (habilidades, itens, consumíveis, efeitos, inimigos): procurar, filtrar e ordenar ----------
+	// O cartão traz data-<chave> para filtrar, data-o-<chave> para ordenar e data-grupo para o cabeçalho do grupo.
+	function filtrosCartas(bl: Bloco) {
+		const bar = bl.querySelector<HTMLElement>('.filtros-cartas')!, cont = bl.querySelector<HTMLElement>('.cartas')!;
+		const nada = bl.querySelector<HTMLElement>('.f-vazio')!, conta = bar.querySelector('.f-conta')!;
+		const cartas = [...cont.querySelectorAll<HTMLElement>(':scope > article')], cabs = [...cont.querySelectorAll<HTMLElement>(':scope > .classe-cab')];
+		const ordem0 = [...cont.children];
+		const txt = new Map(cartas.map((c) => [c, norm(c.textContent!)])), nomeL = bar.dataset.nome || 'itens';
+		const busca = bar.querySelector<HTMLInputElement>('[data-f="texto"]')!, ordem = bar.querySelector<HTMLSelectElement>('select[data-f="ordem"]');
+		const sels = [...bar.querySelectorAll<HTMLSelectElement>('select[data-f]:not([data-f="ordem"])')];
+		const grupoChips = bar.querySelector<HTMLElement>('.chips[data-f]'), chips = grupoChips ? [...grupoChips.querySelectorAll<HTMLElement>('.chip')] : [];
+		let chip = '';
+		const val = (c: HTMLElement, k: string) => c.getAttribute('data-o-' + k) || '', num = (v: string) => v !== '' && !isNaN(+v);
+		function aplica() {
+			const q = norm(busca.value.trim()), ord = ordem ? ordem.value : '';
+			let n = 0;
+			cartas.forEach((c) => {
+				let ok = !q || txt.get(c)!.includes(q);
+				if (ok && chip) ok = (c.getAttribute('data-' + grupoChips!.dataset.f) || '').split(' ').includes(chip);
+				sels.forEach((s) => { if (ok && s.value) ok = (c.getAttribute('data-' + s.dataset.f) || '').split(' ').includes(s.value); });
+				c.hidden = !ok;
+				if (ok) n++;
+			});
+			if (ord) {
+				cartas.slice().sort((a, b) => {
+					const x = val(a, ord), y = val(b, ord);
+					return (num(x) && num(y) ? +x - +y : coll.compare(x, y)) || coll.compare(val(a, 'nome'), val(b, 'nome'));
+				}).forEach((c) => cont.appendChild(c));
+				cabs.forEach((h) => (h.hidden = true));
+			} else {
+				ordem0.forEach((e) => cont.appendChild(e));
+				cabs.forEach((h) => { h.hidden = !cartas.some((c) => !c.hidden && c.dataset.grupo === h.dataset.grupo); });
+			}
+			nada.hidden = n > 0;
+			conta.textContent = n === cartas.length ? cartas.length + ' ' + nomeL : n + ' de ' + cartas.length + ' ' + nomeL;
+		}
+		chips.forEach((b) => b.addEventListener('click', () => {
+			chip = b.dataset.v || '';
+			chips.forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+			aplica();
+		}));
+		bar.addEventListener('input', aplica);
+		bar.addEventListener('change', aplica);
+		bl._limpa = () => {
+			chip = '';
+			chips.forEach((x, i) => x.setAttribute('aria-pressed', i ? 'false' : 'true'));
+			busca.value = '';
+			bar.querySelectorAll('select').forEach((s) => (s.value = ''));
+			aplica();
+		};
+		aplica();
+	}
+	main?.querySelectorAll<Bloco>('.lista-bloco').forEach((bl) => (bl.querySelector('.filtros-cartas') ? filtrosCartas(bl) : filtroLista(bl)));
+
+	// ---------- chegada por link: o alvo escondido pelo filtro reaparece e pisca ----------
+	function chegada() {
+		const h = decodeURIComponent(location.hash.slice(1));
+		if (!h) return;
+		let alvo = document.getElementById(h);
+		if (!alvo) return;
+		if (!alvo.getClientRects().length) {
+			const bl = alvo.closest<Bloco>('.lista-bloco');
+			if (bl && bl._limpa) { bl._limpa(); alvo.scrollIntoView({ block: 'start' }); }
+		}
+		if (alvo.tagName === 'A' && !alvo.textContent && alvo.nextElementSibling) alvo = alvo.nextElementSibling as HTMLElement;
+		alvo.classList.remove('alvo-flash');
+		void alvo.offsetWidth;
+		alvo.classList.add('alvo-flash');
+	}
+	addEventListener('hashchange', chegada);
+	chegada();
+
+	// ---------- figuras: ampliar ao tocar ----------
+	const zoom = $('zoom'), zimg = $('zoom-img') as HTMLImageElement, palco = $('zoom-palco');
+	let escala = 1, voltaFoco: HTMLElement | null = null;
+	function aplicaEscala(cx?: number, cy?: number) {
+		const ccx = cx ?? palco.clientWidth / 2, ccy = cy ?? palco.clientHeight / 2;
+		const fx = (palco.scrollLeft + ccx) / Math.max(1, palco.scrollWidth), fy = (palco.scrollTop + ccy) / Math.max(1, palco.scrollHeight);
+		zimg.style.width = escala * 100 + '%';
+		palco.classList.toggle('perto', escala > 1);
+		palco.scrollLeft = fx * palco.scrollWidth - ccx;
+		palco.scrollTop = fy * palco.scrollHeight - ccy;
+	}
+	function abreZoom(img: HTMLImageElement) {
+		voltaFoco = document.activeElement as HTMLElement;
+		zimg.src = img.currentSrc || img.src;
+		zimg.alt = img.alt;
+		const fc = img.closest('figure')!.querySelector('figcaption');
+		$('zoom-leg').innerHTML = fc ? fc.innerHTML : '';
+		escala = 1;
+		zimg.style.width = '100%';
+		palco.classList.remove('perto');
+		zoom.hidden = false;
+		document.body.style.overflow = 'hidden';
+		$('zoom-fechar').focus();
+	}
+	function fechaZoom() { zoom.hidden = true; document.body.style.overflow = ''; voltaFoco?.focus(); }
+	main?.querySelectorAll<HTMLImageElement>('figure.fig img').forEach((img) => {
+		img.tabIndex = 0;
+		img.setAttribute('role', 'button');
+		img.setAttribute('aria-label', 'Ampliar a figura: ' + (img.alt || ''));
+		img.addEventListener('click', () => abreZoom(img));
+		img.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abreZoom(img); } });
+	});
+	zimg.addEventListener('click', (e) => { const r = palco.getBoundingClientRect(); escala = escala > 1 ? 1 : 2.5; aplicaEscala(e.clientX - r.left, e.clientY - r.top); });
+	$('zoom-mais').addEventListener('click', () => { escala = Math.min(4, escala + 0.75); aplicaEscala(); });
+	$('zoom-menos').addEventListener('click', () => { escala = Math.max(1, escala - 0.75); aplicaEscala(); });
+	$('zoom-fechar').addEventListener('click', fechaZoom);
+	palco.addEventListener('click', (e) => { if (e.target === palco) fechaZoom(); });
+	document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !zoom.hidden) fechaZoom(); });
+</script>

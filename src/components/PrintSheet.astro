@@ -1,0 +1,13 @@
+---
+// Para imprimir: cada folha é uma peça da mesa e sai numa folha A4.
+interface Props {
+	number: number;
+	title: string;
+	kind: string; // a peça (ficha, tapete, consulta...): vira a classe f-<kind>
+}
+const { number, title, kind } = Astro.props;
+---
+
+<section class={`folha f-${kind}`} data-peca={`Folha ${number} · ${title}`}>
+	<slot />
+</section>

@@ -1,0 +1,126 @@
+---
+title: "Para imprimir"
+---
+
+import CharacterSheet from '~/components/CharacterSheet.astro';
+import EnemySheet from '~/components/EnemySheet.astro';
+import PrintSheet from '~/components/PrintSheet.astro';
+
+Cada folha é uma peça da mesa. Imprima pelo menu do navegador, em A4 retrato, sem cabeçalho e rodapé: cada peça sai numa folha.
+
+<PrintSheet number={1} title={"Ficha do personagem"} kind="ficha">
+
+<a id="ficha"></a>
+## Ficha do personagem
+
+<CharacterSheet />
+
+</PrintSheet>
+
+<PrintSheet number={2} title={"Ficha do inimigo"} kind="ficha-inimigo">
+
+<a id="ficha-inimigo"></a>
+## Ficha do inimigo
+
+<EnemySheet />
+
+</PrintSheet>
+
+<PrintSheet number={3} title={"O tapete das filas"} kind="tapete">
+
+<a id="tapete"></a>
+## O tapete das filas
+
+Fica no meio da mesa: os inimigos do lado do Mestre, os personagens do lado dos jogadores. A coluna tem o mesmo número dos dois lados.
+
+| | Coluna 1 | Coluna 2 | Coluna 3 | Coluna 4 |
+|---|---|---|---|---|
+| **INIMIGOS** · fila de trás | | | | |
+| **INIMIGOS** · fila da frente | | | | |
+| **PERSONAGENS** · fila da frente | | | | |
+| **PERSONAGENS** · fila de trás | | | | |
+
+- Corpo a corpo: sai da fila da frente e alcança a fila da frente do outro lado.
+- 🏹 À distância: sai de qualquer fila e alcança qualquer fila.
+- **Ordem do combate** (de quem age primeiro para o último): \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_ → \_\_\_\_\_\_
+
+</PrintSheet>
+
+<PrintSheet number={4} title={"Primeira aventura: Guerreiro"} kind="guerreiro">
+
+<a id="guerreiro"></a>
+## Primeira aventura: Guerreiro
+
+O primeiro combate tem o Guerreiro e a Maga contra 1 Orc saqueador e 2 Ratos da peste, todos no nível 1. Cada um tem a sua ficha.
+
+<CharacterSheet ready="Guerreiro" />
+
+</PrintSheet>
+
+<PrintSheet number={5} title={"Primeira aventura: Maga"} kind="maga">
+
+<a id="maga"></a>
+## Primeira aventura: Maga
+
+<CharacterSheet ready="Maga" />
+
+</PrintSheet>
+
+<PrintSheet number={6} title={"Primeira aventura: Orc saqueador"} kind="monstros">
+
+<a id="monstros"></a>
+## Primeira aventura: Orc saqueador
+
+<EnemySheet name="Orc saqueador" level={1} />
+
+</PrintSheet>
+
+<PrintSheet number={7} title={"Primeira aventura: Rato da peste A"} kind="ratos">
+
+<a id="ratos"></a>
+## Primeira aventura: Rato da peste A
+
+<EnemySheet name="Rato da peste" level={1} label="A" />
+
+</PrintSheet>
+
+<PrintSheet number={8} title={"Primeira aventura: Rato da peste B"} kind="rato-b">
+
+<a id="rato-b"></a>
+## Primeira aventura: Rato da peste B
+
+<EnemySheet name="Rato da peste" level={1} label="B" />
+
+</PrintSheet>
+
+<PrintSheet number={9} title={"Consulta de 1 folha"} kind="consulta">
+
+<a id="consulta"></a>
+## Consulta de 1 folha
+
+**A rodada.** Os jogadores completam a mão: 1 dado por personagem, caídos contam; com a bolsa vazia, os usados voltam. Cada um age uma vez, na ordem: a maior primeiro (Destreza + itens).
+
+**A vez.** **Começo:** os efeitos acontecem (🩸 tira Vida, ✚ cura, ✖ tira a Ação, 🤐 tira o ✨) → todo ⏳ desce 1 → no ⏳0, a habilidade está pronta e o efeito sai → caiu? **Ação:** uma ação.
+
+**Ações.** Atacar · Defender (1 dado de bloqueio, sem bônus de atributo) · habilidade (toda ativa rola o dado de teste) · consumível (sem dado) · Mover (sem dado) · Fugir (dado de teste; no acerto, todo o lado sai).
+
+**O dado de teste.** O jogador pega da mão; o Mestre rola 1 d6 normal.
+
+| Face | Faixa | Resultado |
+|---|---|---|
+| 1 | Falha | nada |
+| 2–3 | Parcial | dado de efeito |
+| 4–5 | Sucesso | dado de efeito + bônus de atributo |
+| 6 | Crítico | dobro de dados de efeito + bônus de atributo |
+
+**Os dados do começo.** Básico 1 2 3 4 5 6 · Firme 2 3 3 4 4 5 · Ousado 1 1 2 5 6 6.
+
+**O dano.** Faixa → vários alvos (metade para cada) → elemento (resiste metade, fraco mais metade, imune nada) → bloqueio → Armadura do tipo (nunca abaixo de 1). Dano de 🩸, 🌵 e 💥 pula o bloqueio e a Armadura. Teto do bloqueio: 6 + bônus de Força.
+
+**O efeito.** Pega em todo acerto. A face do dado de teste é a dificuldade. Quem controla o alvo rola 1 d6 normal (+1 dado a cada 3 de Constituição, vale o maior): igual ou mais, escapou. Mesmo símbolo que já tem: ignorado. Resiste: a dificuldade cai pela metade.
+
+**Filas e alvos.** 2 filas de 4 colunas por lado. Corpo a corpo: da frente para a frente. 🏹 À distância: de qualquer fila para qualquer fila. Alvos: 1 inimigo · todos · coluna · ⛓ Encadear · 1 aliado · outro aliado · você · 1 caído.
+
+**O fim do combate.** Vence quem deixa o outro lado sem ninguém de pé. O personagem caído levanta com 1. Acabam o bloqueio, os efeitos e as recargas. Cada vencido dá experiência igual ao custo (a soma ÷ personagens, para cima) e custo × d6 🪙. Cada item dele rola 1 d6: cai com 6 (pequeno, comum), 5–6 (elite), 4–6 (chefe).
+
+</PrintSheet>

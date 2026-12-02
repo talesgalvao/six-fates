@@ -1,0 +1,59 @@
+---
+// [[LISTA:dados]]: a tabela dos dados especiais. As chances e a face média saem das faces.
+import { BANDS, bandOf, dice, inl } from '~/lib/book';
+
+const RISK: Record<string, [string, number]> = { '🟢': ['🟢 seguro', 0], '🟡': ['🟡 equilibrado', 1], '🔴': ['🔴 arriscado', 2] };
+const BAND_NAME = Object.fromEntries(BANDS);
+const numBr = (x: number) => x.toFixed(1).replace('.', ',').replace(',0', '');
+type Cell = { html: string; v?: number | string; cls: string; label: string };
+const head: [string, string][] = [
+	['Dado', 'c-nome'],
+	['Faces', 'c-faces c-faces-th'],
+	...BANDS.map(([fx, rot]) => [rot, `c-meta pct fx-${fx}`] as [string, string]),
+	['Face média', 'c-meta num'],
+	['Risco', 'c-meta'],
+	['Jeito e onde consegue', 'c-faz'],
+];
+const rows = dice.dice.map((d) => {
+	const sum = d.faces.reduce((a, b) => a + b, 0);
+	const faces =
+		`<span class="faces" role="img" aria-label="Faces: ${d.faces.join(' ')}">` +
+		d.faces.map((f) => `<span class="face fx-${bandOf(f)}" title="${BAND_NAME[bandOf(f)]}">${f}</span>`).join('') +
+		'</span>';
+	const risk = RISK[d.risk] || [d.risk, 9];
+	const cells: Cell[] = [
+		{ html: `<b>${d.name}</b><small class="sub">${inl(d.rarity)}</small>`, cls: 'c-nome', label: 'Dado' },
+		{ html: faces, v: sum, cls: 'c-faces', label: 'Faces' },
+		...BANDS.map(([fx, rot]) => {
+			const n = d.faces.filter((f) => bandOf(f) === fx).length;
+			return { html: `<span class="pct${n ? '' : ' zero'}">${Math.round((100 * n) / 6)}%</span>`, v: n, cls: `c-meta pct fx-${fx}`, label: rot };
+		}),
+		{ html: numBr(sum / 6), v: sum, cls: 'c-meta num', label: 'Face média' },
+		{ html: inl(risk[0]), v: risk[1], cls: 'c-meta', label: 'Risco' },
+		{ html: inl(d.style) + `<small class="sub">${inl(d.where)}</small>`, cls: 'c-faz', label: 'Jeito e onde consegue' },
+	];
+	return { id: d.id, cells };
+});
+---
+
+<div class="lista-bloco not-content" data-lista="dados">
+	<table class="lista">
+		<thead>
+			<tr>{head.map(([r, c]) => <th scope="col" class={c.replace(/\bc-(nome|faz|meta|faces)\b/g, '').trim() || undefined}>{r}</th>)}</tr>
+		</thead>
+		<tbody>
+			{
+				rows.map((r) => (
+					<tr id={r.id} data-tipo="Dado">
+						{r.cells.map((c) => (
+							<td class={c.cls} data-l={c.label} data-v={c.v} set:html={c.html} />
+						))}
+					</tr>
+				))
+			}
+		</tbody>
+	</table>
+</div>
+<p class="legenda-risco not-content">
+	Cada faixa: quantas das 6 faces caem nela. Face média: a soma das faces dividida por 6. Risco: 🟢 seguro, nenhuma face de Falha · 🟡 equilibrado, 1 face · 🔴 arriscado, 2 ou mais.
+</p>

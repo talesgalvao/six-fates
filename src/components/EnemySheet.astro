@@ -1,0 +1,122 @@
+---
+// Ficha de inimigo, no desenho da ficha do personagem.
+//   <EnemySheet enemy={...} />                  a ficha do livro (todos os níveis), na lista de Inimigos
+//   <EnemySheet name="Orc saqueador" level={1} label="A" />   a ficha pronta para a mesa, naquele nível
+//   <EnemySheet />                              a ficha em branco (Para imprimir)
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Sheet from './Sheet.astro';
+import { ATTR, cap, enemies, esc, inl, itemById, linkTo, reward, semAcento } from '~/lib/book';
+import { LIN, dl, effectQueue, fixedTable, rolesTable, type Num, type Section } from '~/lib/sheets';
+
+interface Props {
+	enemy?: (typeof enemies.enemies)[number];
+	name?: string;
+	level?: number;
+	label?: string;
+}
+const { name, level, label } = Astro.props;
+const enemy = Astro.props.enemy ?? (name ? enemies.enemies.find((m) => m.name === name) : undefined);
+if (name && !enemy) throw new Error(`EnemySheet: inimigo "${name}" não está em enemies.json`);
+const mesa = enemy && level !== undefined ? level : null;
+
+let html = { header: '', nums: [] as Num[], attrs: [] as Num[], sections: [] as Section[], classes: '', data: {} as Record<string, string | number> };
+
+if (!enemy) {
+	// ficha em branco
+	html.classes = 'f-inimigo f-branca';
+	html.header =
+		`<header class="f-cab"><div class="f-id"><p class="f-tipo">Inimigo</p><h4>Nome ${LIN}</h4>` +
+		`<p class="papel">Papel ${LIN} · custo ${LIN}</p></div><div class="f-nivel"><span class="f-rot">Nível</span><b>&nbsp;</b></div></header>`;
+	html.nums = [
+		['Vida (agora / máxima)', LIN + ' / ' + LIN, ''],
+		['Ordem', LIN, ''],
+		['Bloqueio (agora)', LIN, 'começa com ' + LIN.replace('f-lin', 'f-lin f-curta')],
+		['Dados para escapar', LIN, ''],
+	];
+	html.attrs = ATTR.map((a) => [a, '&nbsp;', '']);
+	html.sections = [
+		['Defesas', dl([['Armadura ⚔ física', LIN], ['Armadura ✨ mágica', LIN], ['Elementos', LIN], ['Efeitos', LIN], ['Defender', '1 dado de bloqueio, sem bônus de atributo']]), 'f-def'],
+		['Golpes', fixedTable(['Golpe', 'Tipo e alcance', 'Dado de efeito', 'Alvo', 'Recarga', 'Efeito', '⏳ que falta'],
+			['básico', 'com recarga', 'outro', 'outro'].map((k) => [`<small class="sub">${k}</small>`, '', '', '', '', '', '']), 'f-vazia f-golpes'), ''],
+		['Regras próprias', `<p>${LIN}</p><p>${LIN}</p>`, 'f-linhas'],
+		['Por nível', fixedTable(['Nível', 'Vida', 'Golpe 1', 'Golpe 2', 'Golpe 3'], [0, 1, 2, 3, 4, 5].map((n) => [String(n), '', '', '', '']), 'f-vazia f-niveis'), ''],
+		['Jeito e dica', `<p>${LIN}</p><p>${LIN}</p>`, 'f-linhas'],
+		['Ao ser vencido', dl([['Experiência', LIN], ['Ouro', LIN + ' d6 🪙'], ['Drop', 'cai com ' + LIN]]) + `<p>${LIN}</p>`, 'f-vence'],
+		['Fila de efeitos', effectQueue(false), ''],
+	];
+} else {
+	const m = enemy;
+	const nome = m.name + (label ? ' ' + label : '');
+	const id = m.id + (mesa !== null ? '-' + (label ? label.toLowerCase() : 'ficha') : '');
+	const group = enemies.groups.find((g) => g.id === m.group)!;
+	const all = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/enemies/*.png', { eager: true });
+	const src = all[`/src/assets/images/enemies/${m.image}.png`]?.default;
+	const foto = src ? await getImage({ src, width: 240, format: 'webp', quality: 82 }) : null;
+	const papel = m.role + (m.cost ? ` · custo ${m.cost}` : '');
+	const niv = mesa !== null ? `<div class="f-nivel"><span class="f-rot">Nível</span><b>${mesa}</b></div>` : '';
+	html.header =
+		`<header class="f-cab monstro-cab">${foto ? `<img class="retrato" src="${foto.src}" alt="" width="240" height="${foto.attributes.height ?? 240}" loading="lazy" decoding="async">` : ''}` +
+		`<div class="f-id"><p class="f-tipo">Inimigo · ${esc(group.type)}</p><h4 id="${id}">${esc(nome)}</h4>` +
+		`<p class="papel">${inl(papel)}</p></div>${niv}</header>`;
+	// a linha do nível na tabela por nível
+	const row = (n: number): Record<string, string> => {
+		if (!m.levels) return {};
+		const r = m.levels.rows.find((x) => x[0] === String(n));
+		return r ? Object.fromEntries(m.levels.header.map((h, i) => [h, r[i]])) : {};
+	};
+	const l1 = row(mesa ?? 1);
+	const vida = l1['Vida'] ?? '—';
+	html.nums =
+		mesa === null
+			? [['Vida', vida, 'no nível 1'], ['Ordem', String(m.order), ''], ['Bloqueio no começo', String(m.startBlock), ''], ['Dados para escapar', String(m.escapeDice), '']]
+			: [['Vida (agora / máxima)', `${LIN} / ${vida}`, ''], ['Ordem', String(m.order), ''], ['Bloqueio (agora)', LIN, `começa com ${m.startBlock}`], ['Dados para escapar', String(m.escapeDice), '']];
+	html.attrs = ATTR.map((a) => [a, String((m.attributes as Record<string, number>)[a]), m.risesPerLevel.includes(a) && mesa === null ? 'sobe 1 por nível' : '']);
+	const cabg: [string, string, string?][] = [['Golpe', 'nome'], ['Tipo e alcance', 'meta'], ['Dado de efeito', 'extra'], ['Alvo', 'meta'], ['Recarga', 'meta', 'num'], ['Efeito', 'faz']];
+	if (mesa !== null) cabg.push(['⏳ que falta', 'meta', 'f-anota']);
+	const linhas = m.attacks.map((g) => {
+		const dado = mesa !== null && l1[g.name] ? `${esc(l1[g.name])} <small class="sub">${inl(g.effectDice)}</small>` : inl(g.effectDice);
+		const cel = [`<b>${esc(g.name)}</b><small class="sub">${g.kind}</small>`, inl(g.typeRange), dado, inl(g.target), g.recharge ? inl(`⏳${g.recharge}`) : '—', inl(g.effect)];
+		if (mesa !== null) cel.push(g.recharge ? LIN : '—');
+		return cel;
+	});
+	const regras = m.rules.map((x) => `<li>${inl(x)}</li>`).join('');
+	const pn =
+		mesa === null && m.levels
+			? `<table class="fixa f-niveis"><thead><tr>${m.levels.header.map((c) => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+				m.levels.rows.map((r) => `<tr${r[0] === '1' ? ' class="f-n1"' : ''}>${r.map((x) => `<td>${esc(x)}</td>`).join('')}</tr>`).join('') +
+				'</tbody></table>'
+			: '';
+	const drops = m.drops.map((d) => `<span class="drop">${d.rarity} ${linkTo(itemById[d.item]?.name ?? d.item, 'item')} <small>${esc(d.slot)}</small></span>`).join(' ');
+	const vence = dl(reward(m.role, m.cost)) + (drops ? `<p class="drops">${drops}</p>` : '');
+	const jd = ([['Jeito', m.manner], ['Dica para os jogadores', m.playerTip]] as [string, string | null][])
+		.filter(([, v]) => v)
+		.map(([t, v]) => `<div><h6 class="f-rot">${t}</h6><p>${inl(cap(v!))}</p></div>`)
+		.join('');
+	const d = m.defenses;
+	html.sections = [
+		['Defesas', dl([['Armadura ⚔ física', inl(d.physical)], ['Armadura ✨ mágica', inl(d.magical)], ['Elementos', inl(d.elements)], ['Efeitos', inl(d.effects)], ['Defender', inl(d.defend)]]), 'f-def'],
+		['Golpes', rolesTable(cabg, linhas, 'fixa f-golpes'), 'f-larga'],
+		['Regras próprias', regras ? `<ul>${regras}</ul>` : '', ''],
+		['Por nível', pn, 'f-pn'],
+		['Jeito e dica', jd ? `<div class="f-2col">${jd}</div>` : '', ''],
+		['Ao ser vencido', vence, 'f-vence'],
+	];
+	if (mesa !== null) html.sections.push(['Fila de efeitos', effectQueue(false), '']);
+	html.classes = 'f-inimigo monstro' + (mesa !== null ? ' f-mesa' : '');
+	html.data = {
+		'data-id': id,
+		'data-grupo': m.group,
+		'data-tipo': 'Inimigo',
+		'data-fila': m.row,
+		'data-o-nome': semAcento(nome),
+		'data-o-custo': m.cost || 0,
+		'data-o-ordem': m.order,
+		'data-o-vida': vida,
+	};
+}
+---
+
+<Sheet classes={html.classes} nums={html.nums} attrs={html.attrs} sections={html.sections} data={html.data}>
+	<Fragment set:html={html.header} />
+</Sheet>

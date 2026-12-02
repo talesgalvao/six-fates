@@ -1,0 +1,48 @@
+---
+// A barra de filtros dos cartões: busca, uma fila de botões (chips) e caixas de escolha.
+// chips: [chave, rótulo do grupo, [valor, rótulo, classe css][]]; selects: [chave, rótulo, [valor, rótulo][]][];
+// orders: [chave, rótulo][], que ordenam pelo data-o-<chave> do cartão.
+import { inl } from '~/lib/book';
+
+interface Props {
+	name: string;
+	searchLabel: string;
+	chips?: [string, string, [string, string, string][]];
+	selects?: [string, string, [string, string][]][];
+	orders?: [string, string][];
+	orderLabel?: string;
+}
+const { name, searchLabel, chips, selects = [], orders = [], orderLabel = 'Ordem do livro' } = Astro.props;
+const all: [string, string, [string, string][]][] = [...selects];
+if (orders.length) all.push(['ordem', 'Ordem', [['', orderLabel], ...orders]]);
+---
+
+<div class="filtros filtros-cartas" role="search" aria-label={`Filtrar ${name}`} data-nome={name}>
+	<label class="f-busca"><span>Procurar</span><input type="search" data-f="texto" placeholder={searchLabel} autocomplete="off" /></label>
+	{
+		chips && (
+			<div class="chips" role="group" aria-label={chips[1]} data-f={chips[0]}>
+				{chips[2].map(([v, r, c], i) => (
+					<button type="button" class:list={['chip', c]} data-v={v} aria-pressed={i === 0 ? 'true' : 'false'} set:html={inl(r)} />
+				))}
+			</div>
+		)
+	}
+	{
+		all.length > 0 && (
+			<div class="f-linha">
+				{all.map(([f, rot, ops]) => (
+					<label class="f-sel">
+						<span>{rot}</span>
+						<select data-f={f}>
+							{ops.map(([v, r]) => (
+								<option value={v}>{r}</option>
+							))}
+						</select>
+					</label>
+				))}
+			</div>
+		)
+	}
+	<p class="f-conta" aria-live="polite"></p>
+</div>

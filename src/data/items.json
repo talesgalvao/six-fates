@@ -1,0 +1,774 @@
+{
+  "_about": "Itens, consumíveis e o kit inicial de cada classe. \"skill\" é o id em skills.json. Quem deixa cada item (drop) vem de enemies.json. \"image\" de cada um é o próprio id, em src/assets/images/items/.",
+  "slots": [
+    {
+      "id": "arma",
+      "name": "Armas",
+      "tag": "⚔ Arma"
+    },
+    {
+      "id": "armadura",
+      "name": "Armaduras",
+      "tag": "🛡 Armadura"
+    },
+    {
+      "id": "cabeca",
+      "name": "Cabeça",
+      "tag": "👑 Cabeça"
+    },
+    {
+      "id": "mao",
+      "name": "Mão",
+      "tag": "✋ Mão"
+    },
+    {
+      "id": "botas",
+      "name": "Botas",
+      "tag": "👢 Botas"
+    },
+    {
+      "id": "acessorio",
+      "name": "Acessórios",
+      "tag": "💍 Acessório"
+    }
+  ],
+  "items": [
+    {
+      "id": "machado",
+      "name": "Machado",
+      "slot": "arma",
+      "rarity": "raro",
+      "price": 90,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Força"
+      },
+      "skill": null,
+      "text": "No Crítico: 🩸 Sangra 2 por 2 vezes.",
+      "downside": null
+    },
+    {
+      "id": "maca",
+      "name": "Maça",
+      "slot": "arma",
+      "rarity": "raro",
+      "price": 90,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Força"
+      },
+      "skill": null,
+      "text": "No Crítico: 🔻 Enfraquecido no alvo.",
+      "downside": null
+    },
+    {
+      "id": "arco_curto",
+      "name": "Arco curto",
+      "slot": "arma",
+      "rarity": "comum",
+      "price": 25,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "ranged",
+        "effectDice": "1 dado de dano + bônus de Destreza"
+      },
+      "skill": null,
+      "text": "Ataca de qualquer fila e alcança qualquer fila; funciona com 🤐 Silêncio.",
+      "downside": null
+    },
+    {
+      "id": "cajado_de_brasa",
+      "name": "Cajado de brasa",
+      "slot": "arma",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "M",
+        "element": "fogo",
+        "range": "ranged",
+        "effectDice": "1 dado de dano + bônus de Inteligência"
+      },
+      "skill": null,
+      "text": "Como todo dano de 🔥 fogo, tira do alvo o 💧 Molhado e o ✖ Perder a vez que veio de ❄ gelo.",
+      "downside": null
+    },
+    {
+      "id": "espada_de_luz",
+      "name": "Espada de luz",
+      "slot": "arma",
+      "rarity": "epico",
+      "price": 150,
+      "onlyInShop": true,
+      "weapon": {
+        "type": "M",
+        "element": "luz",
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Força"
+      },
+      "skill": null,
+      "text": "Passa pela Armadura ⚔ física. Com 🤐 Silêncio, não ataca com ela.",
+      "downside": null
+    },
+    {
+      "id": "adagas_serrilhadas",
+      "name": "Adagas serrilhadas",
+      "slot": "arma",
+      "rarity": "raro",
+      "price": 90,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Destreza"
+      },
+      "skill": null,
+      "text": "Em todo acerto: 🩸 Sangra 1 por 2 vezes.",
+      "downside": null
+    },
+    {
+      "id": "lanca",
+      "name": "Lança",
+      "slot": "arma",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Força"
+      },
+      "skill": "danca-das-laminas",
+      "text": "Dá a habilidade Dança das lâminas.",
+      "downside": null
+    },
+    {
+      "id": "simbolo_radiante",
+      "name": "Símbolo radiante",
+      "slot": "arma",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": true,
+      "weapon": {
+        "type": "M",
+        "element": "luz",
+        "range": "ranged",
+        "effectDice": "1 dado de dano + bônus de Inteligência"
+      },
+      "skill": "clarao",
+      "text": "Dá a habilidade Clarão.",
+      "downside": null
+    },
+    {
+      "id": "cajado_do_inverno",
+      "name": "Cajado do inverno",
+      "slot": "arma",
+      "rarity": "lendario",
+      "price": 250,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "M",
+        "element": "gelo",
+        "range": "ranged",
+        "effectDice": "1 dado de dano + bônus de Inteligência"
+      },
+      "skill": null,
+      "text": "No Crítico: ✖ Perder a vez por 1 vez (anote ✖❄ Perder a vez de gelo). Regra própria: o inimigo com ✖ Perder a vez que leva dano seu quebra o gelo e perde de novo o mesmo dano.",
+      "downside": "Quem usa fica fraco a 🔥 fogo (leva mais metade)."
+    },
+    {
+      "id": "adagas_da_sombra",
+      "name": "Adagas da sombra",
+      "slot": "arma",
+      "rarity": "lendario",
+      "price": 400,
+      "onlyInShop": true,
+      "weapon": {
+        "type": "M",
+        "element": "sombra",
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Destreza"
+      },
+      "skill": null,
+      "text": "Em todo acerto: 🎯 Marca por 2 vezes. Regra própria: derrubou um inimigo, age de novo (1 vez por rodada).",
+      "downside": "−2 na ordem (age mais tarde)."
+    },
+    {
+      "id": "couraca",
+      "name": "Couraça",
+      "slot": "armadura",
+      "rarity": "comum",
+      "price": 40,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ⚔ física 1.",
+      "downside": null
+    },
+    {
+      "id": "manto",
+      "name": "Manto",
+      "slot": "armadura",
+      "rarity": "comum",
+      "price": 40,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ✨ mágica 1.",
+      "downside": null
+    },
+    {
+      "id": "armadura_de_placas",
+      "name": "Armadura de placas",
+      "slot": "armadura",
+      "rarity": "comum",
+      "price": 120,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ⚔ física 2.",
+      "downside": null
+    },
+    {
+      "id": "manto_da_tempestade",
+      "name": "Manto da tempestade",
+      "slot": "armadura",
+      "rarity": "raro",
+      "price": 110,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ✨ mágica 1 e resiste a ⚡ raio (leva metade).",
+      "downside": null
+    },
+    {
+      "id": "capuz",
+      "name": "Capuz",
+      "slot": "cabeca",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "+1 dado para escapar de efeito ruim (vale o maior).",
+      "downside": null
+    },
+    {
+      "id": "capuz_contra_silencio",
+      "name": "Capuz do silêncio",
+      "slot": "cabeca",
+      "rarity": "raro",
+      "price": 90,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Imune a 🤐 Silêncio.",
+      "downside": null
+    },
+    {
+      "id": "elmo_forrado",
+      "name": "Elmo forrado",
+      "slot": "cabeca",
+      "rarity": "raro",
+      "price": 90,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Imune a ✖ Perder a vez.",
+      "downside": null
+    },
+    {
+      "id": "escudo",
+      "name": "Escudo",
+      "slot": "mao",
+      "rarity": "comum",
+      "price": 35,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Começa o combate com 2 de bloqueio.",
+      "downside": null
+    },
+    {
+      "id": "orbe",
+      "name": "Orbe",
+      "slot": "mao",
+      "rarity": "comum",
+      "price": 40,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ✨ mágica 1 (soma com a da armadura).",
+      "downside": null
+    },
+    {
+      "id": "escudo_de_guarda",
+      "name": "Escudo de guarda",
+      "slot": "mao",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "proteger-aliado",
+      "text": "Começa o combate com 2 de bloqueio. Dá a habilidade Proteger aliado.",
+      "downside": null
+    },
+    {
+      "id": "botas_leves",
+      "name": "Botas leves",
+      "slot": "botas",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "+1 na ordem.",
+      "downside": null
+    },
+    {
+      "id": "botas_ageis",
+      "name": "Botas ágeis",
+      "slot": "botas",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": "esquiva",
+      "text": "Dá a passiva Esquiva: começa o combate com 💨 Esquiva (o primeiro golpe de dano contra você desce 1 faixa).",
+      "downside": null
+    },
+    {
+      "id": "botas_do_vento",
+      "name": "Botas do vento",
+      "slot": "botas",
+      "rarity": "lendario",
+      "price": 250,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Regra própria: na primeira rodada de cada combate você age 2 vezes.",
+      "downside": "−2 de Vida máxima."
+    },
+    {
+      "id": "anel_de_vida",
+      "name": "Anel de vida",
+      "slot": "acessorio",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "+2 de Vida máxima.",
+      "downside": null
+    },
+    {
+      "id": "amuleto_de_guarda",
+      "name": "Amuleto de guarda",
+      "slot": "acessorio",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Começa o combate com 1 de bloqueio.",
+      "downside": null
+    },
+    {
+      "id": "amuleto_quente",
+      "name": "Amuleto de brasa",
+      "slot": "acessorio",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Resiste a ❄ gelo (leva metade).",
+      "downside": null
+    },
+    {
+      "id": "anel_da_faisca",
+      "name": "Anel da faísca",
+      "slot": "acessorio",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "faisca",
+      "text": "Dá a habilidade Faísca: ✨ mágico ⚡ raio à distância, 1 dado + bônus de Inteligência, em 1 inimigo, ⏳ recarga 2.",
+      "downside": null
+    },
+    {
+      "id": "pingente_de_alivio",
+      "name": "Pingente de alívio",
+      "slot": "acessorio",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "toque-de-alivio",
+      "text": "Dá a habilidade Toque de alívio: cura simples de 1 dado num aliado, ⏳ recarga 2.",
+      "downside": null
+    },
+    {
+      "id": "anel_das_chamas",
+      "name": "Anel das chamas",
+      "slot": "acessorio",
+      "rarity": "raro",
+      "price": 110,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "bola-de-fogo",
+      "text": "Dá a habilidade Bola de fogo.",
+      "downside": null
+    },
+    {
+      "id": "anel_do_silencio",
+      "name": "Anel do silêncio",
+      "slot": "acessorio",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "silenciar",
+      "text": "Dá a habilidade Silenciar.",
+      "downside": null
+    },
+    {
+      "id": "amuleto_da_furia",
+      "name": "Amuleto da fúria",
+      "slot": "acessorio",
+      "rarity": "lendario",
+      "price": 250,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": null,
+      "text": "Regra própria: com metade da Vida ou menos, o seu Parcial conta como Sucesso.",
+      "downside": "−3 de Vida máxima."
+    },
+    {
+      "id": "cajado_de_gelo",
+      "name": "Cajado de gelo",
+      "slot": "arma",
+      "rarity": "comum",
+      "price": 30,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "M",
+        "element": "gelo",
+        "range": "ranged",
+        "effectDice": "1 dado de dano + bônus de Inteligência"
+      },
+      "skill": null,
+      "text": "Só o dano.",
+      "downside": null
+    },
+    {
+      "id": "arco_marcador",
+      "name": "Arco marcador",
+      "slot": "arma",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "ranged",
+        "effectDice": "1 dado de dano + bônus de Destreza"
+      },
+      "skill": "marcar-a-presa",
+      "text": "Dá a habilidade Marcar a presa.",
+      "downside": null
+    },
+    {
+      "id": "estandarte_de_desafio",
+      "name": "Estandarte de provocação",
+      "slot": "acessorio",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "provocar",
+      "text": "Dá a habilidade Provocar.",
+      "downside": null
+    },
+    {
+      "id": "garras_de_ferro",
+      "name": "Garras de ferro",
+      "slot": "arma",
+      "rarity": "lendario",
+      "price": 250,
+      "onlyInShop": false,
+      "weapon": {
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "effectDice": "1 dado de dano + bônus de Força"
+      },
+      "skill": "racha-armadura",
+      "text": "Em todo acerto: 🩸 Sangra 2 por 2 vezes. Dá o Racha-armadura. Regra própria: o seu Atacar soma metade do bloqueio que você tem.",
+      "downside": "−2 na ordem (age mais tarde)."
+    },
+    {
+      "id": "amuleto_do_azar",
+      "name": "Amuleto do azar",
+      "slot": "acessorio",
+      "rarity": "raro",
+      "price": 100,
+      "onlyInShop": false,
+      "weapon": null,
+      "skill": "mau-olhado",
+      "text": "Dá a habilidade Mau-olhado.",
+      "downside": null
+    },
+    {
+      "id": "espelho",
+      "name": "Elmo espelhado",
+      "slot": "cabeca",
+      "rarity": "lendario",
+      "price": 300,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Regra própria: o primeiro efeito ruim que pegaria em você em cada combate volta para quem mandou.",
+      "downside": "−2 de Vida máxima."
+    },
+    {
+      "id": "coroa_do_comando",
+      "name": "Coroa do comando",
+      "slot": "cabeca",
+      "rarity": "lendario",
+      "price": 300,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": "comandar",
+      "text": "Dá o Comandar: em vez de agir, você dá a sua vez a outro aliado, que faz uma Ação agora (⏳ recarga 4).",
+      "downside": "−2 na ordem (age mais tarde)."
+    },
+    {
+      "id": "anel_faminto",
+      "name": "Anel faminto",
+      "slot": "acessorio",
+      "rarity": "lendario",
+      "price": 300,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Regra própria: +2 em todo golpe de dano seu.",
+      "downside": "Cada golpe de dano seu te tira 1 de Vida."
+    },
+    {
+      "id": "dado_viciado",
+      "name": "Dado viciado",
+      "slot": "acessorio",
+      "rarity": "lendario",
+      "price": 300,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Regra própria: 1 vez por combate, o seu próximo dado de teste vira 6.",
+      "downside": "−2 de Vida máxima."
+    },
+    {
+      "id": "armadura_de_espinhos",
+      "name": "Armadura de espinhos",
+      "slot": "armadura",
+      "rarity": "lendario",
+      "price": 300,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ⚔ física 1. Regra própria: 🌵 Espinhos quem te bate corpo a corpo perde metade do que você perdeu.",
+      "downside": "Fraca a 🔥 fogo (leva mais metade)."
+    },
+    {
+      "id": "couraca_de_espinhos",
+      "name": "Couraça de espinhos",
+      "slot": "armadura",
+      "rarity": "raro",
+      "price": 110,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "Armadura ⚔ física 1. 🌵 Espinhos quem te bate corpo a corpo perde 1.",
+      "downside": null
+    },
+    {
+      "id": "amuleto_vampiro",
+      "name": "Amuleto vampiro",
+      "slot": "acessorio",
+      "rarity": "epico",
+      "price": 150,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "🧛 Roubo de Vida: Cada golpe seu que tira Vida te cura 1.",
+      "downside": null
+    },
+    {
+      "id": "luvas_quebradoras",
+      "name": "Manoplas quebradoras",
+      "slot": "mao",
+      "rarity": "raro",
+      "price": 110,
+      "onlyInShop": true,
+      "weapon": null,
+      "skill": null,
+      "text": "No Crítico com a arma: 🦴 Quebrar armadura, o alvo perde 1 de Armadura até o fim do combate.",
+      "downside": null
+    }
+  ],
+  "consumables": [
+    {
+      "id": "pocao",
+      "name": "Poção de cura",
+      "target": "você ou 1 aliado",
+      "type": null,
+      "element": null,
+      "effectDice": "2d6 de cura",
+      "difficulty": null,
+      "price": 15,
+      "text": "Cura 2d6 em você ou em 1 aliado; cura simples, não tira efeito."
+    },
+    {
+      "id": "pergaminho",
+      "name": "Pergaminho de reviver",
+      "target": "1 caído",
+      "type": null,
+      "element": null,
+      "effectDice": "nenhum",
+      "difficulty": null,
+      "price": 40,
+      "text": "Aliado caído volta com 3 de Vida."
+    },
+    {
+      "id": "bomba",
+      "name": "Bomba de fogo",
+      "target": "todos",
+      "type": "F",
+      "element": "fogo",
+      "effectDice": "1d6 de dano",
+      "difficulty": null,
+      "price": 25,
+      "text": "1d6 de dano ⚔ físico 🔥 fogo em cada inimigo (rola uma vez, e todos levam o número inteiro); o 🔥 fogo tira o 💧 Molhado e o ✖❄ Perder a vez de gelo."
+    },
+    {
+      "id": "frasco",
+      "name": "Frasco d'água",
+      "target": "1 inimigo",
+      "type": null,
+      "element": null,
+      "effectDice": "nenhum",
+      "difficulty": 4,
+      "price": 10,
+      "text": "💧 Molhado num inimigo por 3 vezes, dificuldade 4: ele fica fraco a ❄ gelo e ⚡ raio."
+    },
+    {
+      "id": "oleo",
+      "name": "Óleo de arma",
+      "target": "você",
+      "type": null,
+      "element": null,
+      "effectDice": "nenhum",
+      "difficulty": null,
+      "price": 15,
+      "text": "Até o fim do combate, em todo acerto de golpe com a arma: 🩸 Sangra 1 por 2 vezes."
+    }
+  ],
+  "starterKit": {
+    "guerreiro": {
+      "weapon": {
+        "name": "Espada",
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "dice": 1,
+        "attribute": "Força"
+      },
+      "outfit": {
+        "name": "Roupa simples",
+        "armor": {
+          "physical": 0,
+          "magical": 0
+        }
+      }
+    },
+    "ladina": {
+      "weapon": {
+        "name": "Adagas",
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "dice": 1,
+        "attribute": "Destreza"
+      },
+      "outfit": {
+        "name": "Roupa simples",
+        "armor": {
+          "physical": 0,
+          "magical": 0
+        }
+      }
+    },
+    "clerigo": {
+      "weapon": {
+        "name": "Símbolo sagrado",
+        "type": "M",
+        "element": "luz",
+        "range": "ranged",
+        "dice": 1,
+        "attribute": "Inteligência"
+      },
+      "outfit": {
+        "name": "Roupa simples",
+        "armor": {
+          "physical": 0,
+          "magical": 0
+        }
+      }
+    },
+    "maga": {
+      "weapon": {
+        "name": "Cajado",
+        "type": "M",
+        "element": null,
+        "range": "ranged",
+        "dice": 1,
+        "attribute": "Inteligência"
+      },
+      "outfit": {
+        "name": "Roupa simples",
+        "armor": {
+          "physical": 0,
+          "magical": 0
+        }
+      }
+    },
+    "paladino": {
+      "weapon": {
+        "name": "Martelo",
+        "type": "F",
+        "element": null,
+        "range": "melee",
+        "dice": 1,
+        "attribute": "Força"
+      },
+      "outfit": {
+        "name": "Roupa simples",
+        "armor": {
+          "physical": 0,
+          "magical": 0
+        }
+      }
+    }
+  }
+}

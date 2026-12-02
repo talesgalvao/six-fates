@@ -1,0 +1,104 @@
+---
+// As dicas dos símbolos: ao passar o mouse, focar ou tocar num ícone do jogo (🩸, ⏳...), aparece o nome e o que é.
+// Os textos vêm de src/data/symbols.json; quem põe os ícones no texto é src/lib/postprocess.ts.
+import symbols from '~/data/symbols.json';
+import { iconsOnly } from '~/lib/postprocess';
+import { url } from '~/lib/book';
+
+const sim = Object.fromEntries(symbols.symbols.map((s) => [s.key, [s.name, iconsOnly(s.tip), ...(s.href ? [url(s.href)] : [])]]));
+---
+
+<div class="dica" id="dica" role="tooltip" aria-live="polite" hidden></div>
+<script is:inline type="application/json" id="dados-dicas" set:html={JSON.stringify(sim).replace(/</g, '\\u003c')} />
+<script>
+	const SIM: Record<string, string[]> = JSON.parse(document.getElementById('dados-dicas')!.textContent || '{}');
+	const celular = matchMedia('(max-width:50rem)'),
+		mouse = matchMedia('(hover:hover)');
+	document.querySelectorAll<HTMLElement>('.sl-markdown-content .sim, .sl-markdown-content span.sim-par').forEach((s) => {
+		if (!s.closest('a,button,summary')) {
+			s.tabIndex = 0;
+			s.setAttribute('role', 'button');
+		}
+	});
+	const dica = document.getElementById('dica')!;
+	let dicaDe: HTMLElement | null = null,
+		dicaTimer = 0,
+		dicaY = 0;
+	function mostraDica(el: HTMLElement) {
+		const d = SIM[el.dataset.s || ''];
+		if (!d) return;
+		clearTimeout(dicaTimer);
+		dica.innerHTML = '';
+		const b = document.createElement('b');
+		const ic = el.querySelector('svg.ic,.ponto');
+		if (ic) b.appendChild(ic.cloneNode(true));
+		b.appendChild(document.createTextNode(d[0]));
+		dica.appendChild(b);
+		if (d[1]) {
+			const sp = document.createElement('span');
+			sp.innerHTML = d[1];
+			dica.appendChild(sp);
+		}
+		dica.hidden = false;
+		dicaDe = el;
+		dicaY = scrollY;
+		el.setAttribute('aria-describedby', 'dica');
+		const r = el.getBoundingClientRect(),
+			w = dica.offsetWidth,
+			h = dica.offsetHeight;
+		const x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), innerWidth - w - 8);
+		let y = r.top - h - 8;
+		if (y < 8 + (celular.matches ? 64 : 64)) y = r.bottom + 8;
+		dica.style.left = x + 'px';
+		dica.style.top = y + 'px';
+	}
+	function escondeDica() {
+		if (dicaDe) dicaDe.removeAttribute('aria-describedby');
+		dica.hidden = true;
+		dicaDe = null;
+	}
+	const alvoSim = (e: Event) => (e.target as Element)?.closest?.('.sim-par,.sim') as HTMLElement | null;
+	document.addEventListener('mouseover', (e) => {
+		const s = alvoSim(e);
+		if (s) mostraDica(s);
+	});
+	document.addEventListener('mouseout', (e) => {
+		const s = alvoSim(e);
+		if (s && s === dicaDe && !s.contains(e.relatedTarget as Node)) dicaTimer = window.setTimeout(escondeDica, 120);
+	});
+	document.addEventListener('focusin', (e) => {
+		const s = alvoSim(e);
+		if (s && s === e.target) mostraDica(s);
+	});
+	document.addEventListener('focusout', (e) => {
+		if (e.target === dicaDe) escondeDica();
+	});
+	document.addEventListener('click', (e) => {
+		const s = alvoSim(e);
+		if (s) {
+			const a = s.closest('a');
+			if (!a) {
+				e.preventDefault();
+				if (dicaDe === s && !mouse.matches) escondeDica();
+				else mostraDica(s);
+				return;
+			}
+			// no toque, o 1º toque no par ícone + nome mostra a dica; o 2º segue o link
+			if (a === s && !mouse.matches && dicaDe !== s) {
+				e.preventDefault();
+				mostraDica(s);
+				return;
+			}
+		}
+		if (dicaDe) escondeDica();
+	});
+	document.addEventListener('keydown', (e) => {
+		const s = e.target as HTMLElement;
+		if (e.key === 'Escape' && dicaDe) escondeDica();
+		if ((e.key === 'Enter' || e.key === ' ') && s.matches?.('span.sim,span.sim-par')) {
+			e.preventDefault();
+			dicaDe === s ? escondeDica() : mostraDica(s);
+		}
+	});
+	addEventListener('scroll', () => { if (dicaDe && Math.abs(scrollY - dicaY) > 40) escondeDica(); }, { passive: true });
+</script>

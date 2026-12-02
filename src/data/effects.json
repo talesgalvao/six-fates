@@ -1,0 +1,150 @@
+{
+  "_about": "Efeitos. \"kind\": bom, ruim ou os-dois. \"Aparece em\" sai sozinho: as habilidades, itens e consumíveis cujo texto traz o símbolo (ou o nome, se não há símbolo).",
+  "effects": [
+    {
+      "id": "sangra",
+      "symbol": "🩸",
+      "name": "Sangra",
+      "kind": "ruim",
+      "duration": "⏳ dura N vezes",
+      "text": "Perde Vida no Começo da vez, por N vezes (⏳N).",
+      "example": "🩸 2 por 3 vezes: perde 2, 2 e 2, e sai."
+    },
+    {
+      "id": "cura-no-tempo",
+      "symbol": "✚",
+      "name": "Cura no tempo",
+      "kind": "bom",
+      "duration": "⏳ dura N vezes",
+      "text": "Ganha Vida no Começo da vez, por N vezes (⏳N). Efeito bom.",
+      "example": "✚ 2 por 2 vezes."
+    },
+    {
+      "id": "marca",
+      "symbol": "🎯",
+      "name": "Marca",
+      "kind": "ruim",
+      "duration": null,
+      "text": "O golpe contra o marcado sobe 1 faixa. Vale até o Começo em que chega a ⏳0.",
+      "example": "Sucesso contra o marcado vira Crítico."
+    },
+    {
+      "id": "enfraquecido",
+      "symbol": "🔻",
+      "name": "Enfraquecido",
+      "kind": "ruim",
+      "duration": "1 uso",
+      "text": "O próximo golpe de dano de quem recebe desce 1 faixa.",
+      "example": "Sucesso vira Parcial."
+    },
+    {
+      "id": "troca-de-face",
+      "symbol": "🎲",
+      "name": "Troca de face",
+      "kind": "os-dois",
+      "duration": "1 uso",
+      "text": "Uma face vira outra no próximo dado de teste de quem recebe. Anda sempre 1 faixa. Pode ser bom ou ruim.",
+      "example": "\"2 vira 1\": o Parcial vira Falha. \"1 vira 2\": a Falha vira Parcial."
+    },
+    {
+      "id": "perder-a-vez",
+      "symbol": "✖",
+      "name": "Perder a vez",
+      "kind": "ruim",
+      "duration": null,
+      "text": "A vez só tem o Começo: os efeitos acontecem e o ⏳ desce, mas não há Ação. Vale a vez inteira, mesmo saindo no ⏳0 dela. O que vem de golpe ❄ se anota ✖❄: o dano de 🔥 tira. O de outro golpe fica.",
+      "example": "Golpe atordoante; Congelar (✖❄)."
+    },
+    {
+      "id": "molhado",
+      "symbol": "💧",
+      "name": "Molhado",
+      "kind": "ruim",
+      "duration": "⏳ dura N vezes",
+      "text": "Enquanto durar, fica fraco a ❄ gelo e ⚡ raio. Vale até o Começo em que chega a ⏳0. O dano de 🔥 tira.",
+      "example": "Golpe ⚡ de 6 tira 9."
+    },
+    {
+      "id": "silencio",
+      "symbol": "🤐",
+      "name": "Silêncio",
+      "kind": "ruim",
+      "duration": "⏳ dura N vezes",
+      "text": "Não usa nada ✨ mágico por N vezes (⏳N). Vale a vez inteira, mesmo saindo no ⏳0 dela. Pode mover, fugir, Defender, usar golpe não mágico e consumível. Igual nos dois lados.",
+      "example": "Silenciada, a Maga ainda bate com o Arco curto."
+    },
+    {
+      "id": "provocar",
+      "symbol": null,
+      "name": "Provocar",
+      "kind": "ruim",
+      "duration": "1 uso",
+      "text": "O próximo golpe de 1 alvo de quem recebe vai em quem provocou. Vale 1 uso. Não puxa golpe em mais de um alvo. Se o golpe não alcança quem provocou, vai livre e o efeito se gasta.",
+      "example": "O Paladino provoca o Orc saqueador: a próxima Pancada vai nele."
+    },
+    {
+      "id": "espinhos",
+      "symbol": "🌵",
+      "name": "Espinhos",
+      "kind": "bom",
+      "duration": null,
+      "text": "Quem te bate corpo a corpo perde Vida.",
+      "example": "Couraça de espinhos: quem te bate perde 1."
+    },
+    {
+      "id": "roubo-de-vida",
+      "symbol": "🧛",
+      "name": "Roubo de Vida",
+      "kind": "bom",
+      "duration": null,
+      "text": "Você recupera parte do dano que causa. É cura simples: não tira efeito.",
+      "example": "Amuleto vampiro: cura 1 por golpe que tira Vida."
+    },
+    {
+      "id": "puxar-e-empurrar",
+      "symbol": "↕",
+      "name": "Puxar e empurrar",
+      "kind": "os-dois",
+      "duration": null,
+      "text": "O alvo troca de fila, na mesma coluna. Se o lugar está ocupado, não sai. Pode mirar inimigo, aliado ou você.",
+      "example": "Puxar o arqueiro de trás para a frente."
+    },
+    {
+      "id": "detonar",
+      "symbol": "💥",
+      "name": "Detonar",
+      "kind": "ruim",
+      "duration": null,
+      "text": "O alvo perde agora todo o 🩸 Sangra que falta, e o 🩸 some.",
+      "example": "🩸 2 e mais 3 vezes: perde 6 agora."
+    },
+    {
+      "id": "concentrar",
+      "symbol": "🌀",
+      "name": "Concentrar",
+      "kind": "bom",
+      "duration": "1 uso",
+      "text": "O próximo dado de teste de quem tem (golpe, cura ou teste de perícia) sobe 1 faixa. Vale 1 uso. Efeito bom.",
+      "example": "Parcial vira Sucesso."
+    },
+    {
+      "id": "quebrar-armadura",
+      "symbol": "🦴",
+      "name": "Quebrar armadura",
+      "kind": "ruim",
+      "duration": "até o fim do combate",
+      "text": "O alvo perde 1 de Armadura do tipo do golpe até o fim do combate. Outro 🦴 nele é ignorado.",
+      "example": "Racha-armadura ⚔: −1 na Armadura ⚔."
+    },
+    {
+      "id": "esquiva",
+      "symbol": "💨",
+      "name": "Esquiva",
+      "kind": "bom",
+      "duration": "1 uso",
+      "text": "O próximo golpe de dano contra você desce 1 faixa. Vale 1 uso. Efeito bom.",
+      "example": "Sucesso vira Parcial."
+    }
+  ],
+  "note": "**⛓ Encadear** é um tipo de alvo, não um efeito: o alvo e um vizinho da mesma fila, na coluna do lado. Cada um leva metade, como no golpe em todos e na coluna."
+}

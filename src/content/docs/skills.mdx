@@ -1,0 +1,28 @@
+---
+title: "Habilidades"
+---
+
+import Figure from '~/components/Figure.astro';
+import SkillList from '~/components/SkillList.astro';
+
+<a id="o-que-e"></a>
+Habilidade é uma ação ou uma passiva do personagem. Os [golpes do inimigo](../enemies/#golpes) seguem as mesmas regras. Ativa, passiva, espaços e requisito estão em [Personagem](../character/#ativa-passiva); a recarga, em [Combate](../combat/#recarga).
+
+<a id="de-item"></a>
+## Habilidade de item
+
+Um item 🔵 Raro ou melhor pode dar uma habilidade ([Raridade](../equipment/#raridade)). Vale com o item equipado, **não ocupa espaço** e soma o atributo que diz.
+
+## Como ler
+
+Ícone e nome · etiquetas (Ativa ou Passiva, ⚔ Físico ou ✨ Mágico, elemento, alcance, [alvo](../combat/#alvos)) · dado de efeito e bônus de atributo · recarga ⏳ · requisito · nível e ramo, ou o item que dá · efeito.
+
+<Figure id="habilidade-anotada" alt={"A habilidade Racha-armadura do Guerreiro com o nome de cada campo."} />
+
+- Sem atributo escrito, vale o da arma.
+- O efeito pega em todo acerto ([Pegar](../combat/#pegar)). A faixa só vem escrita quando muda algo.
+
+<a id="lista"></a>
+## As habilidades de cada classe
+
+<SkillList />

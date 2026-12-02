@@ -1,0 +1,69 @@
+---
+title: "Equipamentos"
+---
+
+import ConsumableList from '~/components/ConsumableList.astro';
+import Figure from '~/components/Figure.astro';
+import ItemList from '~/components/ItemList.astro';
+
+<a id="espacos"></a>
+## Espaços
+
+Cada personagem tem 7 espaços, abertos desde o começo, um item em cada. O que costumam dar:
+
+- ⚔ **Arma:** o golpe do Atacar.
+- 🛡 **Armadura:** Armadura e elemento.
+- 👑 **Cabeça:** dados para escapar de efeito ruim.
+- ✋ **Mão:** bloqueio ou Armadura ✨ mágica.
+- 👢 **Botas:** ordem, ou algo no combate.
+- 💍 **Acessório 1** e 📿 **Acessório 2:** o resto.
+
+O inimigo usa itens da mesma lista, no máximo um por espaço.
+
+<Figure id="corpo-espacos" alt={"Um personagem de pé com os 7 espaços marcados no corpo."} />
+
+<a id="quem-usa"></a>
+Qualquer personagem usa qualquer item.
+
+<a id="arma"></a>
+## A arma
+
+O personagem ataca com 1 dado de efeito; o golpe do inimigo diz quantos. A arma dá atributo, tipo, alcance, elemento e **traço**. O traço é o efeito fixo da arma: vale no Atacar e nas habilidades de golpe.
+
+## Raridade
+
+Item e [dado](../dice/#raridade) usam a mesma escala. O que cada item faz vem escrito.
+
+- ⚪ **Comum:** só número (Armadura, bloqueio, Vida, ordem, elemento ou alcance).
+- 🔵 **Raro:** 1 efeito leve ou 1 habilidade.
+- 🟣 **Épico:** um efeito forte, sem lado ruim.
+- 🟠 **Lendário:** uma regra própria.
+
+<a id="lendario"></a>
+Todo 🟠 Lendário tem um **lado ruim**. Só ele tem. Vale igual no inimigo.
+
+<a id="consumiveis"></a>
+## Consumíveis
+
+Item de uso único: poção, bomba, pergaminho.
+
+- Até 3 por personagem, fora dos 7 espaços.
+- Usar gasta a Ação. Sem dado de teste: não tem faixa, não falha.
+- Vale inteiro em cada alvo. Se põe efeito ruim, a dificuldade vem escrita.
+- Rola uma vez só: na Bomba de fogo, cada inimigo leva o 1d6 inteiro.
+- Fora do combate, os personagens trocam consumíveis. Em combate, só quem carrega usa. O que sobra no fim do combate fica com quem carrega.
+- Nenhum inimigo da lista usa consumível; o Mestre pode pôr um na ficha.
+
+## Como ler
+
+Etiquetas (raridade, espaço; na arma, também ⚔/✨, elemento e alcance) · dado de efeito, só na arma · [habilidade que dá](../skills/#de-item) · preço em 🪙 · onde tem: drop de qual inimigo, ou só à venda · o que faz · lado ruim, só no 🟠 Lendário.
+
+<a id="lista"></a>
+## Os itens
+
+<ItemList />
+
+<a id="lista-consumiveis"></a>
+## Os consumíveis
+
+<ConsumableList />

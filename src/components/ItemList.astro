@@ -1,0 +1,74 @@
+---
+// [[LISTA:itens]]: os itens por espaço do corpo, em cartões, com filtros.
+import BookImage from './BookImage.astro';
+import Card from './Card.astro';
+import CardFilters from './CardFilters.astro';
+import { ELEM, RANGE, RARITY, RARITY_ORDER, TYPE_TAG, droppedBy, inl, items, linkTo, semAcento, skillById, slug } from '~/lib/book';
+
+const slots = items.slots.filter((s) => items.items.some((i) => i.slot === s.id));
+function card(v: (typeof items.items)[number]) {
+	const slot = items.slots.find((s) => s.id === v.slot)!;
+	const a = v.weapon;
+	const tags = [RARITY[v.rarity], slot.tag];
+	if (a) tags.push(...[TYPE_TAG[a.type || ''], a.element ? ELEM[a.element] : '', RANGE[a.range || '']].filter(Boolean));
+	const hab = v.skill ? skillById[v.skill]?.name : null;
+	const quem = droppedBy(v.id);
+	const onde = v.onlyInShop ? 'só à venda' : quem.length ? 'drop de ' + quem.join(', ') : '—';
+	return {
+		tags,
+		fields: [
+			['Dado de efeito', inl(a ? a.effectDice : 'nenhum')],
+			['Habilidade', hab ? linkTo(hab, 'habilidade') : 'nenhuma'],
+			['Preço', v.price ? inl(`${v.price} 🪙`) : '—'],
+			['Onde tem', inl(onde.slice(0, 1).toUpperCase() + onde.slice(1))],
+		] as [string, string][],
+		texts: [
+			['O que faz', inl(v.text)],
+			['Lado ruim', v.downside ? inl(v.downside) : ''],
+		] as [string, string][],
+		filter: { esp: v.slot, rar: v.rarity, onde: v.onlyInShop ? 'loja' : quem.length ? 'drop' : '' },
+		order: { nome: semAcento(v.name), preco: v.price || 0, rar: RARITY_ORDER.indexOf(v.rarity) },
+		sub: `${slot.tag.split(' ').slice(1).join(' ')} · ${RARITY[v.rarity].split(' ').slice(1).join(' ')}`,
+	};
+}
+---
+
+<div class="lista-bloco not-content" data-lista="itens">
+	<CardFilters
+		name="itens"
+		searchLabel="Nome ou o que faz…"
+		chips={['esp', 'Espaço', [['', 'Todos', ''], ...items.slots.map((s) => [s.id, s.tag.split(' ')[0] + ' ' + s.name, ''] as [string, string, string])]]}
+		selects={[
+			['rar', 'Raridade', [['', 'Todas'], ...Object.entries(RARITY).map(([k, r]) => [k, r.split(' ').slice(1).join(' ')] as [string, string])]],
+			['onde', 'Onde tem', [['', 'Drop e venda'], ['drop', 'Drop de inimigo'], ['loja', 'Só à venda']]],
+		]}
+		orders={[['nome', 'Nome'], ['rar', 'Raridade'], ['preco', 'Preço']]}
+		orderLabel="Por espaço"
+	/>
+	<div class="cartas">
+		{
+			slots.map((s) => (
+				<>
+					<div class="classe-cab grupo-esp" data-grupo={s.id}>
+						<div>
+							<h3 id={slug(s.name)} set:html={inl(s.tag.split(' ')[0] + ' ' + s.name)} />
+						</div>
+					</div>
+					{items.items
+						.filter((v) => v.slot === s.id)
+						.sort((a, b) => RARITY_ORDER.indexOf(a.rarity) - RARITY_ORDER.indexOf(b.rarity) || (a.price || 0) - (b.price || 0))
+						.map((v) => {
+							const c = card(v);
+							return (
+								<Card id={slug(v.name)} classes={`item rar-${v.rarity}`} group={v.slot} kind="Item" filter={c.filter} order={c.order}
+									name={v.name} sub={c.sub} tags={c.tags} fields={c.fields} texts={c.texts}>
+									<BookImage slot="icon" folder="items" name={v.id} width={112} class={`ico rar-${v.rarity}`} />
+								</Card>
+							);
+						})}
+				</>
+			))
+		}
+	</div>
+	<p class="f-vazio" hidden>Nenhum item com esses filtros.</p>
+</div>

@@ -1,0 +1,19 @@
+---
+// Todos os ícones dos símbolos (public/icons/*.svg, de game-icons.net) numa <svg> escondida;
+// cada ícone no texto é um <svg><use href="#i-chave"></svg>.
+import fs from 'node:fs';
+import path from 'node:path';
+import symbols from '~/data/symbols.json';
+
+const dir = path.join(process.cwd(), 'public', 'icons');
+const keys = [...new Set(symbols.symbols.filter((s) => s.icon).map((s) => s.icon!))];
+const parts = keys.map((k) => {
+	const t = fs.readFileSync(path.join(dir, k + '.svg'), 'utf8');
+	const vb = /viewBox="([^"]+)"/.exec(t)![1];
+	const paths = (t.match(/<path[^>]*\/>/g) || []).join('');
+	return `<symbol id="i-${k}" viewBox="${vb}">${paths}</symbol>`;
+});
+const sprite = `<svg class="folha-icones" aria-hidden="true" focusable="false">${parts.join('')}</svg>`;
+---
+
+<Fragment set:html={sprite} />

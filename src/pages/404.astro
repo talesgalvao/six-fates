@@ -1,0 +1,9 @@
+---
+// A página de "não encontrada", em português, no visual do livro.
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { url } from '~/lib/book';
+---
+
+<StarlightPage frontmatter={{ title: 'Página não encontrada', pagefind: false }}>
+	<p>Este endereço não existe. Use o menu ou a busca, ou volte para o <a href={url('/')}>Início</a>.</p>
+</StarlightPage>

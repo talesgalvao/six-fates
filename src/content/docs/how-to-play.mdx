@@ -1,0 +1,108 @@
+---
+title: "Como jogar"
+---
+
+import Figure from '~/components/Figure.astro';
+
+Tudo no jogo se resolve com **testes**. Quando um personagem tenta algo que pode dar errado, como atacar, curar ou abrir uma fechadura, o jogador rola um dado e vê o que aconteceu. Esta página mostra como o teste funciona. O [Combate](../combat/) mostra como ele se usa numa luta.
+
+<a id="dados"></a>
+## Os dados
+
+O jogo usa só dados de seis faces (d6), de dois jeitos:
+
+- **Dados especiais**, para o teste. São d6 com os números trocados: um não tem o 1, outro tem dois 6. Cada personagem traz 3 para o grupo, e escolher qual rolar em cada momento é parte do jogo. Todos os dados e as faces de cada um estão em [Dados](../dice/).
+- **d6 normais**, para o dado de efeito e para o Mestre.
+
+<Figure id="dados-planificados" alt={"Três dados especiais abertos, com cada face pintada na cor da faixa."} />
+
+<a id="faixas"></a>
+## O teste
+
+O teste tem dois passos:
+
+1. **Dado de teste.** O jogador escolhe um dado especial e rola. O número que sai cai numa das 4 **faixas**, que dizem se deu certo e quanto.
+2. **Dado de efeito.** Se a ação acertou e causa dano, cura ou bloqueio, ele rola d6 normais para saber quanto. A arma ou a habilidade diz quantos.
+
+O Mestre faz igual pelos inimigos, mas o dado de teste dele é sempre um d6 normal.
+
+<Figure id="regua-faixas" alt={"As 4 faixas, para uma espada de 1 dado e Força 2."} />
+
+| Face | Faixa | O que entra na conta |
+|---|---|---|
+| 1 | Falha | nada: a ação erra |
+| 2–3 | Parcial | o dado de efeito |
+| 4–5 | Sucesso | o dado de efeito + o bônus de atributo |
+| 6 | Crítico | o dado de efeito rolado 2 vezes + o bônus de atributo |
+
+Parcial, Sucesso e Crítico acertam; só a Falha erra. Quando a ficha diz **2d6**, são 2 dados de efeito, somados. Alguns efeitos sobem ou descem a faixa ([Mudar de faixa](../combat/#faixa)).
+
+<a id="bonus"></a>
+**Bônus de atributo.** Toda arma e toda habilidade usa um atributo: a espada usa Força, o cajado usa Inteligência. O bônus é o número de pontos do personagem nesse atributo: com Força 2, o bônus é **+2**. Ele só entra no Sucesso e no Crítico, uma vez só.
+
+<Figure id="conta-teste" alt={"Exemplo: o Guerreiro ataca com a espada e tira 6, Crítico. Os dados de efeito dão 4 e 3; com o bônus de Força 2, são 9 de dano."} />
+
+<a id="bolsa"></a>
+## A bolsa e a mão
+
+Os dados especiais do grupo ficam juntos numa **bolsa**, 3 por personagem. Ninguém tem dado próprio: o grupo decide junto quem usa qual.
+
+- **Mão:** tirem da bolsa 1 dado por personagem, contando os caídos, sem rolar. Quem faz um teste escolhe um dado da mão.
+- **Usados:** o dado rolado vai para a pilha de usados.
+- **Mão vazia:** quando todos os dados da mão foram usados, tirem de novo 1 por personagem.
+- **Bolsa vazia:** quando a bolsa esvazia, todos os usados voltam para ela. Se faltar dado para tirar, os usados voltam antes.
+- Ação sem teste não gasta dado. O Mestre não tem bolsa nem mão.
+
+<Figure id="bolsa-mao" alt={"Bolsa, mão e pilha de usados."} />
+
+<a id="ficha"></a>
+## A ficha
+
+Cada personagem e cada inimigo tem uma ficha, com os mesmos campos. Para o teste, o que importa são os atributos.
+
+<a id="atributos"></a>
+**Atributos.** São 5, e cada um vai de 0 a 5 pontos. Quanto mais pontos, melhor o personagem é naquilo.
+
+| Atributo | Dá bônus em | Também dá |
+|---|---|---|
+| **Força** | espada, martelo, machado | — |
+| **Destreza** | adagas e arcos | a ordem no combate |
+| **Constituição** | nada | +1 de Vida por ponto; ajuda a escapar de efeitos |
+| **Inteligência** | cajado, símbolo sagrado e magias | — |
+| **Carisma** | curas | — |
+
+A arma ou a habilidade sempre diz qual atributo usa.
+
+A ficha também traz:
+
+- **Vida:** quanto dano o personagem aguenta. Com 0, ele [cai](../combat/#cair). A cura nunca passa da Vida máxima.
+- **Armadura:** vem dos itens e tira dano de cada golpe ([Bloqueio e Armadura](../combat/#bloqueio)).
+- **Ordem:** quem age primeiro no combate. É a Destreza mais o que os itens dão.
+
+<a id="pericia"></a>
+## Teste de perícia
+
+Fora do combate, o Mestre pede um **teste de perícia** quando um personagem tenta algo difícil e o resultado importa: escalar um muro, convencer um guarda, abrir uma fechadura. Não há dado de efeito; vale a face mais o bônus.
+
+1. O Mestre diz a **dificuldade**.
+2. O jogador diz quem tenta e como. O jeito escolhe o atributo: arrombar a porta usa Força; abrir a fechadura, Destreza.
+3. Ele rola um d6 normal ou um dado da bolsa e soma o bônus.
+
+<Figure id="pericia" alt={"Exemplo: a Ladina tenta abrir a fechadura, dificuldade 5. Tira 4 e soma Destreza 2: 6, consegue."} />
+
+Se a soma alcança a dificuldade, o personagem consegue, e a face diz como:
+
+| Face | Resultado |
+|---|---|
+| 1 | falha, sempre |
+| 2–3 | consegue, mas com um custo |
+| 4–5 | consegue |
+| 6 | consegue e ganha algo a mais |
+
+| Dificuldade | 2–3 | 4–5 | 6–7 | 8–9 | 10–11 |
+|---|---|---|---|---|---|
+| **É** | fácil | normal | difícil | muito difícil | só quem domina |
+
+- Cada coisa se tenta uma vez só. Se nem a face 6 alcança, não dá para tentar.
+- O d6 normal é de graça. O dado da bolsa dá mais chance, mas fica fora dela até o próximo [descanso](../character/#vida), também nos combates.
+- O Mestre escolhe o custo e o prêmio na hora ([ideias](../game-master/#ideias)).

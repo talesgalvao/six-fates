@@ -1,0 +1,31 @@
+---
+// "Anterior" e "Próxima", como no Starlight, mais o link do caminho curto de quem nunca jogou
+// (Início → Como jogar → Combate → Personagem → Primeira aventura), quando ele não é a próxima página.
+import Default from '@astrojs/starlight/components/Pagination.astro';
+import { url } from '~/lib/book';
+
+const CAMINHO = [
+	['/', 'Início'],
+	['/how-to-play/', 'Como jogar'],
+	['/combat/', 'Combate'],
+	['/character/', 'Personagem'],
+	['/first-adventure/', 'Primeira aventura'],
+];
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+let here = Astro.url.pathname.slice(base.length) || '/';
+if (!here.endsWith('/')) here += '/';
+const i = CAMINHO.findIndex(([p]) => p === here);
+const prox = i >= 0 && i < CAMINHO.length - 1 ? CAMINHO[i + 1] : null;
+const next = Astro.locals.starlightRoute.pagination.next;
+const mostra = prox && (!next || next.href.replace(/\/?$/, '/') !== url(prox[0]));
+---
+
+<Default />
+{
+	mostra && (
+		<a class="caminho-curto print:hidden" href={url(prox[0])}>
+			<small>Próximo no caminho curto →</small>
+			<b>{prox[1]}</b>
+		</a>
+	)
+}

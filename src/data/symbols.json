@@ -1,0 +1,442 @@
+{
+  "_about": "Os símbolos do jogo. Cada um vira ícone (public/icons/<icon>.svg) ou bolinha colorida (dot), com dica ao passar o mouse. \"word\" é a palavra que, logo depois do símbolo, forma um par só com ele (ex.: 🩸 Sangra). \"href\" é para onde o par leva. \"rowIds\" são as linhas da tabela de símbolos da Consulta rápida.",
+  "symbols": [
+    {
+      "symbol": "✖❄",
+      "key": "perder-vez-gelo",
+      "icon": "perder-vez-gelo",
+      "color": "gelo",
+      "name": "Perder a vez, de gelo",
+      "tip": "✖ de ❄; dano de 🔥 tira.",
+      "word": "perder a vez(?: de gelo)?",
+      "href": "/quick-reference/#simbolo-perder-a-vez-de-gelo"
+    },
+    {
+      "symbol": "⚔",
+      "key": "fisico",
+      "icon": "fisico",
+      "color": "fisico",
+      "name": "Físico",
+      "tip": "Tipo de golpe e Armadura.",
+      "word": "f[íi]sic[oa]s?",
+      "href": "/quick-reference/#simbolo-fisico"
+    },
+    {
+      "symbol": "✨",
+      "key": "magico",
+      "icon": "magico",
+      "color": "magico",
+      "name": "Mágico",
+      "tip": "Tipo de golpe e Armadura.",
+      "word": "m[áa]gic[oa]s?",
+      "href": "/quick-reference/#simbolo-magico"
+    },
+    {
+      "symbol": "🔥",
+      "key": "fogo",
+      "icon": "fogo",
+      "color": "fogo",
+      "name": "Fogo",
+      "tip": "Elementos.",
+      "word": "fogo",
+      "listName": "fogo",
+      "href": "/quick-reference/#simbolo-fogo-gelo-raio-luz-sombra"
+    },
+    {
+      "symbol": "❄",
+      "key": "gelo",
+      "icon": "gelo",
+      "color": "gelo",
+      "name": "Gelo",
+      "tip": "Elementos.",
+      "word": "gelo",
+      "listName": "gelo",
+      "href": "/quick-reference/#simbolo-fogo-gelo-raio-luz-sombra"
+    },
+    {
+      "symbol": "⚡",
+      "key": "raio",
+      "icon": "raio",
+      "color": "raio",
+      "name": "Raio",
+      "tip": "Elementos.",
+      "word": "raio",
+      "listName": "raio",
+      "href": "/quick-reference/#simbolo-fogo-gelo-raio-luz-sombra"
+    },
+    {
+      "symbol": "☀",
+      "key": "luz",
+      "icon": "luz",
+      "color": "luz",
+      "name": "Luz",
+      "tip": "Elementos.",
+      "word": "luz",
+      "listName": "luz",
+      "href": "/quick-reference/#simbolo-fogo-gelo-raio-luz-sombra"
+    },
+    {
+      "symbol": "🌑",
+      "key": "sombra",
+      "icon": "sombra",
+      "color": "sombra",
+      "name": "Sombra",
+      "tip": "Elementos.",
+      "word": "sombra",
+      "listName": "sombra",
+      "href": "/quick-reference/#simbolo-fogo-gelo-raio-luz-sombra"
+    },
+    {
+      "symbol": "🩸",
+      "key": "sangra",
+      "icon": "sangra",
+      "color": "ruim",
+      "name": "Sangra",
+      "tip": "Perde Vida no Começo.",
+      "word": "Sangra",
+      "listName": "Sangra",
+      "href": "/effects/#sangra"
+    },
+    {
+      "symbol": "✚",
+      "key": "cura-tempo",
+      "icon": "cura-tempo",
+      "color": "bom",
+      "name": "Cura no tempo",
+      "tip": "Ganha Vida no Começo.",
+      "word": "Cura no tempo",
+      "listName": "Cura no tempo",
+      "href": "/effects/#cura-no-tempo"
+    },
+    {
+      "symbol": "🎯",
+      "key": "marca",
+      "icon": "marca",
+      "color": "ruim",
+      "name": "Marca",
+      "tip": "Golpe nele: +1 faixa.",
+      "word": "Marca",
+      "listName": "Marca",
+      "href": "/effects/#marca"
+    },
+    {
+      "symbol": "🔻",
+      "key": "enfraquecido",
+      "icon": "enfraquecido",
+      "color": "ruim",
+      "name": "Enfraquecido",
+      "tip": "Seu próximo golpe de dano: −1 faixa.",
+      "word": "Enfraquecido",
+      "listName": "Enfraquecido",
+      "href": "/effects/#enfraquecido"
+    },
+    {
+      "symbol": "🎲",
+      "key": "troca-face",
+      "icon": "troca-face",
+      "color": "neutro",
+      "name": "Troca de face",
+      "tip": "Uma face vira outra no próximo teste.",
+      "word": "Troca de face",
+      "listName": "Troca de face",
+      "href": "/effects/#troca-de-face"
+    },
+    {
+      "symbol": "✖",
+      "key": "perder-vez",
+      "icon": "perder-vez",
+      "color": "ruim",
+      "name": "Perder a vez",
+      "tip": "A vez só tem o Começo.",
+      "word": "Perder a vez",
+      "listName": "Perder a vez",
+      "href": "/effects/#perder-a-vez"
+    },
+    {
+      "symbol": "💧",
+      "key": "molhado",
+      "icon": "molhado",
+      "color": "agua",
+      "name": "Molhado",
+      "tip": "Fraco a ❄ e ⚡.",
+      "word": "Molhado",
+      "listName": "Molhado",
+      "href": "/effects/#molhado"
+    },
+    {
+      "symbol": "🤐",
+      "key": "silencio",
+      "icon": "silencio",
+      "color": "ruim",
+      "name": "Silêncio",
+      "tip": "Não usa nada ✨.",
+      "word": "Silêncio",
+      "listName": "Silêncio",
+      "href": "/effects/#silencio"
+    },
+    {
+      "symbol": "🌵",
+      "key": "espinhos",
+      "icon": "espinhos",
+      "color": "bom",
+      "name": "Espinhos",
+      "tip": "Quem bate corpo a corpo perde Vida.",
+      "word": "Espinhos",
+      "listName": "Espinhos",
+      "href": "/effects/#espinhos"
+    },
+    {
+      "symbol": "🧛",
+      "key": "roubo-vida",
+      "icon": "roubo-vida",
+      "color": "bom",
+      "name": "Roubo de Vida",
+      "tip": "Cura parte do dano que causa.",
+      "word": "Roubo de Vida",
+      "listName": "Roubo de Vida",
+      "href": "/effects/#roubo-de-vida"
+    },
+    {
+      "symbol": "↕",
+      "key": "puxar",
+      "icon": "puxar",
+      "color": "mover",
+      "name": "Puxar e empurrar",
+      "tip": "Troca de fila, na mesma coluna.",
+      "word": "Puxar e empurrar",
+      "listName": "Puxar e empurrar",
+      "href": "/effects/#puxar-e-empurrar"
+    },
+    {
+      "symbol": "💥",
+      "key": "detonar",
+      "icon": "detonar",
+      "color": "ruim",
+      "name": "Detonar",
+      "tip": "Perde já todo o 🩸 que falta.",
+      "word": "Detonar",
+      "listName": "Detonar",
+      "href": "/effects/#detonar"
+    },
+    {
+      "symbol": "🌀",
+      "key": "concentrar",
+      "icon": "concentrar",
+      "color": "bom",
+      "name": "Concentrar",
+      "tip": "Próximo teste: +1 faixa.",
+      "word": "Concentrar",
+      "listName": "Concentrar",
+      "href": "/effects/#concentrar"
+    },
+    {
+      "symbol": "🦴",
+      "key": "quebrar-armadura",
+      "icon": "quebrar-armadura",
+      "color": "ruim",
+      "name": "Quebrar armadura",
+      "tip": "−1 Armadura do tipo do golpe.",
+      "word": "Quebrar armadura",
+      "listName": "Quebrar armadura",
+      "href": "/effects/#quebrar-armadura"
+    },
+    {
+      "symbol": "💨",
+      "key": "esquiva",
+      "icon": "esquiva",
+      "color": "bom",
+      "name": "Esquiva",
+      "tip": "Próximo golpe de dano nele: −1 faixa.",
+      "word": "Esquiva",
+      "listName": "Esquiva",
+      "href": "/effects/#esquiva"
+    },
+    {
+      "symbol": "⛓",
+      "key": "encadear",
+      "icon": "encadear",
+      "color": "neutro",
+      "name": "Encadear",
+      "tip": "O alvo e um vizinho da fila.",
+      "word": "Encadear",
+      "listName": "Encadear",
+      "href": "/quick-reference/#simbolo-encadear"
+    },
+    {
+      "symbol": "⏳",
+      "key": "recarga",
+      "icon": "recarga",
+      "color": "neutro",
+      "name": "Recarga ou duração",
+      "tip": "Quantas vezes faltam; no 0 a habilidade está pronta e o efeito acabou.",
+      "word": "recarga",
+      "href": "/quick-reference/#simbolo-recarga-ou-duracao"
+    },
+    {
+      "symbol": "🏹",
+      "key": "distancia",
+      "icon": "distancia",
+      "color": "neutro",
+      "name": "À distância",
+      "tip": "De e para qualquer fila.",
+      "word": "à distância",
+      "href": "/quick-reference/#simbolo-a-distancia"
+    },
+    {
+      "symbol": "🪙",
+      "key": "ouro",
+      "icon": "ouro",
+      "color": "ouro",
+      "name": "Ouro",
+      "tip": "Moeda.",
+      "word": "ouro",
+      "href": "/quick-reference/#simbolo-ouro"
+    },
+    {
+      "symbol": "🛡",
+      "key": "armadura",
+      "icon": "armadura",
+      "color": "neutro",
+      "name": "Armadura",
+      "tip": "Espaço do corpo: Armadura e elemento.",
+      "href": "/quick-reference/#simbolo-armadura-cabeca-mao-botas-acessorios"
+    },
+    {
+      "symbol": "👑",
+      "key": "cabeca",
+      "icon": "cabeca",
+      "color": "neutro",
+      "name": "Cabeça",
+      "tip": "Espaço do corpo.",
+      "href": "/quick-reference/#simbolo-armadura-cabeca-mao-botas-acessorios"
+    },
+    {
+      "symbol": "✋",
+      "key": "mao",
+      "icon": "mao",
+      "color": "neutro",
+      "name": "Mão",
+      "tip": "Espaço do corpo: bloqueio ou Armadura mágica.",
+      "href": "/quick-reference/#simbolo-armadura-cabeca-mao-botas-acessorios"
+    },
+    {
+      "symbol": "👢",
+      "key": "botas",
+      "icon": "botas",
+      "color": "neutro",
+      "name": "Botas",
+      "tip": "Espaço do corpo: ordem.",
+      "href": "/quick-reference/#simbolo-armadura-cabeca-mao-botas-acessorios"
+    },
+    {
+      "symbol": "💍",
+      "key": "acessorio-1",
+      "icon": "acessorio-1",
+      "color": "neutro",
+      "name": "Acessório 1",
+      "tip": "Espaço do corpo.",
+      "href": "/quick-reference/#simbolo-armadura-cabeca-mao-botas-acessorios"
+    },
+    {
+      "symbol": "📿",
+      "key": "acessorio-2",
+      "icon": "acessorio-2",
+      "color": "neutro",
+      "name": "Acessório 2",
+      "tip": "Espaço do corpo.",
+      "href": "/quick-reference/#simbolo-armadura-cabeca-mao-botas-acessorios"
+    },
+    {
+      "symbol": "⚪",
+      "key": "comum",
+      "dot": "comum",
+      "name": "Comum",
+      "tip": "Raridade.",
+      "href": "/quick-reference/#simbolo-comum-raro-epico-lendario"
+    },
+    {
+      "symbol": "🔵",
+      "key": "raro",
+      "dot": "raro",
+      "name": "Raro",
+      "tip": "Raridade.",
+      "href": "/quick-reference/#simbolo-comum-raro-epico-lendario"
+    },
+    {
+      "symbol": "🟣",
+      "key": "epico",
+      "dot": "epico",
+      "name": "Épico",
+      "tip": "Raridade.",
+      "href": "/quick-reference/#simbolo-comum-raro-epico-lendario"
+    },
+    {
+      "symbol": "🟠",
+      "key": "lendario",
+      "dot": "lendario",
+      "name": "Lendário",
+      "tip": "Raridade.",
+      "href": "/quick-reference/#simbolo-comum-raro-epico-lendario"
+    },
+    {
+      "symbol": "🟢",
+      "key": "risco-baixo",
+      "dot": "risco-baixo",
+      "name": "Risco baixo",
+      "tip": "O dado nunca falha."
+    },
+    {
+      "symbol": "🟡",
+      "key": "risco-medio",
+      "dot": "risco-medio",
+      "name": "Risco médio",
+      "tip": "O dado tem 1 face de Falha."
+    },
+    {
+      "symbol": "🔴",
+      "key": "risco-alto",
+      "dot": "risco-alto",
+      "name": "Risco alto",
+      "tip": "O dado tem 2 ou mais faces de Falha."
+    }
+  ],
+  "rowIds": {
+    "⚔": "simbolo-fisico",
+    "✨": "simbolo-magico",
+    "🏹": "simbolo-a-distancia",
+    "⏳": "simbolo-recarga-ou-duracao",
+    "⛓": "simbolo-encadear",
+    "🔥": "simbolo-fogo-gelo-raio-luz-sombra",
+    "❄": "simbolo-fogo-gelo-raio-luz-sombra",
+    "⚡": "simbolo-fogo-gelo-raio-luz-sombra",
+    "☀": "simbolo-fogo-gelo-raio-luz-sombra",
+    "🌑": "simbolo-fogo-gelo-raio-luz-sombra",
+    "🩸": "simbolo-sangra",
+    "✚": "simbolo-cura-no-tempo",
+    "🎯": "simbolo-marca",
+    "🔻": "simbolo-enfraquecido",
+    "🎲": "simbolo-troca-de-face",
+    "✖": "simbolo-perder-a-vez",
+    "✖❄": "simbolo-perder-a-vez-de-gelo",
+    "💧": "simbolo-molhado",
+    "🤐": "simbolo-silencio",
+    "🌵": "simbolo-espinhos",
+    "🧛": "simbolo-roubo-de-vida",
+    "↕": "simbolo-puxar-e-empurrar",
+    "💥": "simbolo-detonar",
+    "🌀": "simbolo-concentrar",
+    "🦴": "simbolo-quebrar-armadura",
+    "💨": "simbolo-esquiva",
+    "⚪": "simbolo-comum-raro-epico-lendario",
+    "🔵": "simbolo-comum-raro-epico-lendario",
+    "🟣": "simbolo-comum-raro-epico-lendario",
+    "🟠": "simbolo-comum-raro-epico-lendario",
+    "🛡": "simbolo-armadura-cabeca-mao-botas-acessorios",
+    "👑": "simbolo-armadura-cabeca-mao-botas-acessorios",
+    "✋": "simbolo-armadura-cabeca-mao-botas-acessorios",
+    "👢": "simbolo-armadura-cabeca-mao-botas-acessorios",
+    "💍": "simbolo-armadura-cabeca-mao-botas-acessorios",
+    "📿": "simbolo-armadura-cabeca-mao-botas-acessorios",
+    "🪙": "simbolo-ouro"
+  }
+}
