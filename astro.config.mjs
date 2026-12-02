@@ -3,12 +3,12 @@ import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 // O nome do sistema fica só aqui. Troque e rode de novo.
-const TITLE = 'Livro de Regras';
-const TAGLINE = 'd6 · 1 Mestre e 1 a 4 jogadores';
+const TITLE = 'Six Fates';
+const TAGLINE = 'Steady or Bold · RPG de mesa com d6 · 1 Mestre e 1 a 4 jogadores';
 
 // No GitHub Actions, o endereço sai do nome do repositório (dono/repositório);
 // fora dele, vale o nome provisório. Repositório "dono.github.io" fica na raiz.
-const [OWNER, REPO] = (process.env.GITHUB_REPOSITORY || 'usuario/tabletop-rpg').split('/');
+const [OWNER, REPO] = (process.env.GITHUB_REPOSITORY || 'talesgalvao/six-fates').split('/');
 const BASE = REPO.endsWith('.github.io') ? '/' : `/${REPO}`;
 
 export default defineConfig({

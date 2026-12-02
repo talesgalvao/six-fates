@@ -1,4 +1,4 @@
-# Livro de Regras (nome provisório)
+# Six Fates
 
 O livro de regras de um RPG de mesa jogado só com d6, como site. Feito com [Astro](https://astro.build) e
 [Starlight](https://starlight.astro.build), publicado no GitHub Pages. O texto é em português.
@@ -57,7 +57,7 @@ Precisa do Node 24 e do npm.
 
 ```sh
 npm install        # uma vez
-npm run dev        # site em http://localhost:4321/tabletop-rpg/, atualiza ao salvar
+npm run dev        # site em http://localhost:4321/six-fates/, atualiza ao salvar
 npm run build      # monta o site em dist/
 npm run preview    # abre o site montado
 npm run check      # depois do build: confere links, âncoras e ids repetidos
